@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Model E: population from reconstructed births, deaths, and Model-D-like migration."""
+"""
+RETIRED. Kept only so earlier versions can be reproduced: it starts from the first
+published end-2021 population (11,113,215), which ONEI has since restated.
+
+Model E: population from reconstructed births, deaths, and Model-D-like migration."""
 from __future__ import annotations
 
 import json

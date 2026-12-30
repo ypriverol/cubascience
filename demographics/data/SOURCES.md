@@ -19,6 +19,53 @@ acceso público publicados por la oficina estadística del Estado.
 | `3.17esperanzadevidaporsexosyedadessimples.xls` | Esperanza de vida por sexo y edades simples |
 | `3.22saldosmigratoriosytasadesaldomigratoriototalporprovincias.xls` | Saldos migratorios y tasas por provincia |
 | `indicadoresdemograficos2025.pdf` | ONEI — Indicadores demográficos 2025 |
+| `effective_population_2019_2025.csv` | Población a fin de año y media, y migración externa neta, serie corregida. Anuario Estadístico de Cuba (AEC) 2025, cuadros 3.1, 3.4 y 3.21. Incluye la cifra publicada primero para 2021 y 2022 |
+| `effective_midyear_population_by_age_2021_2025.csv` | Población media por edad y sexo, serie corregida. AEC 2025, cuadro 3.3 |
+| `deaths_by_age_2024_2025.csv` | Defunciones por edad y sexo. Ministerio de Salud Pública, Anuario Estadístico de Salud 2025. Suman algo menos que el total de la ONEI (135 954 frente a 136 214 en 2025) |
+| `year_end_ages_2020_2025.csv` | Población por grandes grupos de edad al 31 de diciembre. 2025: AEC 2025, cuadro 3.2. 2020: el doble de la población media de 2021 menos la de fin de 2021, ambas como se publicaron primero (cuadro 3.3; Anuario Demográfico 2021, cuadro 1.10) |
+
+## Series oficiales usadas para comprobar las defunciones (`data/proxies/`)
+
+`official_annual_series.csv` lleva una columna `source` con el anuario y el cuadro
+de cada valor.
+
+| Serie | Fuente |
+|---|---|
+| Pensiones de sobrevivientes nuevas, altas y total de pensionados | AEC 2016, cuadro 7.14; AEC 2019, 2023 y 2024, cuadro 7.13 |
+| Matrimonios | Anuario Demográfico 2024, cuadro 4.1; AEC 2025, cuadro 3.13 |
+| Consumo eléctrico residencial | AEC 2019, 2023 y 2024, cuadros 10.12 y 10.13 |
+| Padrón electoral | AEC 2024, capítulo 22 |
+| Matrícula de 6 a 11 años | AEC 2025, cuadro 18.25 |
+| Ingresos hospitalarios, residentes en hogares de ancianos, defunciones infantiles y maternas | Anuario Estadístico de Salud 2025, cuadros 138, 144, 11 y 61 |
+
+`monthly_deaths_marriages.csv` contiene defunciones y matrimonios por mes, de los
+anuarios demográficos de la ONEI.
+
+No se encontró ninguna serie oficial de viviendas vacías, enterramientos,
+cremaciones o ataúdes.
+
+## Crisis humanitaria (`data/crisis/`)
+
+`crisis_indicators.csv` contiene los indicadores de la imagen `i7_crisis`, cada uno con
+su fuente y su enlace.
+
+| Indicador | Fuente |
+|---|---|
+| Médicos, operaciones, mortalidad infantil | Ministerio de Salud Pública, Anuario Estadístico de Salud 2025, cuadros 102, 135 y 23 |
+| PIB 2018–2025, personas que necesitan ayuda, medicinas, agua | Naciones Unidas, conferencia de prensa del coordinador residente en Cuba, 15 de diciembre de 2026 |
+| Ayuda de alimentos y nivel de hambre | La misma conferencia, transcripción automática. No hay una clasificación IPC oficial de Cuba: la equivalencia con la fase 4 es una estimación de la ONU |
+| Demanda eléctrica sin cubrir, 29 de julio de 2026 | Unión Eléctrica: previsión publicada por EFE y dato recogido después por IPS Cuba |
+
+## Naciones Unidas (`data/un/`)
+
+`wpp2024_cuba_age_groups.csv`: población de Cuba a mitad de año en tres grupos de edad,
+1950–2023. Naciones Unidas, *World Population Prospects 2024*, licencia CC BY 3.0 IGO.
+Solo se usa el reparto por edad de 1950–2005.
+
+## Organización Mundial de la Salud (`data/who/`)
+
+Defunciones que Cuba informa a la OMS, por causa, edad y sexo: 2021–2023, y todas
+las causas para 2017–2020. Véase `EXTERNAL_DATA.md`.
 
 PDFs de terceros usados en la investigación se citan pero **no se redistribuyen**
 en el repositorio (derechos de autor). Ver `../literature/SOURCES.md`. Un

@@ -47,8 +47,8 @@ PATH = C["model_d_path_m"]
 # The retired crude-CDR bridge lives at
 # C["excess_mortality"]["provisional_schedule_residual_2024_2025"]. Reading it
 # here put "~77k, sensitivity 65-90k" and 95k/92k expected-death bars into the
-# shipped infographic PNGs, against an age-standardised artifact of 50.1k
-# [32.6-67.5k] and 112,076 expected. Driven from the artifact now.
+# shipped infographic PNGs, against the age-standardised artifact.
+# Driven from the artifact now.
 _AM = json.loads((ARTIFACTS / "attributable_mortality.json").read_text(encoding="utf-8"))
 _AM_BY = {r["year"]: r for r in _AM["by_year"]}
 _CUM_2425 = _AM["cumulative_excess"]["2024_2025"]
@@ -65,19 +65,19 @@ _C = SC["central"]
 _GAP = _C["gap_vs_official_2021"] / 1e6
 _POP = _C["pop_end_2025"] / 1e6
 _EMIG = _C["emigration_share_of_gap_pct"]
-_U0 = _C["components"]["baseline_overstatement_U0"] / 1e6
+_U0 = _C["components"]["residual_baseline_overstatement_U0"] / 1e6
+_BASE = (_C["pop_end_2025"] + _C["gap_vs_official_2021"]) / 1e6
+_GAP26 = 100 * (1 - _C["pop_end_2026"] / 1e6 / _BASE)
 _MIG = _C["components"]["net_emigration_2022_2025"] / 1e6
 _NAT = _C["components"]["natural_decrease"] / 1e6
 # Top of the exit-correcting family (housing x occupancy), not a typed constant.
 # The shaded span and its label must come from the SAME numbers. They did not:
 # the shading used claims.yaml band_low_m/band_high_m (8.0/8.9) while the label
 # used the anchor maximum (8.7), so the region ended where its own label denied.
+# This study's own estimate is not one of its external anchors.
 _TRI_EXIT = [s["estimate"] for s in C["triangulation"]["sources"]
-             if isinstance(s.get("estimate"), (int, float)) and s["estimate"] < 9.0]
-_TRI_LO = min(_TRI_EXIT)
-_TRI_HI = max(s["estimate"] for s in C["triangulation"]["sources"]
-              if isinstance(s.get("estimate"), (int, float))
-              and s["estimate"] < 9.0)
+             if s["role"] != "estimand_not_validator" and s["estimate"] < 9.0]
+_TRI_LO, _TRI_HI = min(_TRI_EXIT), max(_TRI_EXIT)
 
 
 def _pop_series(ax, lang: str) -> None:
@@ -123,7 +123,7 @@ def _pop_series(ax, lang: str) -> None:
         ms=8,
         zorder=5,
     )
-    ax.annotate("11.1 M", (2021, 11.11), xytext=(0, 9), textcoords="offset points", fontsize=11, fontweight="bold", ha="center")
+    ax.annotate(f"{_BASE:.1f} M", (2021, _BASE), xytext=(0, 9), textcoords="offset points", fontsize=11, fontweight="bold", ha="center")
     ax.annotate(
         f"{MD['pop_end_2025_m']:.1f} M",
         (2025, MD["pop_end_2025_m"]),
@@ -134,7 +134,7 @@ def _pop_series(ax, lang: str) -> None:
         fontweight="bold",
         ha="right",
     )
-    ax.annotate("≈7 M (2030)", (2030, 7.0), xytext=(8, 0), textcoords="offset points", color=RED, fontsize=11, fontweight="bold", va="center")
+    ax.annotate(f"≈{PATH['values'][-1]:.1f} M (2030)", (2030, PATH["values"][-1]), xytext=(8, 0), textcoords="offset points", color=RED, fontsize=11, fontweight="bold", va="center")
     ax.set_xlim(2018.5, 2031.2)
     ax.set_ylim(6.2, 11.9)
     ax.set_xticks(range(2019, 2031, 2))
@@ -150,7 +150,7 @@ def _pop_series(ax, lang: str) -> None:
         title_block(
             ax,
             "Despoblación acelerada de Cuba, 2021–2026",
-            f"Brecha vs el stock oficial de 2021: {SC['central']['gap_pct']:.1f}% en 2025, ~25% hacia 2026 (escenario central).",
+            f"Brecha vs la población oficial revisada de 2021: {SC['central']['gap_pct']:.1f}% en 2025, {_GAP26:.1f}% en 2026 (escenario central).",
         )
     else:
         ax.annotate("official series", (2024.6, 10.3), color=BLUE, fontsize=12, fontweight="bold", ha="center")
@@ -160,7 +160,7 @@ def _pop_series(ax, lang: str) -> None:
         title_block(
             ax,
             "Cuba’s 2021–2026 population decline",
-            f"Gap vs the official 2021 stock: {SC['central']['gap_pct']:.1f}% by 2025, ~25% by 2026 (central scenario).",
+            f"Gap vs the revised official 2021 stock: {SC['central']['gap_pct']:.1f}% by 2025, {_GAP26:.1f}% by 2026 (central scenario).",
         )
 
 
@@ -194,7 +194,7 @@ def _scissors(ax, lang: str) -> None:
         ax.annotate("NACIMIENTOS", (2017.1, 118), color=BLUE, fontsize=11.5, fontweight="bold")
         ax.annotate("DEFUNCIONES", (2017.1, 99), color=RED, fontsize=11.5, fontweight="bold")
         ax.set_ylabel("Miles por año")
-        title_block(ax, "La tijera demográfica: mueren casi el doble", f"Aunque nadie emigrara, el país ya se encogería (−{abs(C['vital']['natural_balance_2025']):,} en 2025).".replace(",", " "))
+        title_block(ax, "La tijera demográfica: mueren casi el doble", "Aunque nadie emigrara, el país ya se encogería (−" + f"{abs(C['vital']['natural_balance_2025']):,}".replace(",", " ") + " en 2025).")
     else:
         ax.annotate("BIRTHS", (2017.1, 118), color=BLUE, fontsize=11.5, fontweight="bold")
         ax.annotate("DEATHS", (2017.1, 99), color=RED, fontsize=11.5, fontweight="bold")
@@ -257,17 +257,18 @@ def _excess(ax, lang: str) -> None:
                 fontweight="bold",
                 color=color,
             )
-    # gap callouts on registered bars
+    # gap to the expected count, inside the registered bars
     for i, (e, r) in enumerate(zip(_EXC_EXPECTED_K, _EXC_REGISTERED_K)):
         ax.annotate(
             f"+{r - e:.0f}k",
             (i + 0.18, r),
-            xytext=(18, 0),
+            xytext=(0, -6),
             textcoords="offset points",
-            ha="left",
+            ha="center",
+            va="top",
             fontsize=10.5,
             fontweight="bold",
-            color=INK,
+            color="white",
         )
     ax.set_ylim(0, 165)
     ax.set_yticks([0, 40, 80, 120])
@@ -334,7 +335,8 @@ def _age(ax, lang: str) -> None:
 
 def _triangulation(ax, lang: str) -> None:
     style_ax(ax, grid="x")
-    rows = [(r["source"], float(r["estimate"]), r["role"]) for r in TRI]
+    rows = sorted(((r["source"], float(r["estimate"]), r["role"]) for r in TRI),
+                  key=lambda r: -r[1])
     role_color = {
         "ceiling": CEIL,
         "official": BLUE,
@@ -459,15 +461,17 @@ def _provinces(ax, lang: str) -> None:
 
 def _aging(ax, lang: str = "en") -> None:
     style_ax(ax)
-    yrs = [2000, 2005, 2010, 2015, 2019, 2020, 2021, 2022]
-    y60 = [14.7, 15.7, 17.8, 19.4, 20.4, 21.3, 21.6, 22.3]
-    y014 = [20.5, 19.0, 17.3, 16.5, 16.0, 15.7, 15.7, 15.6]
-    py = [2022, 2025, 2030, 2035]
-    p60 = [22.3, 26.7, 29.4, 33.1]
-    p014 = [15.6, 15.1, 13.8, 12.8]
-    oy = [2019, 2025, 2030, 2035]
-    om = [20.2, 28.0, 35.0, 40.0]
-    ax.axvspan(2022, 2035.6, color=SOFT_GREEN, alpha=0.35, lw=0)
+    # AEC 2025 table 3.12: observed to 2025.
+    yrs = [2002, 2005, 2010, 2015, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    y60 = [14.7, 15.7, 17.8, 19.4, 20.1, 20.4, 21.3, 21.9, 23.3, 24.4, 25.7, 26.7]
+    y014 = [20.5, 19.0, 17.3, 16.5, 16.1, 16.0, 15.7, 15.9, 16.0, 16.1, 15.8, 15.6]
+    # Earlier official projection for 2030 and 2035, joined to the 2025 figure.
+    py = [2025, 2030, 2035]
+    p60 = [26.7, 29.4, 33.1]
+    p014 = [15.6, 13.8, 12.8]
+    oy = [2025, 2030, 2035]
+    om = [26.7, 35.0, 40.0]
+    ax.axvspan(2025, 2035.6, color=SOFT_GREEN, alpha=0.35, lw=0)
     ax.plot(yrs, y60, color=ORANGE, lw=2.8, marker="o", ms=6)
     ax.plot(py, p60, color=ORANGE, lw=2.8, ls=(0, (2, 2)))
     ax.plot(oy, om, color=RED, lw=2.8, ls=(0, (1, 1.4)), marker="D", ms=7, zorder=5)
@@ -488,9 +492,10 @@ def _aging(ax, lang: str = "en") -> None:
     # (2003, 16.0) sat directly on the orange line; the 2010-2018 band above it is clear.
     ax.annotate(l60, (2010.5, 21.4), color=ORANGE, fontsize=10.5, fontweight="bold",
                 ha="left", va="bottom")
-    ax.annotate(lill, (2035, 40), color=RED, fontsize=10.5, fontweight="bold", ha="right", va="bottom")
-    ax.annotate(l014, (2000, 21.3), color=BLUE, fontsize=10.5, fontweight="bold")
-    ax.text(2028.5, 18.5, lproj, color=MUTED, fontsize=10, style="italic", ha="center")
+    ax.annotate(lill, (2035, 40), xytext=(-10, 5), textcoords="offset points", color=RED,
+                fontsize=10.5, fontweight="bold", ha="right", va="bottom")
+    ax.annotate(l014, (2002, 21.4), color=BLUE, fontsize=10.5, fontweight="bold")
+    ax.text(2030.3, 18.5, lproj, color=MUTED, fontsize=10, style="italic", ha="center")
     ax.set_xlim(1999, 2036.5)
     ax.set_ylim(10, 43)
     ax.set_xticks(range(2000, 2036, 5))
@@ -500,16 +505,15 @@ def _aging(ax, lang: str = "en") -> None:
 
 def _waterfall(ax, lang: str = "en") -> None:
     style_ax(ax)
-    # Model D medians on end-2021 → end-2025 window (rounded)
     if lang == "es":
         # "Población real" would contradict the paper's framing: D is a scenario,
         # not a measurement of the living population.
         labels = ["Población\nfin-2021", "Emigración\nneta", "Variación\nnatural",
-                  "Ajuste de\nbase", "Escenario D\nfin-2025"]
+                  "Ajuste de\nbase", "Escenario\ncentral 2025"]
         ylab = "Población (millones)"
-        title = "Adónde fueron 2.2 millones de personas (2021→2025)"
-        sub = ("Medianas del escenario D con priores fijos (~91% emigración); "
-               "no es atribución identificada.")
+        title = f"Adónde fueron {_GAP:.2f} millones de personas (2021→2025)"
+        sub = (f"Descomposición del escenario central con supuestos fijos "
+               f"(~{_EMIG:.0f}% emigración); no es atribución identificada.")
     else:
         labels = ["Population\nend-2021", "Net\nemigration", "Natural\ndecrease",
                   "Baseline\nadjustment", "Living pop.\nend-2025"]
@@ -520,7 +524,7 @@ def _waterfall(ax, lang: str = "en") -> None:
     # Driven from population_scenarios.json. These were hard-coded, so the
     # shipped figure showed 8.59 and a 2.2 M total while the caption on the
     # same page said 8.58 and 2.53 M.
-    steps = list(zip(labels, [11.113, -_MIG, -_NAT, -_U0, _POP],
+    steps = list(zip(labels, [_BASE, -_MIG, -_NAT, -_U0, _POP],
                      ["base", "neg", "neg", "neg", "base"]))
     running = steps[0][1]
     for i, (lab, val, kind) in enumerate(steps):

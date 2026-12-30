@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Load ONEI Excel tables used by the HSDS / Model E pipeline."""
+"""Load the ONEI and WHO tables used by the mortality scripts."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,6 +9,16 @@ import pandas as pd
 from constants import DATA
 
 ONEI = DATA / "onei"
+
+# From 2021 the population by age comes from the revised "effective population"
+# tables (AEC 2023, 2024 and 2025, table 3.3), not from the older workbook, whose
+# 2021-2022 columns predate the restatement.
+EFFECTIVE_FROM = 2021
+OBSERVED_THROUGH = 2025
+_EFFECTIVE_AGES = "effective_midyear_population_by_age_2021_2025.csv"
+_DEATHS_2024_25 = "deaths_by_age_2024_2025.csv"
+_WHO_FILES = ("cuba_morticd10_2017_2020_allcause.csv",
+              "cuba_morticd10_2021_2023.csv")
 
 # ONEI 3.13 cells are demonstrably misaligned from this year on (see
 # cuba_natural_movement docstring).
@@ -59,15 +69,18 @@ def age_structure_shares() -> pd.DataFrame:
     return out.sort_values("year").reset_index(drop=True)
 
 
-def mean_population_by_age(year: int) -> dict[str, float]:
-    """
-    Mid-year population by age group from ONEI 3.3, for 2006-2022.
+def _population_rows(year: int) -> dict[str, float]:
+    """Mid-year population rows as published, keyed '0'..'19', '20-24', ..."""
+    if EFFECTIVE_FROM <= year <= OBSERVED_THROUGH:
+        d = pd.read_csv(ONEI / _EFFECTIVE_AGES, dtype={"age": str})
+        d = d[d["year"] == year]
+        vals = {a: float(v) for a, v in zip(d["age"], d["total"])}
+        vals["Total"] = sum(vals.values())
+        vals["85 y más"] = vals.pop("85+")
+        vals["65 y más"] = sum(vals[k] for k in (
+            "65-69", "70-74", "75-79", "80-84", "85 y más"))
+        return vals
 
-    3.3 is laid out as one column block per year (title carries "año YYYY"), with
-    single years of age 0-19 and then 20-24 ... 55-59, 60-64, 65-74, 75-84, 85+.
-    Returns the groups that ONEI 3.15 deaths can be matched to, plus the
-    within-60+ detail needed to measure (rather than assume) elderly ageing.
-    """
     df = pd.read_excel(_xls("3.3*"), header=None)
     col = None
     for j in range(df.shape[1]):
@@ -77,19 +90,33 @@ def mean_population_by_age(year: int) -> dict[str, float]:
             break
     if col is None:
         raise ValueError(
-            f"Year {year} not found in ONEI 3.3 (published range is 2006-2022)"
-        )
-
-    vals: dict[str, float] = {}
+            f"No mid-year population by age for {year} "
+            f"(available 2006-{OBSERVED_THROUGH})")
+    vals = {}
     for i in range(8, df.shape[0]):
         lab = df.iloc[i, col]
         if not isinstance(lab, str):
             continue
-        key = lab.strip()
         try:
-            vals[key] = float(df.iloc[i, col + 1])
+            vals[lab.strip()] = float(df.iloc[i, col + 1])
         except (TypeError, ValueError):
             continue
+    return vals
+
+
+def mean_population_by_age(year: int) -> dict[str, float]:
+    """
+    Mid-year population by age group, 2006-2025.
+
+    2006-2020 come from the ONEI 3.3 workbook, 2021-2025 from the revised
+    effective-population tables.
+
+    3.3 is laid out as one column block per year (title carries "año YYYY"), with
+    single years of age 0-19 and then 20-24 ... 55-59, 60-64, 65-74, 75-84, 85+.
+    Returns the groups that ONEI 3.15 deaths can be matched to, plus the
+    within-60+ detail needed to measure (rather than assume) elderly ageing.
+    """
+    vals = _population_rows(year)
 
     def _sum(keys: tuple[str, ...]) -> float:
         missing = [k for k in keys if k not in vals]
@@ -97,8 +124,7 @@ def mean_population_by_age(year: int) -> dict[str, float]:
             raise ValueError(f"ONEI 3.3 {year}: missing rows {missing}")
         return sum(vals[k] for k in keys)
 
-    # Older blocks publish 65-74 / 75-84; 2021-2022 split them into five-year
-    # groups. Harmonise to the coarser set so every year is comparable.
+    # Older blocks publish 65-74 / 75-84; from 2021 they are five-year groups. Harmonise to the coarser set so every year is comparable.
     def _grp(coarse: str, fine: tuple[str, ...]) -> float:
         return vals[coarse] if coarse in vals else _sum(fine)
 
@@ -123,6 +149,46 @@ def mean_population_by_age(year: int) -> dict[str, float]:
     }
     out["age_60_plus"] = out["age_60_64"] + out["age_65_plus"]
     return out
+
+
+# WHO Frmat 0 death columns, both sexes summed: Deaths1 is the all-ages total,
+# Deaths2-6 single years 0-4, Deaths7 is 5-9 ... Deaths25 is 95+, Deaths26 unknown.
+AGE5 = ("0-4", "5-9", "10-14", "15-19", "20-24", "25-29", "30-34", "35-39",
+        "40-44", "45-49", "50-54", "55-59", "60-64", "65-69", "70-74", "75-79",
+        "80-84", "85+")
+
+
+def deaths_by_age5(year: int) -> dict[str, float]:
+    """
+    Registered deaths in the 18 standard age groups to 85+, 2017-2025.
+
+    2017-2023: Cuba's submission to the WHO Mortality Database (all causes).
+    2024-2025: Anuario Estadistico de Salud 2025, deaths by age and sex.
+    Deaths of unknown age are spread in proportion.
+    """
+    if year in (2024, 2025):
+        d = pd.read_csv(ONEI / _DEATHS_2024_25, dtype={"age": str})
+        v = dict(zip(d.loc[d["year"] == year, "age"], d.loc[d["year"] == year, "total"]))
+        v["0-4"] = v.pop("0") + v.pop("1-4")
+        return {g: float(v[g]) for g in AGE5}
+    if not 2017 <= year <= 2023:
+        raise ValueError(f"No deaths by five-year age group for {year}")
+    f = _WHO_FILES[0] if year <= 2020 else _WHO_FILES[1]
+    d = pd.read_csv(DATA / "who" / f, low_memory=False)
+    d = d[(d["Year"] == year) & (d["Cause"] == "AAA") & d["Sex"].isin([1, 2])]
+    s = d[[f"Deaths{i}" for i in range(1, 27)]].fillna(0).sum()
+    out = {"0-4": float(s[[f"Deaths{i}" for i in range(2, 7)]].sum())}
+    out.update({g: float(s[f"Deaths{7 + k}"]) for k, g in enumerate(AGE5[1:17])})
+    out["85+"] = float(s[["Deaths23", "Deaths24", "Deaths25"]].sum())
+    known = sum(out.values())
+    return {g: v * (1 + float(s["Deaths26"]) / known) for g, v in out.items()}
+
+
+def registered_deaths_series() -> dict[int, float]:
+    """Registered deaths by calendar year, 2005-2025 (Anuario Estadistico de Salud)."""
+    d = pd.read_csv(DATA / "proxies" / "official_annual_series.csv")
+    d = d[d["series"] == "registered_deaths"]
+    return {int(y): float(v) for y, v in zip(d["year"], d["value"])}
 
 
 def infant_deaths_by_year() -> pd.DataFrame:

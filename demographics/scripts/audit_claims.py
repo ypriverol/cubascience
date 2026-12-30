@@ -30,12 +30,18 @@ STALE = {
     "502159": ("502149", "2022-2025 registered deaths in the identity window"),
     "68149": ("68150", "2025 natural balance (computed)"),
 }
+# Written with or without the Python digit separator.
+STALE_SEPARATED = {
+    "1_?501_?706": ("1273816", "ONEI net emigration 2022-2025 on the restated base"),
+    "71_?374": ("71358", "2024 births, AEC 2025 table 3.13"),
+}
 # Short decimals recur legitimately as other models' interval bounds (Model A's
 # 2026 lower bound is also 8.27), so these are flagged only on a line that names
 # Model D.
 STALE_MODEL_D = {
-    "8.56": ("8.58", "central scenario end-2025 population"),
-    "8.27": ("8.29", "central scenario end-2026 population"),
+    "8.56": ("8.86", "central scenario end-2025 population"),
+    "8.58": ("8.86", "central scenario end-2025 population"),
+    "8.29": ("8.57", "central scenario end-2026 population"),
 }
 
 
@@ -57,13 +63,21 @@ def main() -> int:
     expected_alive = {str(cen["pop_end_2025_m"]), str(cen["pop_end_2026_m"])}
 
     for path in sorted(SCRIPTS.glob("*.py")):
-        if path.name == SELF:
+        # verify_manuscript.py holds the list of retired values, so it names them.
+        if path.name in (SELF, "verify_manuscript.py"):
             continue
         text = path.read_text(encoding="utf-8")
         stripped = re.sub(r"#.*", "", text)
+        # Scripts kept only as a record of earlier versions say so at the top.
+        if re.search(r"RETIRED|SUPERSEDED", text[:600]):
+            continue
 
         for bad, (good, why) in STALE.items():
             if re.search(rf"(?<![\d.]){re.escape(bad)}(?![\d])", stripped):
+                errors.append(f"{path.name}: stale {bad} -> should be {good} ({why})")
+
+        for bad, (good, why) in STALE_SEPARATED.items():
+            if re.search(rf"(?<![\d._]){bad}(?!\d)", stripped):
                 errors.append(f"{path.name}: stale {bad} -> should be {good} ({why})")
 
         for lineno, line in enumerate(stripped.splitlines(), 1):
@@ -87,7 +101,7 @@ def main() -> int:
     v = claims["vital"]
     if v["natural_balance_2025"] != v["births_2025"] - v["deaths_2025"]:
         errors.append("claims.yaml: natural_balance_2025 != births_2025 - deaths_2025")
-    if v["births_2022_2025"] != 325_233 or v["deaths_2022_2025_registered"] != 502_149:
+    if v["births_2022_2025"] != 325_217 or v["deaths_2022_2025_registered"] != 502_149:
         errors.append("claims.yaml: identity-window vital anchors changed unexpectedly")
     ident = (v["official_pop_end_2021"] + v["births_2022_2025"]
              - v["deaths_2022_2025_registered"] - v["onei_pop_end_2025"])
@@ -96,6 +110,19 @@ def main() -> int:
             f"claims.yaml: onei_net_mig_2022_2025 breaks the accounting identity "
             f"({ident} != {v['onei_net_mig_2022_2025']})"
         )
+
+    # The restated base and the residual it implies must be ONEI's own numbers.
+    import csv
+    with open(ROOT / "data" / "onei" / "effective_population_2019_2025.csv") as f:
+        eff = {int(q["year"]): q for q in csv.DictReader(f)}
+    if v["official_pop_end_2021"] != int(eff[2021]["end_year_population"]):
+        errors.append("claims.yaml: end-2021 base is not the current ONEI figure")
+    if v["restated_end_2021"] != (int(eff[2021]["first_published_end_year_population"])
+                                  - int(eff[2021]["end_year_population"])):
+        errors.append("claims.yaml: restated_end_2021 does not match the two ONEI series")
+    declared = -sum(int(eff[y]["net_external_migration"]) for y in range(2022, 2026))
+    if declared != v["onei_net_mig_2022_2025"]:
+        errors.append(f"claims.yaml: onei_net_mig_2022_2025 != sum of ONEI table 3.21 ({declared})")
 
     ds = claims["destinations_settled"]
     if ds["us"] + ds["non_us_total"] != ds["floor_total"]:
@@ -163,13 +190,23 @@ def main() -> int:
             if abs(float(got) - float(want)) > 50:
                 errors.append(f"claims.yaml {name} {got} != artifact {want}")
         for win, key in (("2024_2025", "2024_2025"), ("2020_2025", "2020_2025"),
+                         ("2021_2025", "2021_2025"),
                          ("2022_2025_post_covid", "2022_2025_post_covid")):
-            a = am["cumulative_excess"][key]
-            b = cam["cumulative"][win]
-            for f in ("median", "p05", "p95"):
-                if abs(float(b[f]) - float(a[f])) > 100:
-                    errors.append(
-                        f"claims.yaml cumulative.{win}.{f} {b[f]} != artifact {a[f]}")
+            for name, a, b in (
+                ("cumulative", am["cumulative_excess"][key], cam["cumulative"][win]),
+                ("combined_estimate", am["combined_estimate"]["cumulative"][key],
+                 cam["combined_estimate"][win])):
+                for f in ("median", "p05", "p95"):
+                    if abs(float(b[f]) - float(a[f])) > 100:
+                        errors.append(f"claims.yaml {name}.{win}.{f} {b[f]} "
+                                      f"!= artifact {a[f]}")
+
+    px_f = ART / "mortality_proxies.json"
+    if px_f.exists():
+        px = json.loads(px_f.read_text(encoding="utf-8"))
+        usable = sorted(k for k, q in px["screen"].items() if q["usable_as_death_signal"])
+        if usable != sorted(claims["mortality_proxies"]["usable"]):
+            errors.append(f"claims.yaml mortality_proxies.usable != artifact {usable}")
 
     if errors:
         print("CLAIMS AUDIT FAILED:", file=sys.stderr)

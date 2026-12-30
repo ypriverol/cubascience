@@ -1,0 +1,166 @@
+% Two-page article. The full methods, tables and checks are in main.tex.
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[top=1.5cm,bottom=1.5cm,left=1.7cm,right=1.7cm,columnsep=0.7cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.4ex}{0.3ex}
+\setlength{\bibsep}{1.5pt}
+\pagestyle{empty}
+\graphicspath{{../../../figures/}}
+
+\begin{document}
+\twocolumn[{%
+\begin{center}
+{\LARGE\bfseries Cuba is shrinking: five years of emigration and deaths, 2021--2025\par}
+\vspace{0.5em}
+{Yasset P\'erez-Riverol\par}
+{\small Independent researcher \,·\, \texttt{ypriverol@gmail.com} \,·\, Preprint, 30 December 2026\par}
+\end{center}
+\vspace{0.1em}
+\noindent
+Cuba has had no census since 2012, and its statistics office has twice cut its own population figures.
+We compare the official figures with three scenarios for what they may still miss.
+From the end of 2020 to the end of 2025, the country lost between \textbf{1.75~million people (15.6\%)}, by the government's own count, and \textbf{2.32~million (21.2\%)}, in our highest-loss scenario.
+Emigration accounts for 86\% to 88\% of that loss.
+Of the Cubans aged 20 to 29 in 2020, almost one in four was gone from the official count five years later.
+Over 2021--2025 we also estimate \textbf{138{,}600 more deaths} than pre-crisis death rates would give (90\% range 104{,}000--172{,}000).
+\par\vspace{0.4em}
+\begin{center}
+\includegraphics[width=0.88\textwidth]{i1_fall.png}
+\captionof{figure}{How much of Cuba's population was gone at the end of each year, compared with the end of 2020.}
+\label{fig:fall}
+\end{center}
+\vspace{0.1em}
+}]
+
+\section{How we counted}
+A country's population changes only through births, deaths and migration~\citep{preston2001}.
+We start from the end-2020 population that the statistics office (ONEI) publishes, 11{,}181{,}595, and use its totals for 2021--2025: 424{,}313 births, 669{,}794 deaths and a net emigration of 1{,}501{,}491 people~\citep{onei_aec}.
+
+These figures may still miss three groups: people who had left before 2022 but were still counted, emigrants not yet recorded, and deaths never registered.
+Each scenario sets a value for all three (Table~\ref{tab:scen}).
+We treat the first group as gone before 2021 and leave it out of the loss; if all of it left during 2021, the highest loss is about 23\%.
+For 2021 every scenario uses the official figures.
+The values are assumptions, so the range between scenarios is not a confidence interval.
+
+ONEI puts 227{,}675 net departures in 2021, and some of these people may have left earlier.
+Counting only from the end of 2021, as the full report does, the loss is 13.3\% to 19.0\%.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Official & Low & Central & High \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Assumed from 2022}} \\
+Left before 2022 (thousands) & 0 & 12 & 116 & 227 \\
+Emigration, times official & 1.00 & 1.09 & 1.34 & 1.42 \\
+Deaths, times registered & 1.00 & 1.02 & 1.03 & 1.08 \\
+\multicolumn{5}{@{}l}{\textit{Result}} \\
+Population, end of 2025 (M) & 9.43 & 9.30 & 8.86 & 8.64 \\
+Loss since end of 2020 (M) & 1.75 & 1.87 & 2.20 & 2.32 \\
+Loss (\%) & 15.6 & 16.8 & 19.9 & 21.2 \\
+\bottomrule
+\end{tabular}
+\caption{The official figures and our three scenarios (conservative, central and upper in the full report). M: millions.}
+\label{tab:scen}
+\end{table}
+
+\section{A sudden fall}
+Cuba's population had hardly changed for decades: it grew by only 2\% between 1995 and 2020.
+Then, even in the official figures, it fell from 11.18~million to 9.43~million in five years (Figure~\ref{fig:fall}).
+The largest drop came in 2022, 4.2\% in one year, and in 2025 the country still lost 3.2\%.
+Our scenarios put the end-2025 population between 8.64 and 9.30~million.
+Independent studies go lower, to 8.0--8.6~million~\citep{albizu2024,albizu2025}.
+The United Nations projection still shows about 10.9~million, because it assumes little emigration~\citep{un_wpp}.
+
+\section{The young left}
+Figure~\ref{fig:young} follows the same birth years through ONEI's own tables, so ageing does not affect it.
+The number of Cubans aged 20 to 29 in 2020 had fallen by 24\% five years later.
+Fewer than 1 in 100 of them had died; nearly all the rest were living abroad.
+Some had left before 2020: ONEI changed whom it counts in 2021 and has not published the effect by age.
+Among people aged 45 to 59 in 2020, the fall was 13\%.
+
+Many of those who left were of an age to have children.
+Births fell from 105{,}038 in 2020 to 68{,}064 in 2025, a drop of 35\%.
+In 2025 there were two deaths for every birth (Figure~\ref{fig:births}).
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.455\textwidth}
+\includegraphics[width=\linewidth]{i2_generation.png}
+\caption{Share of each age group that left the official count.}
+\label{fig:young}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\textwidth}
+\includegraphics[width=\linewidth]{i3_deaths.png}
+\caption{Deaths above pre-crisis rates, by year.}
+\label{fig:deaths}
+\end{minipage}
+\end{figure*}
+
+\section{More deaths in a smaller country}
+Cuba registered 27{,}100 more deaths in 2025 than in 2019, although it had fewer people.
+An older population explains part of this, about 17{,}600 deaths a year.
+
+To measure the rest, we compare deaths at each age with two baselines: the rates of 2019, and the slow rise that Cuba already had before the crisis~\citep{kitagawa1955,who_mortality_db}.
+We chose to give each baseline half of the weight, and we allow for some unregistered deaths.
+The result is 138{,}600 extra deaths over 2021--2025, of which about 62{,}000 were in 2021, the year of the main COVID wave.
+From 2022 to 2025 there were 76{,}900 (48{,}300--103{,}600), and the number was still rising in 2025 (Figure~\ref{fig:deaths}).
+
+These are deaths above the expected number, not deaths with a known cause.
+We do not measure possible reasons such as blackouts, shortages of medicines or epidemics.
+
+\section{Can the death register be trusted?}
+We compared it with six other official series~\citep{onei_aec,minsap_aes}.
+Only two follow deaths closely, both from the pension system.
+They show no sign of missing deaths in 2021--2022, but they do not show the rise of 2023--2024, which rests on the register alone.
+The other four follow other causes, and we found no official count of empty homes or burials.
+
+\section{What we cannot know yet}
+Only a census can settle how many people live in Cuba.
+All the official series come from the same state, so they may share errors.
+Estimates based on death counts alone are lower for 2022--2023~\citep{karlinsky2021}, partly because they do not allow for the shrinking population.
+
+\section{Why it matters}
+Emigration can turn around.
+The deaths cannot, and neither can the births that did not happen.
+With so many young adults gone, Cuba is likely to keep ageing and to have few births even if people stop leaving.
+Schools, hospitals and pensions need plans for the country that remains, and that starts with counting it.
+
+\section{Data and code}
+The data, code, checks and a full report are at \href{https://github.com/ypriverol/cubascience}{github.com/ypriverol/cubascience}. This preprint has not been peer reviewed. Competing interests: none.
+
+\newpage
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{i4_births_deaths.png}
+\captionof{figure}{Registered births and deaths, 2020--2025.}
+\label{fig:births}
+\end{minipage}
+
+{\footnotesize\raggedright
+\begin{thebibliography}{9}
+\bibitem{preston2001} Preston SH, Heuveline P, Guillot M. \textit{Demography: Measuring and Modeling Population Processes}. Blackwell, 2001.
+\bibitem{onei_aec} ONEI. \textit{Anuario Estad\'istico de Cuba 2025}. Havana, 2026. \href{https://www.onei.gob.cu/publicaciones/anuarios}{onei.gob.cu}
+\bibitem{albizu2024} Albizu-Campos Espi\~neira JC. Cuba. Una r\'apida mirada a la emigraci\'on y la poblaci\'on. \href{https://horizontecubano.law.columbia.edu/news/cuba-una-rapida-mirada-la-emigracion-y-la-poblacion}{Horizonte Cubano}, Columbia Law School, 2024.
+\bibitem{albizu2025} Albizu-Campos Espi\~neira JC. Cuba: Demographic or systemic crisis? \href{https://horizontecubano.law.columbia.edu/news/cuba-demographic-or-systemic-crisis}{Horizonte Cubano}, Columbia Law School, 2025.
+\bibitem{un_wpp} United Nations. \textit{World Population Prospects 2024}. \href{https://population.un.org/wpp/}{population.un.org/wpp}
+\bibitem{kitagawa1955} Kitagawa EM. Components of a difference between two rates. \textit{J Am Stat Assoc} 1955;50:1168--1194. \href{https://doi.org/10.1080/01621459.1955.10501299}{doi:10.1080/01621459.1955.10501299}
+\bibitem{who_mortality_db} World Health Organization. \textit{WHO Mortality Database}: Cuba, 2017--2023. \href{https://platform.who.int/mortality}{platform.who.int/mortality}
+\bibitem{minsap_aes} Ministerio de Salud P\'ublica. \textit{Anuario Estad\'istico de Salud 2025}. Havana, 2026. \href{https://temas.sld.cu/estadisticassalud/}{temas.sld.cu/estadisticassalud}
+\bibitem{karlinsky2021} Karlinsky A, Kobak D. Tracking excess mortality across countries during the COVID-19 pandemic with the World Mortality Dataset. \textit{eLife} 2021;10:e69336. \href{https://doi.org/10.7554/eLife.69336}{doi:10.7554/eLife.69336}
+\end{thebibliography}
+}
+\end{document}

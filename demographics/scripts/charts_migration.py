@@ -3,11 +3,11 @@
 Figure: the migration claim, in three panels.
 
 Panel A  WHO leaves -- age composition of emigrants against remaining residents.
-Panel B  WHAT ONEI SAYS -- declared net migration against what other countries
-         recorded arriving. In 2021 and 2022 ONEI reports net *positive*
-         migration while the US alone registered 54,818 and 313,506 arrivals.
+Panel B  WHAT ONEI SAYS -- net emigration as first published and as restated,
+         against arrivals recorded by the US. ONEI first declared net arrivals of
+         169 and 991 for 2021 and 2022, then restated both years.
 Panel C  HOW MUCH IS DOCUMENTED -- the bridge from a settled floor of 1.05 M to
-         the ~2.0 M migration engine. Only the floor is ledger-like.
+         the central scenario's 1.71 M. Only the floor is ledger-like.
 
 Panels A and B were previously separate figures; merged because they make one
 argument and were read as two.
@@ -37,9 +37,9 @@ from plot_style import (  # noqa: E402
 
 TEXT = {
     "en": {
-        "ta": "ONEI reports almost no one left in 2021–22",
-        "sa": "Net migration ONEI declares, against Cubans other countries recorded arriving.",
-        "onei": "ONEI declared net outflow",
+        "ta": "ONEI first reported no exodus in 2021–22, then restated it",
+        "sa": "Net emigration declared by ONEI against Cuban arrivals recorded by the US.",
+        "onei": "ONEI net outflow, restated",
         "ext": "Recorded arrivals, US alone",
         "yl_a": "People per year (thousands)",
         "tb": "Only the first step is a ledger",
@@ -48,12 +48,12 @@ TEXT = {
         "steps": ["Settled floor\n(US admin +\nnon-US)", "ONEI net\n2022–25",
                   "Albizu-Campos\ntype net", "Central\nscenario"],
         "kinds": ["documented", "official", "independent", "prior"],
-        "net_in": "ONEI declares net ARRIVALS in both years: +169 and +991",
+        "net_in": "First published by ONEI: net arrivals of 169 and 991",
     },
     "es": {
-        "ta": "La ONEI dice que casi nadie se fue en 2021–22",
-        "sa": "Saldo migratorio declarado por la ONEI, frente a los cubanos que otros países registraron llegando.",
-        "onei": "Salida neta declarada por la ONEI",
+        "ta": "La ONEI no declaró el éxodo de 2021–22 y luego lo corrigió",
+        "sa": "Emigración neta declarada por la ONEI frente a las llegadas de cubanos registradas por EE.UU.",
+        "onei": "Salida neta según la ONEI, corregida",
         "ext": "Llegadas registradas, solo EE.UU.",
         "yl_a": "Personas por año (miles)",
         "tb": "Solo el primer paso es un libro mayor",
@@ -62,7 +62,7 @@ TEXT = {
         "steps": ["Piso asentados\n(admin. EE.UU.\n+ no EE.UU.)", "Neto ONEI\n2022–25",
                   "Neto tipo\nAlbizu-Campos", "Escenario\ncentral"],
         "kinds": ["documentado", "oficial", "independiente", "prior"],
-        "net_in": "La ONEI declara LLEGADAS netas en ambos años: +169 y +991",
+        "net_in": "Publicado primero por la ONEI: llegadas netas de 169 y 991",
     },
 }
 
@@ -73,10 +73,7 @@ def _panel_a(ax, t: dict) -> None:
     rows = [r for r in rep["tests"] if r["test"] == "T5_external_contradiction"]
     rows.sort(key=lambda r: r["year"])
     years = [r["year"] for r in rows]
-    # Declared net outflow is 0 in years ONEI reported net *inflow*; show the
-    # signed value so the +169 / +991 absurdity is visible rather than clipped.
-    declared = {2021: -0.169, 2022: -0.991, 2024: 251.221}
-    onei = np.array([declared[y] for y in years])
+    onei = np.array([r["declared_net_outflow"] / 1e3 for r in rows])
     ext = np.array([r["us_arrivals_only"] / 1e3 for r in rows])
 
     x = np.arange(len(years))
@@ -87,16 +84,12 @@ def _panel_a(ax, t: dict) -> None:
            edgecolor="white", linewidth=1.4, zorder=3)
     ax.axhline(0, color=INK2, lw=1.1, zorder=4)
 
-    # A bar of -169 people is invisible and "-169" reads as a departure count.
-    # State what ONEI actually claimed: net ARRIVALS exceeded departures.
     for xi, v in zip(x - w / 2, onei):
         if v >= 1:
             ax.annotate(f"{v:,.0f}k", (xi, v), xytext=(0, 6),
                         textcoords="offset points", ha="center", fontsize=10,
                         fontweight="bold", color=BLUE)
-    # One consolidated callout below the axis. Per-bar labels for the near-zero
-    # years collided with each other and with the neighbouring red bars; the
-    # missing blue bar already makes the visual point.
+    # What ONEI first published for the two years, below the axis.
     ax.annotate(t["net_in"], (0.5, 0), xytext=(0, -12), textcoords="offset points",
                 ha="center", va="top", fontsize=9.5, fontweight="bold", color=BLUE)
     for xi, v in zip(x + w / 2, ext):
@@ -105,7 +98,7 @@ def _panel_a(ax, t: dict) -> None:
     ax.set_xticks(x)
     ax.set_xticklabels([str(y) for y in years])
     ax.set_ylabel(t["yl_a"])
-    ax.set_ylim(-52, 440)
+    ax.set_ylim(-52, 600)  # headroom keeps the legend clear of the 2022 bar label
     ax.legend(fontsize=9.5, loc="upper right")
     title_block(ax, t["ta"], t["sa"])
 
@@ -137,6 +130,8 @@ def build(lang: str) -> Path:
     t = TEXT[lang]
     fig, axes = plt.subplots(1, 3, figsize=(19.2, 5.1))
     _age(axes[0], lang)
+    ticks = [lab.get_text().replace(" (", "\n(") for lab in axes[0].get_xticklabels()]
+    axes[0].set_xticks(range(len(ticks)), ticks)  # one third of the width: wrap the age bands
     _panel_a(axes[1], t)
     _panel_b(axes[2], t)
     fig.tight_layout(w_pad=3.4)

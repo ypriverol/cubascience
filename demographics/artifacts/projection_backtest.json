@@ -1,122 +1,40 @@
 {
-  "what": "cohort projection rule run forward from observed 2019, compared against observed 2020-2022 (ONEI 3.3)",
-  "horizon": "three years, matching 2023->2025 past the 2022 anchor",
-  "arms": {
-    "no_migration": [
-      {
-        "year": 2020,
-        "horizon": 1,
-        "projected_60_plus": 2389331,
-        "observed_60_plus": 2357313,
-        "error": 32018,
-        "error_pct": 1.36
-      },
-      {
-        "year": 2021,
-        "horizon": 2,
-        "projected_60_plus": 2474597,
-        "observed_60_plus": 2392196,
-        "error": 82401,
-        "error_pct": 3.44
-      },
-      {
-        "year": 2022,
-        "horizon": 3,
-        "projected_60_plus": 2561782,
-        "observed_60_plus": 2438100,
-        "error": 123682,
-        "error_pct": 5.07
-      }
-    ],
-    "elderly_share_8pct": [
-      {
-        "year": 2020,
-        "horizon": 1,
-        "projected_60_plus": 2372531,
-        "observed_60_plus": 2357313,
-        "error": 15218,
-        "error_pct": 0.65
-      },
-      {
-        "year": 2021,
-        "horizon": 2,
-        "projected_60_plus": 2441594,
-        "observed_60_plus": 2392196,
-        "error": 49399,
-        "error_pct": 2.06
-      },
-      {
-        "year": 2022,
-        "horizon": 3,
-        "projected_60_plus": 2513189,
-        "observed_60_plus": 2438100,
-        "error": 75089,
-        "error_pct": 3.08
-      }
-    ],
-    "no_migration_actual_rates": [
-      {
-        "year": 2020,
-        "horizon": 1,
-        "projected_60_plus": 2387450,
-        "observed_60_plus": 2357313,
-        "error": 30137,
-        "error_pct": 1.28
-      },
-      {
-        "year": 2021,
-        "horizon": 2,
-        "projected_60_plus": 2424786,
-        "observed_60_plus": 2392196,
-        "error": 32591,
-        "error_pct": 1.36
-      },
-      {
-        "year": 2022,
-        "horizon": 3,
-        "projected_60_plus": 2506369,
-        "observed_60_plus": 2438100,
-        "error": 68269,
-        "error_pct": 2.8
-      }
-    ],
-    "elderly_share_8pct_actual_rates": [
-      {
-        "year": 2020,
-        "horizon": 1,
-        "projected_60_plus": 2370650,
-        "observed_60_plus": 2357313,
-        "error": 13337,
-        "error_pct": 0.57
-      },
-      {
-        "year": 2021,
-        "horizon": 2,
-        "projected_60_plus": 2392094,
-        "observed_60_plus": 2392196,
-        "error": -101,
-        "error_pct": -0.0
-      },
-      {
-        "year": 2022,
-        "horizon": 3,
-        "projected_60_plus": 2458172,
-        "observed_60_plus": 2438100,
-        "error": 20073,
-        "error_pct": 0.82
-      }
-    ]
-  },
-  "unmodelled_60_plus_excess_deaths": {
-    "2020": 1914,
-    "2021": 48120,
-    "2022": 7893
-  },
-  "finding": {
-    "direction": "under the 2019 schedule the rule OVERSHOOTS the 60+ count at every horizon",
-    "what_the_overshoot_mostly_is": "unmodelled 2020-2022 excess mortality, not cohort-flow error: with each year's actual rates the 8%-arm horizon-2 error collapses from +49,399 to -101, and 2021 alone contributes +48,120 unmodelled 60+ excess deaths",
-    "magnitude_is_NOT_reported": "a window whose middle year is a pandemic cannot calibrate a 2023-2026 horizon. An earlier version published a death count from this exercise; it was withdrawn.",
-    "mechanism_that_survives": "depletion at the 2019 schedule under-depletes whenever actual mortality exceeds 2019, raising E_t and so lowering the reported excess. The 8% elderly share applied to the 2023 catch-up pushes the other way by a comparable amount, so we do not claim a net direction for the projection as configured.",
-    "why_the_noise_term_does_not_cover_it": "projection error entered as a symmetric N(0, 1.5%) draw, which has zero mean and cannot represent a one-sided bias."
-  }
+  "what": "one-year-ahead projection of the 60+ population against the published mid-year tables",
+  "rows": [
+    {
+      "from": 2021,
+      "to": 2022,
+      "projected_60_plus": 2406550,
+      "observed_60_plus": 2403746,
+      "error": 2804,
+      "error_pct": 0.12
+    },
+    {
+      "from": 2022,
+      "to": 2023,
+      "projected_60_plus": 2463681,
+      "observed_60_plus": 2440048,
+      "error": 23633,
+      "error_pct": 0.97
+    },
+    {
+      "from": 2023,
+      "to": 2024,
+      "projected_60_plus": 2503860,
+      "observed_60_plus": 2479490,
+      "error": 24370,
+      "error_pct": 0.98
+    },
+    {
+      "from": 2024,
+      "to": 2025,
+      "projected_60_plus": 2529857,
+      "observed_60_plus": 2513158,
+      "error": 16699,
+      "error_pct": 0.66
+    }
+  ],
+  "max_abs_error_pct": 0.98,
+  "projection_sd_used_pct": 1.0,
+  "reading": "the rule overshoots every year, by less than the 1% term used for 2026. Too many elderly raises expected deaths, so the 2026 excess is more likely to be understated than overstated."
 }

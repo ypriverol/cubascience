@@ -18,7 +18,7 @@ _claims = get_claims()
 _v = _claims["vital"]
 
 OFFICIAL_2019 = int(_v["official_pop_2019"])
-OFFICIAL_2021 = 11_113_215  # official end-2021 stock: the single base the paper uses
+OFFICIAL_2021 = int(_v["official_pop_end_2021"])  # revised stock: the single base
 BIRTHS_2020_25 = int(_v["births_2020_2025"])
 DEATHS_2020_25 = int(_v["deaths_2020_2025_registered"])
 R_MIG_ONEI = int(_v["onei_net_mig_2020_2025"])

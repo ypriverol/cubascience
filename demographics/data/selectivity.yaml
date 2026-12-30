@@ -2,7 +2,7 @@
 # Charts use the age-band percentages below; sex-ratio claims are intentionally conservative.
 
 meta:
-  version: "2026-08-02"
+  version: "2026-12-30"
   status: "age bands sourced; sex-ratio point estimates withheld pending ONEI disaggregation"
 
 age_composition:
@@ -12,11 +12,12 @@ age_composition:
     age_60_plus_pct: 8
     source: "Albizu-Campos (2023–2024) emigration-age synthesis; consistent with ONEI 77% working-age narrative in claims.yaml"
     class: derived
+    check: "Population by age, births and deaths by age in ONEI tables imply 10.8 / 78.8 / 10.4 for mid-2020 to mid-2025 (scripts/mortality_proxies.py)"
   remaining_official_structure:
     age_0_14_pct: 16
     age_15_59_pct: 57
     age_60_plus_pct: 26.7
-    source: "ONEI Indicadores 2025 official age structure (not Model-D-consistent stock)"
+    source: "60+ share: ONEI AEC 2025 table 3.12, end-2025 (official stock, not the central scenario). Other bands: ONEI Indicadores 2025"
     class: observed
 
 median_age:

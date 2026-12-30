@@ -2,7 +2,7 @@
   "question": "How many Cuban deaths could be going unregistered?",
   "year": 2025,
   "registered_deaths": 136214,
-  "expected_deaths_2019_schedule": 112076,
+  "expected_deaths_2019_schedule": 108358,
   "anchors_2019": {
     "total_deaths": 109080,
     "population_60_plus": 2307646,
@@ -10,9 +10,9 @@
     "share_of_deaths_at_60_plus_pct": 82.1
   },
   "stocks_2025_midyear": {
-    "official": 9590000,
-    "model_d": 8834032,
-    "population_60_plus": 2604090
+    "official": 9591300,
+    "model_d": 9064857,
+    "population_60_plus": 2492673
   },
   "sweep": [
     {
@@ -21,10 +21,10 @@
       "true_deaths_2025": 136214,
       "deaths_never_registered": 0,
       "cdr_official_stock": 14.2,
-      "cdr_model_d_stock": 15.42,
-      "rate_60_plus_per_1000": 42.9,
-      "rate_60_plus_vs_2019_pct": 10.7,
-      "attributable_2025": 24138,
+      "cdr_model_d_stock": 15.03,
+      "rate_60_plus_per_1000": 44.8,
+      "rate_60_plus_vs_2019_pct": 15.6,
+      "attributable_2025": 27856,
       "vs_cuba_2021_peak_pct": -18.7
     },
     {
@@ -33,10 +33,10 @@
       "true_deaths_2025": 140300,
       "deaths_never_registered": 4086,
       "cdr_official_stock": 14.63,
-      "cdr_model_d_stock": 15.88,
-      "rate_60_plus_per_1000": 44.2,
-      "rate_60_plus_vs_2019_pct": 14.0,
-      "attributable_2025": 28224,
+      "cdr_model_d_stock": 15.48,
+      "rate_60_plus_per_1000": 46.2,
+      "rate_60_plus_vs_2019_pct": 19.1,
+      "attributable_2025": 31942,
       "vs_cuba_2021_peak_pct": -16.3
     },
     {
@@ -44,11 +44,11 @@
       "hidden_pct": 6.0,
       "true_deaths_2025": 144387,
       "deaths_never_registered": 8173,
-      "cdr_official_stock": 15.06,
-      "cdr_model_d_stock": 16.34,
-      "rate_60_plus_per_1000": 45.5,
-      "rate_60_plus_vs_2019_pct": 17.3,
-      "attributable_2025": 32311,
+      "cdr_official_stock": 15.05,
+      "cdr_model_d_stock": 15.93,
+      "rate_60_plus_per_1000": 47.5,
+      "rate_60_plus_vs_2019_pct": 22.5,
+      "attributable_2025": 36029,
       "vs_cuba_2021_peak_pct": -13.9
     },
     {
@@ -57,10 +57,10 @@
       "true_deaths_2025": 148473,
       "deaths_never_registered": 12259,
       "cdr_official_stock": 15.48,
-      "cdr_model_d_stock": 16.81,
-      "rate_60_plus_per_1000": 46.8,
-      "rate_60_plus_vs_2019_pct": 20.6,
-      "attributable_2025": 36397,
+      "cdr_model_d_stock": 16.38,
+      "rate_60_plus_per_1000": 48.9,
+      "rate_60_plus_vs_2019_pct": 26.0,
+      "attributable_2025": 40115,
       "vs_cuba_2021_peak_pct": -11.4
     },
     {
@@ -69,10 +69,10 @@
       "true_deaths_2025": 156646,
       "deaths_never_registered": 20432,
       "cdr_official_stock": 16.33,
-      "cdr_model_d_stock": 17.73,
-      "rate_60_plus_per_1000": 49.4,
-      "rate_60_plus_vs_2019_pct": 27.3,
-      "attributable_2025": 44570,
+      "cdr_model_d_stock": 17.28,
+      "rate_60_plus_per_1000": 51.6,
+      "rate_60_plus_vs_2019_pct": 32.9,
+      "attributable_2025": 48288,
       "vs_cuba_2021_peak_pct": -6.6
     },
     {
@@ -81,10 +81,10 @@
       "true_deaths_2025": 163457,
       "deaths_never_registered": 27243,
       "cdr_official_stock": 17.04,
-      "cdr_model_d_stock": 18.5,
-      "rate_60_plus_per_1000": 51.5,
-      "rate_60_plus_vs_2019_pct": 32.8,
-      "attributable_2025": 51381,
+      "cdr_model_d_stock": 18.03,
+      "rate_60_plus_per_1000": 53.8,
+      "rate_60_plus_vs_2019_pct": 38.7,
+      "attributable_2025": 55099,
       "vs_cuba_2021_peak_pct": -2.5
     },
     {
@@ -93,10 +93,10 @@
       "true_deaths_2025": 177078,
       "deaths_never_registered": 40864,
       "cdr_official_stock": 18.46,
-      "cdr_model_d_stock": 20.05,
-      "rate_60_plus_per_1000": 55.8,
-      "rate_60_plus_vs_2019_pct": 43.9,
-      "attributable_2025": 65002,
+      "cdr_model_d_stock": 19.53,
+      "rate_60_plus_per_1000": 58.3,
+      "rate_60_plus_vs_2019_pct": 50.3,
+      "attributable_2025": 68720,
       "vs_cuba_2021_peak_pct": 5.6
     },
     {
@@ -104,11 +104,11 @@
       "hidden_pct": 40.0,
       "true_deaths_2025": 190700,
       "deaths_never_registered": 54486,
-      "cdr_official_stock": 19.89,
-      "cdr_model_d_stock": 21.59,
-      "rate_60_plus_per_1000": 60.1,
-      "rate_60_plus_vs_2019_pct": 54.9,
-      "attributable_2025": 78624,
+      "cdr_official_stock": 19.88,
+      "cdr_model_d_stock": 21.04,
+      "rate_60_plus_per_1000": 62.8,
+      "rate_60_plus_vs_2019_pct": 61.8,
+      "attributable_2025": 82342,
       "vs_cuba_2021_peak_pct": 13.8
     },
     {
@@ -116,30 +116,30 @@
       "hidden_pct": 50.0,
       "true_deaths_2025": 204321,
       "deaths_never_registered": 68107,
-      "cdr_official_stock": 21.31,
-      "cdr_model_d_stock": 23.13,
-      "rate_60_plus_per_1000": 64.4,
-      "rate_60_plus_vs_2019_pct": 66.0,
-      "attributable_2025": 92245,
+      "cdr_official_stock": 21.3,
+      "cdr_model_d_stock": 22.54,
+      "rate_60_plus_per_1000": 67.3,
+      "rate_60_plus_vs_2019_pct": 73.4,
+      "attributable_2025": 95963,
       "vs_cuba_2021_peak_pct": 21.9
     }
   ],
   "verdicts": [
     {
       "dfac": 1.0,
-      "verdict": "plausible \u2014 inside the spread between Cuba's own official sources for a single year (~9.6%)"
+      "verdict": "plausible \u2014 of the same order as in 2022, when the first reported total was 7.5% above the final one"
     },
     {
       "dfac": 1.03,
-      "verdict": "plausible \u2014 inside the spread between Cuba's own official sources for a single year (~9.6%)"
+      "verdict": "plausible \u2014 of the same order as in 2022, when the first reported total was 7.5% above the final one"
     },
     {
       "dfac": 1.06,
-      "verdict": "plausible \u2014 inside the spread between Cuba's own official sources for a single year (~9.6%)"
+      "verdict": "plausible \u2014 of the same order as in 2022, when the first reported total was 7.5% above the final one"
     },
     {
       "dfac": 1.09,
-      "verdict": "plausible \u2014 inside the spread between Cuba's own official sources for a single year (~9.6%)"
+      "verdict": "plausible \u2014 of the same order as in 2022, when the first reported total was 7.5% above the final one"
     },
     {
       "dfac": 1.15,
@@ -175,10 +175,10 @@
       "value": 22,
       "note": "Six-month excess after Hurricane Maria (Kishore et al. 2018)."
     },
-    "onei_internal_disagreement_2023_pct": {
-      "value": 9.6,
-      "note": "Three official 2023 death totals: 129,049 / 120,098 / 117,746. The spread between official sources is itself ~9.6% -- an empirical floor on how much reporting slack demonstrably exists."
+    "revision_of_the_2022_total_pct": {
+      "value": 7.5,
+      "note": "The 2022 total was first reported as 129,049 and later published as 120,098, with no explanation. It is the only documented cut to a published Cuban death total."
     }
   },
-  "reading": "Under-registration (A) and excess mortality (B) are different quantities. Even at Dfac = 1.00 -- perfect registration -- the attributable toll in 2025 is ~24,200, because the crisis kills mostly through deaths that ARE recorded but should not have happened. Raising Dfac adds to that, but the register's own behaviour in 2021 (a published 54% surge) argues it does not hide at scale."
+  "reading": "Under-registration (A) and excess mortality (B) are different quantities. Even at Dfac = 1.00 -- perfect registration -- the excess in 2025 is about 27,900, because the crisis kills mostly through deaths that ARE recorded but should not have happened. Raising Dfac adds to that, but the register's own behaviour in 2021 (a published 54% surge) argues it does not hide at scale."
 }
