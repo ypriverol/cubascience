@@ -63,6 +63,9 @@ def test_five_year_loss():
         assert abs(five["loss_since_end_2020"] - first - out["loss_since_end_2021"]) < 1, name
         start = mp.P2020 - out["U0"]
         assert abs(five["loss_since_end_2020_pct"] - 100 * (1 - out["pop_end_2025"] / start)) < 1e-6, name
+        late = five["loss_since_end_2020_pct_if_u0_left_in_2021"]
+        assert abs(late - 100 * (1 - out["pop_end_2025"] / mp.P2020)) < 1e-6, name
+        assert late >= five["loss_since_end_2020_pct"] - 1e-6, name
         by_year = list(five["loss_since_end_2020_pct_by_year"].values())
         assert by_year == sorted(by_year) and len(by_year) == 5, name
 

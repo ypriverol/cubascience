@@ -104,9 +104,9 @@ def generation(es):
                  "Cuba pierde a sus\nadultos jóvenes" if es else "Cuba is losing its\nyoung adults",
                  "De cada 100 cubanos de cada edad, cuántos\ndesaparecieron del conteo oficial en cinco años" if es else
                  "Of every 100 Cubans of each age, how many\nvanished from the official count in five years",
-                 "Mismas personas, mediados de 2020 a mediados de 2025.\nEdad en 2025; incluye fallecidos. Datos: ONEI" if es else
-                 "Same people followed from mid-2020 to mid-2025.\nAge in 2025; includes deaths. Data: ONEI", es)
-    ax = fig.add_axes([0.175, 0.125, 0.735, 0.545])
+                 "Mismos años de nacimiento, mediados de 2020 a mediados de 2025.\nEdad en 2025; incluye fallecidos. Desde 2021 la ONEI ya no cuenta\na quienes pasan más de medio año fuera. Datos: ONEI" if es else
+                 "Same birth years, mid-2020 to mid-2025. Age in 2025; includes\ndeaths. Since 2021 ONEI leaves out people who spend more than\nhalf the year abroad. Data: ONEI", es)
+    ax = fig.add_axes([0.175, 0.15, 0.735, 0.52])
     for k, r in enumerate(rows):
         gone = 100 * (1 - r["people_2025"] / r["people_2020"])
         hot = gone >= 20
@@ -191,9 +191,9 @@ def one_in_four(es):
                  "Casi 1 de cada 4\njóvenes ya no está" if es else "Almost 1 in 4 young\nCubans is gone",
                  f"De cada 100 cubanos de 20 a 29 años en 2020,\n{gone} ya no estaban en el conteo oficial en 2025" if es else
                  f"Of every 100 Cubans aged 20 to 29 in 2020,\n{gone} were no longer in the official count in 2025",
-                 "Mediados de 2020 a mediados de 2025. Casi todos emigraron:\nmenos de 1 de cada 100 murió. Datos: ONEI" if es else
-                 "Mid-2020 to mid-2025. Nearly all emigrated: fewer than\n1 in 100 died. Data: ONEI", es, size=40)
-    ax = fig.add_axes([0.05, 0.125, 0.90, 0.53])
+                 "Mediados de 2020 a mediados de 2025. Menos de 1 de cada 100 murió;\ncasi todos los demás viven fuera. Algunos salieron antes de 2020:\nen 2021 la ONEI cambió a quién cuenta. Datos: ONEI" if es else
+                 "Mid-2020 to mid-2025. Fewer than 1 in 100 died; nearly all the\nrest live abroad. Some left before 2020: in 2021 ONEI changed\nwho it counts. Data: ONEI", es, size=40)
+    ax = fig.add_axes([0.05, 0.145, 0.90, 0.51])
     for k in range(100):
         person(ax, k % 20, 2 * (4 - k // 20), RED if k % 20 >= 20 - gone // 5 - (k // 20 < gone % 5) else NAVY)
     ax.set_xlim(0.1, 19.9)

@@ -1,0 +1,10 @@
+indicator,first_year,first_value,last_year,last_value,unit,source,url
+doctors,2021,106131,2025,71635,doctors,"MINSAP, Anuario Estadistico de Salud 2025, table 102",https://files.sld.cu/dne/files/2026/10/AES-18-10-26.-Versi%C3%B3n-electr%C3%B3nica.pdf
+surgical_operations,2019,1202388,2025,692764,operations,"MINSAP, Anuario Estadistico de Salud 2025, table 135",https://files.sld.cu/dne/files/2026/10/AES-18-10-26.-Versi%C3%B3n-electr%C3%B3nica.pdf
+infant_mortality,2019,5.0,2025,9.9,"deaths under one year per 1,000 live births","MINSAP, Anuario Estadistico de Salud 2025, table 23",https://files.sld.cu/dne/files/2026/10/AES-18-10-26.-Versi%C3%B3n-electr%C3%B3nica.pdf
+gdp_change,2018,,2025,-15,"percent, 'around'","UN Resident Coordinator in Cuba, press briefing, 15 December 2026",https://news.un.org/en/story/2026/12/1169010
+people_in_need,,,2026,4200000,people,"UN action plan for Cuba as expanded in March 2026; UN press briefing, 15 December 2026",https://news.un.org/en/story/2026/12/1169010
+essential_medicines_unavailable,,,2026,76,percent,"UN press briefing, 15 December 2026",https://news.un.org/en/story/2026/12/1169010
+water_cut_over_two_weeks,,,2026,2300000,"people, 'more than'","UN press briefing, 15 December 2026",https://news.un.org/en/story/2026/12/1169010
+food_aid,,,2026,900000,"people receiving food aid; situation 'equivalent to phase four of the IPC food insecurity scale'","UN press briefing, 15 December 2026 (automatic transcript)",https://transcripts.un.org/en/asset/k1g/k1g2yur0ry
+electricity_demand_unmet_record,,,2026,74,"percent of demand at the worst hour, 29 July 2026","Union Electrica, reported by EFE (forecast) and IPS Cuba (18 August 2026)",https://www.infobae.com/america/agencias/2026/07/29/cuba-marca-un-nuevo-record-de-apagones-un-74-del-pais-a-la-vez-sin-corriente/

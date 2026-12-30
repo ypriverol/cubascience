@@ -248,6 +248,7 @@ def article_values() -> list[str]:
            row(lambda s: f"{s['loss_since_end_2020'] / 1e6:.2f}"),
            row(lambda s: f"{s['loss_since_end_2020_pct']:.1f}")]
     out += [f"{sc[k]['loss_since_end_2021_pct']:.1f}\\%" for k in (0, -1)]
+    out.append(f"{ps['envelope']['loss_5y_pct_high_if_u0_left_in_2021']:.0f}\\%")
     # five-year totals, and the yearly and long-run changes in ONEI's own count
     off = pd.read_csv(DATA / "onei" / "effective_population_2019_2025.csv").set_index("year")
     vs = get_claims()["vital_series"]
@@ -270,6 +271,42 @@ def article_values() -> list[str]:
         a, b = (sum(rows[g][k] for g in ages) for k in ("people_2020", "people_2025"))
         out.append(f"{100 * (1 - b / a):.0f}\\%")
     return out
+
+
+def article_summary_values() -> list[str]:
+    """The results the opening summary of each article must state itself."""
+    ps = json.loads((ARTIFACTS / "population_scenarios.json").read_text(encoding="utf-8"))
+    am = json.loads((ARTIFACTS / "attributable_mortality.json").read_text(encoding="utf-8"))
+    off, up = ps["scenarios"]["null"], ps["scenarios"]["upper"]
+    dead = am["combined_estimate"]["cumulative"]["2021_2025"]
+    pair = lambda s: (f"{s['loss_since_end_2020'] / 1e6:.2f}",  # noqa: E731
+                      f"{s['loss_since_end_2020_pct']:.1f}\\%")
+    return [*pair(off), *pair(up),
+            *(str(int(round(dead[q], -2))) for q in ("median", "p05", "p95"))]
+
+
+def article_errors(label: str, text: str) -> list[str]:
+    """
+    Missing results, in the whole article and in its opening summary (all the
+    text before the first section). A right number in the body does not excuse a
+    wrong one in the summary, and the order must hold: official loss, highest
+    loss, then deaths with their range.
+    """
+    txt = _plain(text)
+    find = lambda v, t, at=0: re.compile(  # noqa: E731
+        rf"(?<![\d.]){re.escape(v)}(?![\d])").search(t, at)
+    errors = [f"{label}: {v} not found (artifact value)"
+              for v in article_values() if not find(v, txt)]
+    summary = txt.split("\\begin{document}")[-1].split("\\section{")[0]
+    at = 0
+    for v in article_summary_values():
+        hit = find(v, summary, at)
+        if hit:
+            at = hit.end()
+        else:
+            errors.append(f"{label}: {v} missing or out of place in the opening "
+                          f"summary (artifact value)")
+    return errors
 
 
 def main() -> int:
@@ -315,9 +352,8 @@ def main() -> int:
 
     # TWO-PAGE ARTICLES -- results against the artifacts, and EN against ES
     art = {k: _plain(_tex(p)) for k, p in ARTICLES.items()}
-    for label, txt in art.items():
-        errors += [f"{label}: {v} not found (artifact value)" for v in article_values()
-                   if not re.search(rf"(?<![\d.]){re.escape(v)}(?![\d])", txt)]
+    for label, path in ARTICLES.items():
+        errors += article_errors(label, _tex(path))
     body = [_numerals(t.split("\\begin{document}")[1]) for t in art.values()]
     errors += [f"article parity: '{t}' appears {body[0][t]}x in EN, {body[1][t]}x in ES"
                for t in sorted(set(body[0]) | set(body[1]))

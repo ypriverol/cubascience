@@ -132,61 +132,71 @@
   "i1_fall.png": {
     "figure_sha": "fd2c85293c97253214473b5d619e2baf0685652e6707809f020a5d6ee56eebf6",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i1_fall_es.png": {
     "figure_sha": "295580e8c27e1d09c6cfc38a379a23a5d27cf2573f93b419e20119dd68a082f8",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i2_generation.png": {
-    "figure_sha": "48145d1a7c39bb17830b5bdfa3ce682e98fa22c9d14cca0199f9d5f1aaedb3b9",
+    "figure_sha": "6bfedae5061ba1342acd7198411f8f2db72c4b1083fe849922c9f220f5a8c789",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i2_generation_es.png": {
-    "figure_sha": "f1950a62215175353bc8d2c24bf5b02c3cbfb8a3d80d8ac50e8e630e171f7b92",
+    "figure_sha": "f2c593527a6ddc8cd3d5a86ffe4df8652d1ebb7c774c47c067e12887df644f14",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i3_deaths.png": {
     "figure_sha": "0083f942c7729abf8674c112710c9d7ba2f6498a4ed80760a30a136333eb51b4",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i3_deaths_es.png": {
     "figure_sha": "e90187a2ffbe1cc55e17e39bb3d086eaebf1dea70d07c0b246b9b7a55931c0e5",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i4_births_deaths.png": {
     "figure_sha": "a1745997b833873cc32d0f1fb773bc8d00662bf0856916375008e5ce571269bd",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i4_births_deaths_es.png": {
     "figure_sha": "1183e0c928e646482094e6397ea58c8fbebdec4e7a5674c62baeac24336c68bb",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i5_one_in_four.png": {
-    "figure_sha": "19ed4a73b7e1ecaf9b00100cb04922d97159aabcdf7b88f46d5fe08c5a6790d6",
+    "figure_sha": "9e4d73bd720d17c9b9a7c6c32858893afd33fa123b236098fa290fbd43986202",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i5_one_in_four_es.png": {
-    "figure_sha": "e5243f4b0ed670edeed0210a804bb76ab25289af023349622be901cdef53e87b",
+    "figure_sha": "e2e7e744e9d84bbbb17d8960f9891ad47be924b8eb12ebc4d644342f16771db3",
     "producer": "charts_impact.py",
-    "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
+    "producer_sha": "c26de5c294d0489adcfc611d0a03f8a5c605d7faf119badf3a13a9d4ad8d0946"
   },
   "i6_leaders.png": {
-    "figure_sha": "4c8a7b146d298e1ad605a1983af39b2ff714346a277d6aec994bd2410dff97c8",
+    "figure_sha": "c287af5dba0b642eabf88f68552dfc42d2a8e05efbf7deb983ef9b29335e31b2",
     "producer": "charts_leaders.py",
-    "producer_sha": "bb4552a1e645b0c5cfe3d4af95facee781749ab981c66b4736603b16d23234ed"
+    "producer_sha": "51a76ecf78ec5a4f9a9ff5e9c1db6b211a25e91a3920a9c87e30ef28ca02a075"
   },
   "i6_leaders_es.png": {
-    "figure_sha": "faa1796b7f6ef5861a169f03a8c7576b2087e2ca3fd393e3d73a8d619b154674",
+    "figure_sha": "ff590f6ba6203264b85bd3e9ae91be4a11be96c4df0c5a919649360e01857b7a",
     "producer": "charts_leaders.py",
-    "producer_sha": "bb4552a1e645b0c5cfe3d4af95facee781749ab981c66b4736603b16d23234ed"
+    "producer_sha": "51a76ecf78ec5a4f9a9ff5e9c1db6b211a25e91a3920a9c87e30ef28ca02a075"
+  },
+  "i7_crisis.png": {
+    "figure_sha": "8adda15913ebe697fe3ef07673a218e91ec6f98cbd9a30aeed0a081d4b01dd05",
+    "producer": "charts_crisis.py",
+    "producer_sha": "3c47d798f9df2890c0098a09dde90786511f5bb94ad893bce5ae3e5e2abd99d6"
+  },
+  "i7_crisis_es.png": {
+    "figure_sha": "3ee66639fc60c86076a388af70b757b7e47a87f2d571f27a27ba4950d9252b09",
+    "producer": "charts_crisis.py",
+    "producer_sha": "3c47d798f9df2890c0098a09dde90786511f5bb94ad893bce5ae3e5e2abd99d6"
   }
 }

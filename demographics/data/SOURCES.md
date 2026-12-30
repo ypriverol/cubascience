@@ -44,6 +44,18 @@ anuarios demográficos de la ONEI.
 No se encontró ninguna serie oficial de viviendas vacías, enterramientos,
 cremaciones o ataúdes.
 
+## Crisis humanitaria (`data/crisis/`)
+
+`crisis_indicators.csv` contiene los indicadores de la imagen `i7_crisis`, cada uno con
+su fuente y su enlace.
+
+| Indicador | Fuente |
+|---|---|
+| Médicos, operaciones, mortalidad infantil | Ministerio de Salud Pública, Anuario Estadístico de Salud 2025, cuadros 102, 135 y 23 |
+| PIB 2018–2025, personas que necesitan ayuda, medicinas, agua | Naciones Unidas, conferencia de prensa del coordinador residente en Cuba, 15 de diciembre de 2026 |
+| Ayuda de alimentos y nivel de hambre | La misma conferencia, transcripción automática. No hay una clasificación IPC oficial de Cuba: la equivalencia con la fase 4 es una estimación de la ONU |
+| Demanda eléctrica sin cubrir, 29 de julio de 2026 | Unión Eléctrica: previsión publicada por EFE y dato recogido después por IPS Cuba |
+
 ## Naciones Unidas (`data/un/`)
 
 `wpp2024_cuba_age_groups.csv`: población de Cuba a mitad de año en tres grupos de edad,

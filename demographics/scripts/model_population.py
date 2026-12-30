@@ -186,6 +186,11 @@ def loss_since_end_2020(cf: dict) -> dict:
 
     2021 is ONEI's own decline in every scenario; M and Dfac act from 2022, as in
     closed_form(). U0 is left out, as in loss_since_end_2021.
+
+    U0 has no departure dates: it is everyone abroad at end-2021 who was still
+    counted. Leaving it out treats them all as gone before 2021, which gives the
+    smallest loss. `..._if_u0_left_in_2021` is the other end: all of them left
+    during 2021, so they stay in the end-2020 base and count as loss.
     """
     official = pd.read_csv(DATA / "onei" / "effective_population_2019_2025.csv").set_index("year")
     vs = get_claims()["vital_series"]
@@ -199,6 +204,8 @@ def loss_since_end_2020(cf: dict) -> dict:
     start = P2020 - cf["U0"]
     return {"loss_since_end_2020": path["2025"],
             "loss_since_end_2020_pct": 100 * path["2025"] / start,
+            "loss_since_end_2020_pct_if_u0_left_in_2021":
+                100 * (path["2025"] + cf["U0"]) / P2020,
             "loss_since_end_2020_pct_by_year": {y: 100 * v / start for y, v in path.items()}}
 
 
@@ -252,6 +259,8 @@ def main() -> None:
         "loss_5y_high_m": round(max(five)[0] / 1e6, 2),
         "loss_5y_pct_low": round(min(five)[1], 1),
         "loss_5y_pct_high": round(max(five)[1], 1),
+        "loss_5y_pct_high_if_u0_left_in_2021": round(
+            max(o["loss_since_end_2020_pct_if_u0_left_in_2021"] for o in out.values()), 1),
         "statement": "Range across the three assumption sets. This is NOT a "
                      "confidence interval and has no coverage property: it is "
                      "the span of three chosen scenarios. The null scenario "

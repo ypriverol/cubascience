@@ -36,6 +36,16 @@ def test_five_year_total_is_the_model_result():
         assert abs(got + s[name]["loss_since_end_2020_pct"]) < 0.01, name
 
 
+def test_light_red_area_matches_the_scenario_and_the_labels():
+    s = json.loads((ARTIFACTS / "population_scenarios.json").read_text(encoding="utf-8"))["scenarios"]["upper"]
+    early, high = cl.scenario(POP)
+    for i, name in enumerate((*cl.GROUPS, "all")):
+        _, edge = cl.lower_edge(POP, early, high, i)
+        label = RES["change_end_2020_to_end_2025"][name][1]
+        assert abs(100 * (edge[-1] / edge[0] - 1) - label) < 0.001, name
+    assert abs(edge[-1] - s["pop_end_2025"] / 1e6) < 0.001
+
+
 def test_parts_of_the_fall_at_20_49():
     parts = cl.why_20_49()
     assert abs(sum(parts.values()) - 100) < 0.2

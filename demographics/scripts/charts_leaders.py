@@ -193,9 +193,15 @@ ES = dict(
          "Sin censo desde 2012. Fuentes: ONEI, anuarios hasta 2025 (totales; edades desde 2006); ONU, WPP 2024 (edades, 1950–2005). github.com/ypriverol/cubascience")
 
 
+def lower_edge(pop: dict[int, np.ndarray], early: np.ndarray, high: np.ndarray, i: int) -> tuple:
+    """Years and population (millions) of the highest-loss scenario; people already abroad are out from the start."""
+    return [2020, 2021, 2025], [pop[2020][i] - early[i], pop[2021][i] - early[i], high[i]]
+
+
 def draw(es: bool, res: dict, pop: dict[int, np.ndarray]) -> None:
     T = ES if es else EN
     names = GROUPS + ("all",)
+    early, high = scenario(pop)
     five = [[res["change_end_2020_to_end_2025"][k][e] for k in names] for e in (0, 1)]
     plt.rcParams["font.family"] = ["Arial", "Helvetica Neue", "DejaVu Sans"]
     num = lambda v: f"{v:.1f}".replace(".", T["dec"])
@@ -245,7 +251,8 @@ def draw(es: bool, res: dict, pop: dict[int, np.ndarray]) -> None:
     before = range(1950, 2021)
     for i in range(4):
         lw = 5 if i == 3 else 4
-        bottom = np.interp(recent, [2020, 2021, 2025], [pop[2020][i], pop[2021][i], pop[2020][i] * (1 + five[1][i] / 100)])
+        # lower edge: people living in Cuba in the scenario, so both the axis and the labels can be read from it
+        bottom = np.interp(recent, *lower_edge(pop, early, high, i))
         ax.fill_between(recent, bottom, [pop[y][i] for y in recent], color=SOFT, lw=0, zorder=2)
         ax.plot(before, [pop[y][i] for y in before], color=COL[i], lw=lw, solid_capstyle="round", solid_joinstyle="round", zorder=3, clip_on=False)
         ax.plot(recent, [pop[y][i] for y in recent], color=RED, lw=lw + 0.5, solid_capstyle="round", solid_joinstyle="round", zorder=4, clip_on=False)

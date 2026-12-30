@@ -47,7 +47,7 @@ limits behind it.
 |---|---|---|---|
 | **Two-page article** | EN | Everyone | [`cuba-depopulation-2021-2026.pdf`](manuscript/en/cuba-depopulation-2021-2026.pdf) (source: `manuscript/en/latex/article.tex`) |
 | **Two-page article** | ES | Everyone | [`Cuba_despoblacion_2021-2026_manuscrito.pdf`](manuscript/es/Cuba_despoblacion_2021-2026_manuscrito.pdf) (source: `manuscript/es/latex/article.tex`) |
-| Images to share | EN + ES | Social media, press | `figures/i1_fall`, `i2_generation`, `i3_deaths`, `i4_births_deaths`, `i5_one_in_four`, `i6_leaders` (`.png`; Spanish: `_es.png`) |
+| Images to share | EN + ES | Social media, press | `figures/i1_fall`, `i2_generation`, `i3_deaths`, `i4_births_deaths`, `i5_one_in_four`, `i6_leaders`, `i7_crisis` (`.png`; Spanish: `_es.png`) |
 | Full report | EN | Researchers | [`cuba-depopulation-2021-2026-full-report.pdf`](manuscript/en/cuba-depopulation-2021-2026-full-report.pdf) (source: `manuscript/en/latex/main.tex`) |
 | Full report | ES | Researchers | [`Cuba_despoblacion_2021-2026_informe_completo.pdf`](manuscript/es/Cuba_despoblacion_2021-2026_informe_completo.pdf) (source: `manuscript/es/latex/main.tex`) |
 | Supplement | EN | Researchers | [`cuba-depopulation-2021-2026-supplement.pdf`](manuscript/en/cuba-depopulation-2021-2026-supplement.pdf) (Model E; LE; provinces) |
@@ -91,6 +91,7 @@ python3 scripts/charts_attributable.py    # f14 attributable mortality (EN + ES)
 python3 scripts/charts_proxies.py         # f16 checks, f17 excess by method (EN + ES)
 python3 scripts/charts_impact.py          # i1-i5, one message each (EN + ES)
 python3 scripts/charts_leaders.py         # i6, age groups under each leader (EN + ES)
+python3 scripts/charts_crisis.py          # i7, the humanitarian crisis in ten figures (EN + ES)
 python3 scripts/charts_hsds.py            # Model E / HSDS figures (f12, f13)
 python3 scripts/audit_claims.py           # claims.yaml vs script literals
 python3 scripts/figure_manifest.py        # record which script drew each figure
