@@ -331,5 +331,103 @@
     "pct_aged_under_15_at_departure": 10.8,
     "pct_aged_15_59_at_departure": 78.8
   },
+  "cohort_change_mid2020_mid2025": [
+    {
+      "age_2020": "0-4",
+      "age_2025": "5-9",
+      "people_2020": 569606,
+      "people_2025": 521040,
+      "deaths": 2382,
+      "gone_pct": 8.5
+    },
+    {
+      "age_2020": "5-9",
+      "age_2025": "10-14",
+      "people_2020": 620881,
+      "people_2025": 562337,
+      "deaths": 641,
+      "gone_pct": 9.4
+    },
+    {
+      "age_2020": "10-14",
+      "age_2025": "15-19",
+      "people_2020": 575102,
+      "people_2025": 515905,
+      "deaths": 989,
+      "gone_pct": 10.3
+    },
+    {
+      "age_2020": "15-19",
+      "age_2025": "20-24",
+      "people_2020": 653075,
+      "people_2025": 546387,
+      "deaths": 1727,
+      "gone_pct": 16.3
+    },
+    {
+      "age_2020": "20-24",
+      "age_2025": "25-29",
+      "people_2020": 695080,
+      "people_2025": 531982,
+      "deaths": 2297,
+      "gone_pct": 23.5
+    },
+    {
+      "age_2020": "25-29",
+      "age_2025": "30-34",
+      "people_2020": 738754,
+      "people_2025": 563040,
+      "deaths": 3034,
+      "gone_pct": 23.8
+    },
+    {
+      "age_2020": "30-34",
+      "age_2025": "35-39",
+      "people_2020": 784571,
+      "people_2025": 609355,
+      "deaths": 4234,
+      "gone_pct": 22.3
+    },
+    {
+      "age_2020": "35-39",
+      "age_2025": "40-44",
+      "people_2020": 661180,
+      "people_2025": 534920,
+      "deaths": 5593,
+      "gone_pct": 19.1
+    },
+    {
+      "age_2020": "40-44",
+      "age_2025": "45-49",
+      "people_2020": 680789,
+      "people_2025": 578042,
+      "deaths": 9261,
+      "gone_pct": 15.1
+    },
+    {
+      "age_2020": "45-49",
+      "age_2025": "50-54",
+      "people_2020": 948681,
+      "people_2025": 826199,
+      "deaths": 18949,
+      "gone_pct": 12.9
+    },
+    {
+      "age_2020": "50-54",
+      "age_2025": "55-59",
+      "people_2020": 990221,
+      "people_2025": 865548,
+      "deaths": 31987,
+      "gone_pct": 12.6
+    },
+    {
+      "age_2020": "55-59",
+      "age_2025": "60-64",
+      "people_2020": 912285,
+      "people_2025": 789380,
+      "deaths": 46439,
+      "gone_pct": 13.5
+    }
+  ],
   "not_found": "No official series of burials, cremations or coffins, and no count of empty homes, was found in the yearbooks consulted."
 }

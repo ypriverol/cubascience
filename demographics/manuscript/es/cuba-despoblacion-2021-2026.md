@@ -1,5 +1,5 @@
 > **Generado automáticamente** desde `latex/main.tex` por `scripts/render_manuscript_md.py`. No editar a mano: los cambios se pierden.
-> Versión maquetada (PDF): `Cuba_despoblacion_2021-2026_manuscrito.pdf`.
+> Informe completo. PDF: `Cuba_despoblacion_2021-2026_informe_completo.pdf`; artículo de dos páginas: `Cuba_despoblacion_2021-2026_manuscrito.pdf`.
 > Preprint; no revisado por pares. Código y datos: <https://github.com/ypriverol/cubascience> (`demographics/`).
 
 # Auditoría de escenarios de la caída poblacional de Cuba, 2021–2026
@@ -8,7 +8,7 @@ Yasset Pérez-Riverol\
 *Investigador independiente*\
 `ypriverol@gmail.com`
 
-Preprint · 30 de diciembre de 2026\
+Informe completo del artículo de dos páginas · Preprint · 30 de diciembre de 2026\
 Conjuntos de escenarios, una comprobación de consistencia con la mortalidad infantil,\
 descomposición del exceso de mortalidad y triangulación de registros independientes\
 Versión en inglés y material suplementario, solo en inglés (esperanza de vida; provincias):\
@@ -314,6 +314,18 @@ Los datos de destino *no* identifican los $`\sim`$<!-- -->1.7 millones de emigr
 <td style="text-align: left;">Cifra oficial ONEI fin-2025</td>
 <td style="text-align: right;">9.43 M</td>
 <td style="text-align: left;">oficial</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Pérdida de fin-2020 a fin-2025, oficial</td>
+<td style="text-align: right;">1.75 M (15.6%)</td>
+<td style="text-align: left;">oficial</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">entre escenarios</td>
+<td style="text-align: right;">1.87–2.32 M (16.8–21.2%)</td>
+<td style="text-align: left;">rango de escenarios</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>

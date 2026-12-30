@@ -33,13 +33,18 @@ import re
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import model_population as mp  # noqa: E402
-from constants import ARTIFACTS, ROOT  # noqa: E402
+from constants import ARTIFACTS, DATA, ROOT, get_claims  # noqa: E402
 
 MS = ROOT / "manuscript"
 EN = MS / "en" / "latex" / "main.tex"
 ES = MS / "es" / "latex" / "main.tex"
+# The two-page articles; main.tex holds the full report behind them.
+ARTICLES = {"EN article": MS / "en" / "latex" / "article.tex",
+            "ES article": MS / "es" / "latex" / "article.tex"}
 # Everything the README advertises as a public product. Retired values must not
 # survive in any of them -- they contradicted the paper for three rounds because
 # only the two main .tex files were ever checked.
@@ -230,6 +235,43 @@ def build_registry() -> list[dict]:
     return reg
 
 
+def article_values() -> list[str]:
+    """Every result printed in the two-page articles, as the artifacts give it."""
+    ps = json.loads((ARTIFACTS / "population_scenarios.json").read_text(encoding="utf-8"))
+    am = json.loads((ARTIFACTS / "attributable_mortality.json").read_text(encoding="utf-8"))
+    mx = json.loads((ARTIFACTS / "mortality_proxies.json").read_text(encoding="utf-8"))
+    by = {r["year"]: r for r in am["by_year"]}
+    sc = [ps["scenarios"][k] for k in ("null", "conservative", "central", "upper")]
+    row = lambda f: " & ".join(f(s) for s in sc)
+    out = [row(lambda s: f"{s['U0'] / 1e3:.0f}"), row(lambda s: f"{s['M']:.2f}"),
+           row(lambda s: f"{s['Dfac']:.2f}"), row(lambda s: f"{s['pop_end_2025'] / 1e6:.2f}"),
+           row(lambda s: f"{s['loss_since_end_2020'] / 1e6:.2f}"),
+           row(lambda s: f"{s['loss_since_end_2020_pct']:.1f}")]
+    out += [f"{sc[k]['loss_since_end_2021_pct']:.1f}\\%" for k in (0, -1)]
+    # five-year totals, and the yearly and long-run changes in ONEI's own count
+    off = pd.read_csv(DATA / "onei" / "effective_population_2019_2025.csv").set_index("year")
+    vs = get_claims()["vital_series"]
+    vital = {k: dict(zip(vs["years"], vs[k])) for k in ("births", "deaths")}
+    stock, left = off.end_year_population, -off.net_external_migration
+    share = [100 * (left[2021] + mp.R * s["M"]) / s["loss_since_end_2020"] for s in sc]
+    out += [str(mp.P2020), str(int(left[2021])), str(int(left.loc[2021:2025].sum())),
+            *(str(sum(v[y] for y in range(2021, 2026))) for v in vital.values()),
+            *(f"{100 * (1 - stock[y] / stock[y - 1]):.1f}\\%" for y in (2022, 2025)),
+            str(vital["births"][2020]),
+            f"{100 * (1 - vital['births'][2025] / vital['births'][2020]):.0f}\\%",
+            f"{min(share):.0f}\\%", f"{max(share):.0f}\\%"]
+    hundred = lambda v: str(int(round(v, -2)))
+    for win in ("2021_2025", "2022_2025_post_covid"):
+        out += [hundred(am["combined_estimate"]["cumulative"][win][q]) for q in ("p05", "median", "p95")]
+    out += [hundred(by[2025]["ageing_effect_vs_2019"]["median"]),
+            str(int(round(by[2021]["excess_combined"]["median"], -3)))]
+    rows = {r["age_2020"]: r for r in mx["cohort_change_mid2020_mid2025"]}
+    for ages in (("20-24", "25-29"), ("45-49", "50-54", "55-59")):
+        a, b = (sum(rows[g][k] for g in ages) for k in ("people_2020", "people_2025"))
+        out.append(f"{100 * (1 - b / a):.0f}\\%")
+    return out
+
+
 def main() -> int:
     if not EN.exists() or not ES.exists():
         print("manuscript sources missing", file=sys.stderr)
@@ -271,6 +313,16 @@ def main() -> int:
             errors.append(f"parity: '{tok}' appears {ne.get(tok,0)}x in EN, "
                           f"{ns.get(tok,0)}x in ES")
 
+    # TWO-PAGE ARTICLES -- results against the artifacts, and EN against ES
+    art = {k: _plain(_tex(p)) for k, p in ARTICLES.items()}
+    for label, txt in art.items():
+        errors += [f"{label}: {v} not found (artifact value)" for v in article_values()
+                   if not re.search(rf"(?<![\d.]){re.escape(v)}(?![\d])", txt)]
+    body = [_numerals(t.split("\\begin{document}")[1]) for t in art.values()]
+    errors += [f"article parity: '{t}' appears {body[0][t]}x in EN, {body[1][t]}x in ES"
+               for t in sorted(set(body[0]) | set(body[1]))
+               if body[0][t] != body[1][t]]
+
     # INFOGRAPHICS -- the gap to the official count includes people who had left
     # before end-2021, so each one must also state the loss since end-2021.
     env = json.loads((ARTIFACTS / "population_scenarios.json").read_text(encoding="utf-8"))["envelope"]
@@ -282,7 +334,7 @@ def main() -> int:
         errors += [f"{page.name}: range {w} not found (artifact value)" for w in want if w not in txt]
 
     # 3. RETIRED -- across the manuscripts AND every advertised companion product
-    targets = [("EN", en), ("ES", es)]
+    targets = [("EN", en), ("ES", es)] + [(k, _tex(p)) for k, p in ARTICLES.items()]
     for c in COMPANIONS + CHART_SCRIPTS:
         if not c.exists():
             errors.append(f"companion missing: {c} -- a listed product that does "
@@ -340,7 +392,8 @@ def main() -> int:
         return 1
 
     print(f"manuscript verification OK — {len(build_registry())} headline "
-          f"quantities matched in both languages; numeral parity clean; "
+          f"quantities matched in both languages; two-page articles match "
+          f"{len(article_values())} artifact values; numeral parity clean; "
           f"{len(COMPANIONS)} companion products and {len(CHART_SCRIPTS)} chart "
           f"scripts scanned for retired values")
     return 0

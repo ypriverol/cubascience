@@ -44,6 +44,15 @@ def test_2023_2024_is_reported_as_not_confirmed():
         assert d[name]["p95"] < 0, name
 
 
+def test_cohort_change_agrees_with_the_published_tables():
+    """Same people in 2020 and 2025; young adults rarely die, so nearly all the fall is emigration."""
+    rows = {r["age_2020"]: r for r in px.cohort_change()["rows"]}
+    a, b, dead = (sum(rows[g][k] for g in ("20-24", "25-29"))
+                  for k in ("people_2020", "people_2025", "deaths"))
+    assert (a, b) == (1_433_834, 1_095_022)
+    assert 0.23 < 1 - b / a < 0.24 and dead / a < 0.005
+
+
 if __name__ == "__main__":
     for fn in list(globals().values()):
         if callable(fn) and getattr(fn, "__name__", "").startswith("test_"):

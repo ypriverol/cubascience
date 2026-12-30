@@ -35,6 +35,15 @@
       },
       "emigration_share_of_gap_pct": 87.80408450380239,
       "flow_emigration_share_pct": 87.80408450380239,
+      "loss_since_end_2020": 1747002.0008879825,
+      "loss_since_end_2020_pct": 15.623906972913815,
+      "loss_since_end_2020_pct_by_year": {
+        "2021": 2.649478898135731,
+        "2022": 6.733046584820908,
+        "2023": 10.06678385782694,
+        "2024": 12.820961595347027,
+        "2025": 15.623906972913815
+      },
       "band": {
         "pop_end_2025_p05": 9429241.57303792,
         "pop_end_2025_median": 9434586.048981257,
@@ -67,6 +76,15 @@
       },
       "emigration_share_of_gap_pct": 88.101179218244,
       "flow_emigration_share_pct": 88.00886683589253,
+      "loss_since_end_2020": 1872281.6648888888,
+      "loss_since_end_2020_pct": 16.762646415638834,
+      "loss_since_end_2020_pct_by_year": {
+        "2021": 2.6523792570031794,
+        "2022": 7.109951239740597,
+        "2023": 10.747530001417713,
+        "2024": 13.732176111405247,
+        "2025": 16.762646415638834
+      },
       "band": {
         "pop_end_2025_p05": 9109807.018864201,
         "pop_end_2025_median": 9317280.226362323,
@@ -99,6 +117,15 @@
       },
       "emigration_share_of_gap_pct": 90.44325394944563,
       "flow_emigration_share_pct": 89.86165963867089,
+      "loss_since_end_2020": 2201907.3980347826,
+      "loss_since_end_2020_pct": 19.898630599403074,
+      "loss_since_end_2020_pct_by_year": {
+        "2021": 2.6772465158420964,
+        "2022": 8.182833418697749,
+        "2023": 12.660879448291341,
+        "2024": 16.263196179952978,
+        "2025": 19.898630599403074
+      },
       "band": {
         "pop_end_2025_p05": 8480522.361702083,
         "pop_end_2025_median": 8867962.178320158,
@@ -131,6 +158,15 @@
       },
       "emigration_share_of_gap_pct": 90.42097961977329,
       "flow_emigration_share_pct": 89.34324708969048,
+      "loss_since_end_2020": 2317107.0365217393,
+      "loss_since_end_2020_pct": 21.15262459213553,
+      "loss_since_end_2020_pct_by_year": {
+        "2021": 2.704471371907521,
+        "2022": 8.602420105718048,
+        "2023": 13.403753363351072,
+        "2024": 17.261813337425732,
+        "2025": 21.15262459213553
+      },
       "band": {
         "pop_end_2025_p05": 8193132.507848958,
         "pop_end_2025_median": 8635267.922327345,
@@ -153,6 +189,10 @@
     "loss_high_m": 2.02,
     "loss_pct_low": 14.5,
     "loss_pct_high": 19.0,
+    "loss_5y_low_m": 1.87,
+    "loss_5y_high_m": 2.32,
+    "loss_5y_pct_low": 16.8,
+    "loss_5y_pct_high": 21.2,
     "statement": "Range across the three assumption sets. This is NOT a confidence interval and has no coverage property: it is the span of three chosen scenarios. The null scenario (ONEI at face value) sits BELOW it at zero added correction and is reported separately."
   }
 }

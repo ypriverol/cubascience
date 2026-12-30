@@ -234,10 +234,11 @@ def denominator_checks(s: dict[str, pd.Series]) -> dict:
     }
 
 
-def emigrant_age_profile() -> dict:
+def cohort_change() -> dict:
     """
-    Age of net emigrants, mid-2020 to mid-2025, from official tables alone:
-    each birth cohort's population in 2020, minus its deaths, minus what is left.
+    Each birth cohort in ONEI's own tables: people in mid-2020, people five years
+    older in mid-2025, and deaths in between. Following the same people leaves
+    ageing out of the comparison.
     """
     G = [f"{a}-{a + 4}" for a in range(0, 85, 5)] + ["85+"]
 
@@ -251,11 +252,24 @@ def emigrant_age_profile() -> dict:
     # (year, weight in the window, share of the cohort already in the next group)
     W = [(2020, 0.5, 0.05), (2021, 1, 0.2), (2022, 1, 0.4), (2023, 1, 0.6),
          (2024, 1, 0.8), (2025, 0.5, 0.95)]
-    left = {}
+    rows = []
     for i, g in enumerate(G[:12]):
         n = G[i + 1]
         dead = sum(w * (D[y][g] * (1 - f) + D[y][n] * f) for y, w, f in W)
-        left[g] = a[g] - b[n] - dead
+        rows.append({"age_2020": g, "age_2025": n, "people_2020": a[g],
+                     "people_2025": b[n], "deaths": dead})
+    return {"rows": rows, "a": a, "b": b, "D": D, "W": W, "G": G}
+
+
+def emigrants_by_cohort() -> dict[str, float]:
+    """
+    Net emigrants by age in mid-2020, up to mid-2025, from official tables alone:
+    each birth cohort's population in 2020, minus its deaths, minus what is left.
+    """
+    c = cohort_change()
+    a, b, D, W, G = (c[k] for k in ("a", "b", "D", "W", "G"))
+    left = {r["age_2020"]: r["people_2020"] - r["people_2025"] - r["deaths"]
+            for r in c["rows"]}
     old = {y: sum(D[y][g] for g in G[13:]) for y in D}
     left["60+"] = (a["60-64"] + a["65+"] - b["65+"]
                    - sum(w * (D[y]["60-64"] * (1 - f) + old[y]) for y, w, f in W))
@@ -266,6 +280,12 @@ def emigrant_age_profile() -> dict:
     left["born after mid-2020"] = (
         sum(w * births[y] for y, w, _ in W) - b["0-4"]
         - sum(w * f * D[y]["0-4"] for y, w, f in W0))
+    return left
+
+
+def emigrant_age_profile() -> dict:
+    """Age of net emigrants when they left, mid-2020 to mid-2025."""
+    left = emigrants_by_cohort()
     total = sum(left.values())
     # Half of the cohort aged 55-59 in 2020 was 60 or over when it left.
     sixty = left["60+"] + 0.5 * left["55-59"]
@@ -305,6 +325,10 @@ def run() -> dict:
         "monthly_count_models": [monthly_model(2013), monthly_model(2015)],
         "denominator_checks": denominator_checks(s),
         "emigrant_age_profile": emigrant_age_profile(),
+        "cohort_change_mid2020_mid2025": [
+            {**{k: r[k] if isinstance(r[k], str) else int(round(r[k])) for k in r},
+             "gone_pct": round(100 * (1 - r["people_2025"] / r["people_2020"]), 1)}
+            for r in cohort_change()["rows"]],
         "not_found": "No official series of burials, cremations or coffins, and no "
                      "count of empty homes, was found in the yearbooks consulted.",
     }

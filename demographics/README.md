@@ -39,17 +39,19 @@ Models A–D are **scenarios**, not identified estimators.
 
 ## Products
 
-Both manuscripts are scientific preprints with the same structure
-(Introduction / Methods / Results / Discussion / Disclaimers), the same figures
-and the same numbers. The Spanish version is a mirror of the English one, not a
-separate essay.
+The article is two pages long, in English and in Spanish, with the same figures and
+numbers. A full report in each language holds the methods, tables, checks and
+limits behind it.
 
 | Product | Lang | Audience | Path |
 |---|---|---|---|
-| Scientific preprint | EN | Researchers | [`manuscript/en/latex/`](manuscript/en/latex/) → [`cuba-depopulation-2021-2026.pdf`](manuscript/en/cuba-depopulation-2021-2026.pdf) |
-| Scientific preprint | ES | Researchers / diaspora | [`manuscript/es/latex/`](manuscript/es/latex/) → [`Cuba_despoblacion_2021-2026_manuscrito.pdf`](manuscript/es/Cuba_despoblacion_2021-2026_manuscrito.pdf) |
+| **Two-page article** | EN | Everyone | [`cuba-depopulation-2021-2026.pdf`](manuscript/en/cuba-depopulation-2021-2026.pdf) (source: `manuscript/en/latex/article.tex`) |
+| **Two-page article** | ES | Everyone | [`Cuba_despoblacion_2021-2026_manuscrito.pdf`](manuscript/es/Cuba_despoblacion_2021-2026_manuscrito.pdf) (source: `manuscript/es/latex/article.tex`) |
+| Images to share | EN + ES | Social media, press | `figures/i1_fall`, `i2_generation`, `i3_deaths`, `i4_births_deaths`, `i5_one_in_four`, `i6_leaders` (`.png`; Spanish: `_es.png`) |
+| Full report | EN | Researchers | [`cuba-depopulation-2021-2026-full-report.pdf`](manuscript/en/cuba-depopulation-2021-2026-full-report.pdf) (source: `manuscript/en/latex/main.tex`) |
+| Full report | ES | Researchers | [`Cuba_despoblacion_2021-2026_informe_completo.pdf`](manuscript/es/Cuba_despoblacion_2021-2026_informe_completo.pdf) (source: `manuscript/es/latex/main.tex`) |
 | Supplement | EN | Researchers | [`cuba-depopulation-2021-2026-supplement.pdf`](manuscript/en/cuba-depopulation-2021-2026-supplement.pdf) (Model E; LE; provinces) |
-| Web Markdown | EN + ES | Site | `manuscript/*/*.md` — **generated** from LaTeX, do not hand-edit |
+| Full report as Markdown | EN + ES | Site | `manuscript/*/*.md` — **generated** from LaTeX, do not hand-edit |
 | Social infographic | ES | Twitter / IG | [`infographic/`](infographic/) + `social_1x1.png`, `social_4x5.png` |
 | Notebook companion | EN | Open science | [`demographics.ipynb`](demographics.ipynb) · [Pages](https://ypriverol.github.io/cubascience/demographics/) |
 
@@ -60,12 +62,14 @@ Related bibliometrics study: [arXiv:2007.09638](https://arxiv.org/abs/2007.09638
 ## Build the PDFs
 
 ```bash
-cd manuscript/en/latex && latexmk -pdf main.tex && latexmk -pdf supplement.tex
-cp main.pdf ../cuba-depopulation-2021-2026.pdf
+cd manuscript/en/latex && latexmk -pdf article.tex main.tex supplement.tex
+cp article.pdf ../cuba-depopulation-2021-2026.pdf
+cp main.pdf ../cuba-depopulation-2021-2026-full-report.pdf
 cp supplement.pdf ../cuba-depopulation-2021-2026-supplement.pdf
 
-cd ../../es/latex && latexmk -pdf main.tex
-cp main.pdf ../Cuba_despoblacion_2021-2026_manuscrito.pdf
+cd ../../es/latex && latexmk -pdf article.tex main.tex
+cp article.pdf ../Cuba_despoblacion_2021-2026_manuscrito.pdf
+cp main.pdf ../Cuba_despoblacion_2021-2026_informe_completo.pdf
 
 # Web Markdown is derived from the LaTeX (needs pandoc):
 python3 ../../../scripts/render_manuscript_md.py
@@ -85,8 +89,12 @@ python3 scripts/charts_manuscript_es.py   # ES manuscript figure set (f*_es.png)
 python3 scripts/mortality_proxies.py      # six official series as checks on registered deaths
 python3 scripts/charts_attributable.py    # f14 attributable mortality (EN + ES)
 python3 scripts/charts_proxies.py         # f16 checks, f17 excess by method (EN + ES)
+python3 scripts/charts_impact.py          # i1-i5, one message each (EN + ES)
+python3 scripts/charts_leaders.py         # i6, age groups under each leader (EN + ES)
 python3 scripts/charts_hsds.py            # Model E / HSDS figures (f12, f13)
 python3 scripts/audit_claims.py           # claims.yaml vs script literals
+python3 scripts/figure_manifest.py        # record which script drew each figure
+python3 scripts/verify_manuscript.py      # articles, reports and infographics vs artifacts
 ```
 
 Infographic panels: `infographic/ig_*.png` (6 charts, 400 dpi).  
@@ -100,7 +108,7 @@ Artifacts: `artifacts/model_e_summary.json`, `artifacts/hsds_scores.json`.
 
 > Pérez-Riverol, Y. (2026). *Estimating Cuba’s 2021–2026 population decline.* Preprint.
 > PDF: `demographics/manuscript/en/cuba-depopulation-2021-2026.pdf`
-> (+ supplement). Zenodo DOI forthcoming.
+> (+ full report and supplement). Zenodo DOI forthcoming.
 
 ## License
 

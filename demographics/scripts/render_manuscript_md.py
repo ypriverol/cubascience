@@ -35,14 +35,14 @@ HEADER = {
     "es": (
         "> **Generado automáticamente** desde `latex/main.tex` por "
         "`scripts/render_manuscript_md.py`. No editar a mano: los cambios se pierden.\n"
-        "> Versión maquetada (PDF): `Cuba_despoblacion_2021-2026_manuscrito.pdf`.\n"
+        "> Informe completo. PDF: `Cuba_despoblacion_2021-2026_informe_completo.pdf`; artículo de dos páginas: `Cuba_despoblacion_2021-2026_manuscrito.pdf`.\n"
         "> Preprint; no revisado por pares. Código y datos: "
         "<https://github.com/ypriverol/cubascience> (`demographics/`).\n"
     ),
     "en": (
         "> **Auto-generated** from `latex/main.tex` by "
         "`scripts/render_manuscript_md.py`. Do not edit by hand; changes are lost.\n"
-        "> Typeset version (PDF): `cuba-depopulation-2021-2026.pdf`.\n"
+        "> Full report. PDF: `cuba-depopulation-2021-2026-full-report.pdf`; two-page article: `cuba-depopulation-2021-2026.pdf`.\n"
         "> Preprint; not peer reviewed. Code and data: "
         "<https://github.com/ypriverol/cubascience> (`demographics/`).\n"
     ),

@@ -53,6 +53,20 @@ def test_loss_since_end_2021_leaves_out_earlier_emigrants():
         assert abs(out["loss_since_end_2021_pct"] - 100 * (1 - out["pop_end_2025"] / start)) < 1e-6, name
 
 
+def test_five_year_loss():
+    """From end-2020: ONEI's own 2021 decline plus the loss since end-2021."""
+    assert mp.P2020 == OFFICIAL.loc[2020, "end_year_population"]
+    for name, s in mp.SCENARIOS.items():
+        out = mp.closed_form(s)
+        five = mp.loss_since_end_2020(out)
+        first = mp.P2020 - mp.P2021
+        assert abs(five["loss_since_end_2020"] - first - out["loss_since_end_2021"]) < 1, name
+        start = mp.P2020 - out["U0"]
+        assert abs(five["loss_since_end_2020_pct"] - 100 * (1 - out["pop_end_2025"] / start)) < 1e-6, name
+        by_year = list(five["loss_since_end_2020_pct_by_year"].values())
+        assert by_year == sorted(by_year) and len(by_year) == 5, name
+
+
 def test_scenarios_are_ordered():
     pops = [mp.closed_form(mp.SCENARIOS[s])["pop_end_2025"]
             for s in ("null", "conservative", "central", "upper")]

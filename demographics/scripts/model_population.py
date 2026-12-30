@@ -60,12 +60,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from scipy.stats import beta as beta_dist
 
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
-from constants import ARTIFACTS  # noqa: E402
+from constants import ARTIFACTS, DATA, get_claims  # noqa: E402
 
 OUT = ARTIFACTS / "population_scenarios.json"
 
@@ -73,6 +74,7 @@ N = 200_000          # only for the band; the point estimate is closed form
 SEED = 2027
 
 # ONEI anchors, 2022-2025 window (AEC 2025, tables 3.1, 3.4, 3.15 and 3.21).
+P2020 = 11_181_595                           # same in the first and the current tables
 P2021 = 10_885_341
 P2021_FIRST_PUBLISHED = 11_113_215
 RESTATED = P2021_FIRST_PUBLISHED - P2021     # 227,874, already removed by ONEI
@@ -178,6 +180,28 @@ def closed_form(s: dict) -> dict:
     }
 
 
+def loss_since_end_2020(cf: dict) -> dict:
+    """
+    Loss over the five years from end-2020, cumulative at each year end.
+
+    2021 is ONEI's own decline in every scenario; M and Dfac act from 2022, as in
+    closed_form(). U0 is left out, as in loss_since_end_2021.
+    """
+    official = pd.read_csv(DATA / "onei" / "effective_population_2019_2025.csv").set_index("year")
+    vs = get_claims()["vital_series"]
+    deaths = dict(zip(vs["years"], vs["deaths"]))
+    path, extra = {}, 0.0
+    for y in range(2021, 2026):
+        if y > 2021:
+            extra += (-(cf["M"] - 1) * official.net_external_migration[y]
+                      + (cf["Dfac"] - 1) * deaths[y])
+        path[str(y)] = float(P2020 - official.end_year_population[y] + extra)
+    start = P2020 - cf["U0"]
+    return {"loss_since_end_2020": path["2025"],
+            "loss_since_end_2020_pct": 100 * path["2025"] / start,
+            "loss_since_end_2020_pct_by_year": {y: 100 * v / start for y, v in path.items()}}
+
+
 def band(s: dict, rng: np.random.Generator) -> dict:
     """Within-scenario prior spread. Independent margins: no copula."""
     U0 = np.maximum(
@@ -202,6 +226,7 @@ def main() -> None:
     out = {}
     for key, s in SCENARIOS.items():
         cf = closed_form(s)
+        cf.update(loss_since_end_2020(cf))
         bd = band(s, rng)
         cf["band"] = bd
         cf["closed_form_vs_mc_mean"] = round(cf["pop_end_2025"] - bd["pop_end_2025_mean"])
@@ -212,6 +237,8 @@ def main() -> None:
     gaps = [out[k]["gap_vs_official_2021"] for k in out if k != "null"]
     losses = [(out[k]["loss_since_end_2021"], out[k]["loss_since_end_2021_pct"])
               for k in out if k != "null"]
+    five = [(out[k]["loss_since_end_2020"], out[k]["loss_since_end_2020_pct"])
+            for k in out if k != "null"]
     envelope = {
         "gap_low_m": round(min(gaps) / 1e6, 2),
         "gap_high_m": round(max(gaps) / 1e6, 2),
@@ -221,6 +248,10 @@ def main() -> None:
         "loss_high_m": round(max(losses)[0] / 1e6, 2),
         "loss_pct_low": round(min(losses)[1], 1),
         "loss_pct_high": round(max(losses)[1], 1),
+        "loss_5y_low_m": round(min(five)[0] / 1e6, 2),
+        "loss_5y_high_m": round(max(five)[0] / 1e6, 2),
+        "loss_5y_pct_low": round(min(five)[1], 1),
+        "loss_5y_pct_high": round(max(five)[1], 1),
         "statement": "Range across the three assumption sets. This is NOT a "
                      "confidence interval and has no coverage property: it is "
                      "the span of three chosen scenarios. The null scenario "
@@ -265,6 +296,9 @@ def main() -> None:
           f"({e['pct_low']}–{e['pct_high']}% of the revised official 2021 stock)")
     print(f"Loss since end-2021, without people who had already left: "
           f"{e['loss_low_m']}–{e['loss_high_m']} M ({e['loss_pct_low']}–{e['loss_pct_high']}%)")
+    print(f"Five years from end-2020: official {out['null']['loss_since_end_2020']/1e6:.2f} M "
+          f"({out['null']['loss_since_end_2020_pct']:.1f}%), scenarios {e['loss_5y_low_m']}–{e['loss_5y_high_m']} M "
+          f"({e['loss_5y_pct_low']}–{e['loss_5y_pct_high']}%)")
     print("wrote", OUT)
 
 

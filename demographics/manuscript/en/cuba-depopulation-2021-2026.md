@@ -1,5 +1,5 @@
 > **Auto-generated** from `latex/main.tex` by `scripts/render_manuscript_md.py`. Do not edit by hand; changes are lost.
-> Typeset version (PDF): `cuba-depopulation-2021-2026.pdf`.
+> Full report. PDF: `cuba-depopulation-2021-2026-full-report.pdf`; two-page article: `cuba-depopulation-2021-2026.pdf`.
 > Preprint; not peer reviewed. Code and data: <https://github.com/ypriverol/cubascience> (`demographics/`).
 
 # Scenario audit of Cuba’s 2021–2026 population decline
@@ -8,7 +8,7 @@ Yasset Pérez-Riverol\
 *Independent researcher*\
 `ypriverol@gmail.com`
 
-Preprint · 30 December 2026\
+Full report behind the two-page article · Preprint · 30 December 2026\
 Scenario ensembles, an infant-mortality consistency check,\
 an excess-mortality decomposition, and triangulation of independent registers\
 Supplementary figures (life expectancy; provinces):\
@@ -314,6 +314,18 @@ Destination data do *not* identify the central scenario’s $`\sim`$<!-- -->1.7�
 <td style="text-align: left;">ONEI official end-2025</td>
 <td style="text-align: right;">9.43 M</td>
 <td style="text-align: left;">official</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Loss from end-2020 to end-2025, official</td>
+<td style="text-align: right;">1.75 M (15.6%)</td>
+<td style="text-align: left;">official</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">across assumption sets</td>
+<td style="text-align: right;">1.87–2.32 M (16.8–21.2%)</td>
+<td style="text-align: left;">scenario span</td>
 </tr>
 <tr>
 <td style="text-align: left;"></td>

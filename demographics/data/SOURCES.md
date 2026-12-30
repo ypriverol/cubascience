@@ -21,7 +21,8 @@ acceso público publicados por la oficina estadística del Estado.
 | `indicadoresdemograficos2025.pdf` | ONEI — Indicadores demográficos 2025 |
 | `effective_population_2019_2025.csv` | Población a fin de año y media, y migración externa neta, serie corregida. Anuario Estadístico de Cuba (AEC) 2025, cuadros 3.1, 3.4 y 3.21. Incluye la cifra publicada primero para 2021 y 2022 |
 | `effective_midyear_population_by_age_2021_2025.csv` | Población media por edad y sexo, serie corregida. AEC 2025, cuadro 3.3 |
-| `deaths_by_age_2024_2025.csv` | Defunciones por edad y sexo. AEC 2025, cuadro 3.15 |
+| `deaths_by_age_2024_2025.csv` | Defunciones por edad y sexo. Ministerio de Salud Pública, Anuario Estadístico de Salud 2025. Suman algo menos que el total de la ONEI (135 954 frente a 136 214 en 2025) |
+| `year_end_ages_2020_2025.csv` | Población por grandes grupos de edad al 31 de diciembre. 2025: AEC 2025, cuadro 3.2. 2020: el doble de la población media de 2021 menos la de fin de 2021, ambas como se publicaron primero (cuadro 3.3; Anuario Demográfico 2021, cuadro 1.10) |
 
 ## Series oficiales usadas para comprobar las defunciones (`data/proxies/`)
 
@@ -42,6 +43,12 @@ anuarios demográficos de la ONEI.
 
 No se encontró ninguna serie oficial de viviendas vacías, enterramientos,
 cremaciones o ataúdes.
+
+## Naciones Unidas (`data/un/`)
+
+`wpp2024_cuba_age_groups.csv`: población de Cuba a mitad de año en tres grupos de edad,
+1950–2023. Naciones Unidas, *World Population Prospects 2024*, licencia CC BY 3.0 IGO.
+Solo se usa el reparto por edad de 1950–2005.
 
 ## Organización Mundial de la Salud (`data/who/`)
 
