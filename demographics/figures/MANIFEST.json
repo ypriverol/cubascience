@@ -1,18 +1,18 @@
 {
   "f10_edad.png": {
-    "figure_sha": "85c5b039f6bb5998158330488bdf275253fae7cb7062dcdd735e6e04f7864fad",
+    "figure_sha": "8ca29afbe41dd729c1ec8c7627df25176747cdc12c80fbe455bd2f24a2ac5f04",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f10_edad_es.png": {
-    "figure_sha": "9c0fa7fe6ae3b606d7a11d042eff4d9122d4a8bb033b6be7521b8a4e5165d708",
+    "figure_sha": "67c74f0eba6018e93e6ae8c711db0e5e6a20b711c2403f953158dbb7e01643df",
     "producer": "charts_manuscript_es.py",
     "producer_sha": "70561c19ba361a17a6c7ca7c78af785c63866d75dd7d8f50513dbc1be56c92ed"
   },
   "f11_provincias.png": {
-    "figure_sha": "932dfc6dd073b701a4b6d8f4526dc31800df7024c2397be94f95da9d38cddb71",
+    "figure_sha": "38915467a922b80bd72a12e1b8989c46b7bb845c96171ed5c1096f1bab37ebc7",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f12_hsds_vitals.png": {
     "figure_sha": "242ae1c45b60fabc34053fb10038c695b9197855e49a43ad81ecc39cade8949c",
@@ -25,88 +25,108 @@
     "producer_sha": "90a9df47d9c02367887573fe9ce0b7b694548136324b027e3b762bdd3e7b1ac7"
   },
   "f14_atribuible.png": {
-    "figure_sha": "47829cb80fe16a1f82366c0d76f2a70e9c525917c8b2450f348f5c6a9ccfaecc",
+    "figure_sha": "80d6cf0ab806d0d462d67612fa12f8046d4cf8bd3def90e5ca5df3f407be85bf",
     "producer": "charts_attributable.py",
     "producer_sha": "bd4abb9c866babfb3ce1c7dea68fea517645b3bd8f17a343481099f72aa899a2"
   },
   "f14_atribuible_es.png": {
-    "figure_sha": "90f4c4c2ea19bf0ddc062849420d8e3950f67542e834de17ef6ea3769e00f407",
+    "figure_sha": "5638ac05d6d4f5ea1764707f093a3bcfd8aa128697961717c013865f7678916c",
     "producer": "charts_attributable.py",
     "producer_sha": "bd4abb9c866babfb3ce1c7dea68fea517645b3bd8f17a343481099f72aa899a2"
   },
   "f15_migracion.png": {
-    "figure_sha": "718b32a292a21892e1db8eacdd173ec4aeea13a0d5a88106924a4550b06caf0a",
+    "figure_sha": "03771ff8383c4901d9f44389642f17775687801480c09c2976f39accffd6c0f5",
     "producer": "charts_migration.py",
-    "producer_sha": "7f4fe95bfa1c86d67fcae10b0722984ebe3294d04008537f79b4de740194b7f2"
+    "producer_sha": "f903aeb1514b490fc21213a708fbe12024c1fbf7b06ea51b16b2c4eea51c8a4f"
   },
   "f15_migracion_es.png": {
-    "figure_sha": "d7c4a8382b7298832b6a8c384f2e734ec1f3babbe47507ea75d3b08c3d42aedf",
+    "figure_sha": "f3bb481d6bd0c99b35ff14e07f4bed12fb80257e0aaa2949e783fe80f6fed453",
     "producer": "charts_migration.py",
-    "producer_sha": "7f4fe95bfa1c86d67fcae10b0722984ebe3294d04008537f79b4de740194b7f2"
+    "producer_sha": "f903aeb1514b490fc21213a708fbe12024c1fbf7b06ea51b16b2c4eea51c8a4f"
+  },
+  "f16_proxies.png": {
+    "figure_sha": "5803de73f0d23fa6fd9e30b496a2e41952d152c4f246c3839c70cf7d9aec12e5",
+    "producer": "charts_proxies.py",
+    "producer_sha": "7db5a77c89521cf08861be236bfd7fc6f1845c24c537ee81c0c07ed827a5611b"
+  },
+  "f16_proxies_es.png": {
+    "figure_sha": "0492b15efcb7dd3625eb5439e7a3aec003d5108380ad6903e6c44378c3501f0f",
+    "producer": "charts_proxies.py",
+    "producer_sha": "7db5a77c89521cf08861be236bfd7fc6f1845c24c537ee81c0c07ed827a5611b"
+  },
+  "f17_excess_methods.png": {
+    "figure_sha": "07e89e446f52a7a038e055bddf91d82aa177f43842ded348ad558314dc41d139",
+    "producer": "charts_proxies.py",
+    "producer_sha": "7db5a77c89521cf08861be236bfd7fc6f1845c24c537ee81c0c07ed827a5611b"
+  },
+  "f17_excess_methods_es.png": {
+    "figure_sha": "f88c7717091cb58bb6f77baf130d84cdfd028b9dcd537a07046e21b42e374773",
+    "producer": "charts_proxies.py",
+    "producer_sha": "7db5a77c89521cf08861be236bfd7fc6f1845c24c537ee81c0c07ed827a5611b"
   },
   "f1_poblacion.png": {
-    "figure_sha": "3c231a92a4d98044eb78b0ed3b209dfe54ef2cc9f5bd0a72976069c9f3a6a10e",
+    "figure_sha": "bca56af040dcb52460b0586fea2ba973e5cfebfbecc20a76980b90ad30d6b778",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f1_poblacion_es.png": {
-    "figure_sha": "98bbfc4d4b628df6abeb6057048fef7d2a8ba5d055386e259ca99970855aa38a",
+    "figure_sha": "82375c19e3e525253a07af219d8d77d3a046466fda186b8d6fe645625946bd5d",
     "producer": "charts_manuscript_es.py",
     "producer_sha": "70561c19ba361a17a6c7ca7c78af785c63866d75dd7d8f50513dbc1be56c92ed"
   },
   "f2_tijera.png": {
-    "figure_sha": "c4d167d31c8b70eb765fa215ffcf41a175f6702ddeb0aba44ef1497e260bf94a",
+    "figure_sha": "147b7e00f92c4920982e7971eef616aef9ccf5f3b3ba8b1358e3ee2cd0b6b55e",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f2_tijera_es.png": {
-    "figure_sha": "f5cf9a9656bb41d67374c591c0d8ff52f5aa11e13bac7a6ccfc4294efeb1fc75",
+    "figure_sha": "20a09c508ceba4abc7f61b3ef82c7c853af4b84860a3a4e5d46e0524e4a3cbb6",
     "producer": "charts_manuscript_es.py",
     "producer_sha": "70561c19ba361a17a6c7ca7c78af785c63866d75dd7d8f50513dbc1be56c92ed"
   },
   "f3_cascada.png": {
-    "figure_sha": "027e13400b18e69c75578d31d30eaf8ec087c41396434fce95062414fa9b75bf",
+    "figure_sha": "74952c7458d92d08efcf4272fe46725482159c57f3052621871645a3170cc9ac",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f3_cascada_es.png": {
-    "figure_sha": "6ebba908c894bb67234469378c0de11ead341746c911c8e9cdaf8b2f4619c9fa",
+    "figure_sha": "899b89809f6fed5c752229bbe269de6298979abd13ba181ef6a5f1e81b0447f2",
     "producer": "charts_manuscript_es.py",
     "producer_sha": "70561c19ba361a17a6c7ca7c78af785c63866d75dd7d8f50513dbc1be56c92ed"
   },
   "f4_envejece.png": {
-    "figure_sha": "89abc74aa41748483e698357578ac99b52107aef2f8d02be8a05bc178276bc71",
+    "figure_sha": "dba6a03b9be97ea0b7f539bf672b8ca42f1cb8f17e7846e5ffc88ac6c3d8ca7a",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f4_envejece_es.png": {
-    "figure_sha": "568222475b8e722fa37f711a6d9dd3bfbe9f71de7489183c806e861ed7bc1edb",
+    "figure_sha": "1f8a7126988fb8a8ccf1a9171dac40f07d5b477ffc94e474f1d0843b9efcf25a",
     "producer": "charts_manuscript_es.py",
     "producer_sha": "70561c19ba361a17a6c7ca7c78af785c63866d75dd7d8f50513dbc1be56c92ed"
   },
   "f5_esperanza.png": {
-    "figure_sha": "7d514bc7aef1aa12be09e41e1e3fac1b2aacd6ec35a4ce981a9cd0592f87a281",
+    "figure_sha": "0cd58b2ca962036d7d7f049075dd0c3210c1070ed6c33994a23a2273f21db78a",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f7_triangulacion.png": {
-    "figure_sha": "699d9fc5ef27e55d99f65452b733725057d703116ced49e15e0fc7dbfe5ef4dd",
+    "figure_sha": "481bcd52949ea0a6dcce146056e58dd194fc6f3c8286c6fc5aa0c4741d74a5a7",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f7_triangulacion_es.png": {
-    "figure_sha": "f3ae586a1844b2edb3b0d0e2d30d4d09788feb273b16bb60445af4f36c0af58f",
+    "figure_sha": "038d37ded3c55d9cd8c42a5cc9f7feaf12b590cfc003fb7ca970e64f21ada159",
     "producer": "charts_manuscript_es.py",
     "producer_sha": "70561c19ba361a17a6c7ca7c78af785c63866d75dd7d8f50513dbc1be56c92ed"
   },
   "f9_exceso.png": {
-    "figure_sha": "9cfdd047be311fd756709da847146fa784585040b917eeb7ec91e6bdf489701d",
+    "figure_sha": "46683f2c7163c5a4a4059e66fa087e5b541de67ba117f8df766c8c1c77e0e04b",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   },
   "f9_exceso_es.png": {
-    "figure_sha": "68fb772448fa4921c6f06c27c53742c3837f32f21dfb21c0e8fb2e6fd5b24052",
+    "figure_sha": "c01ae43858b83b6c0db165f3373f5fc33c22d71d9d8746b6db27ae2253fbf1da",
     "producer": "charts_publication.py",
-    "producer_sha": "2a978d2533dc98748085850ecd430c77be42dc0f0f6557e6a5bd1099384d9704"
+    "producer_sha": "ff171636ed1662dbb4017b41c26f8a9bcd892dc95871c0ff25ca45df139ef1b8"
   }
 }

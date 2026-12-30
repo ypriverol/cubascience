@@ -18,7 +18,7 @@
 \title{Supplementary materials:\\
 Scenario audit of Cuba's 2021--2026 population decline}
 \author{Yasset P\'erez-Riverol}
-\date{Preprint supplement · 4 August 2026}
+\date{Preprint supplement · 30 December 2026}
 
 \begin{document}
 \maketitle
@@ -37,16 +37,19 @@ Full machine-readable version: \texttt{data/provenance.yaml}.
 \centering
 \caption{Provenance taxonomy (selected quantities).}
 \label{tab:prov}
-\begin{tabular}{llll}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllp{2.7cm}}
 \toprule
 Quantity & Class & Source & Status \\
 \midrule
 ONEI $B$, $D$, 2022--25 & observed & Anuario / Indicadores & canonical \\
-Identity $R$ & derived & \texttt{model\_from\_2021.py} & canonical \\
-Scenario envelope 1.97--2.79 M & assumed & scenario priors & primary \\
-Central scenario 8.58 M & assumed & central margins & scenario value \\
+Identity $R$ & derived & \texttt{model\_population.py} & canonical \\
+Scenario envelope 1.59--2.25 M & assumed & scenario priors & primary \\
+Central scenario 8.86 M & assumed & central margins & scenario value \\
 Destination floor 1.05 M & derived & \texttt{destinations\_settled.csv} & author-assembled \\
-Excess vs the 2019 schedule (2024--25 $\sim$50k) & derived & \texttt{attributable\_mortality.py} & age-standardised \\
+Excess vs the 2019 schedule (2024--25 $\sim$56k) & derived & \texttt{attributable\_mortality.py} & age-standardised \\
+Combined excess estimate (2021--25 $\sim$139k) & derived & \texttt{attributable\_mortality.py} & preferred range \\
+Checks on registered deaths & observed & \texttt{mortality\_proxies.py} & two of six usable \\
 Crude 2019-CDR residual $\sim$77k & derived & \texttt{mortality\_schedule\_residual.py} & \emph{superseded} \\
 HSDS $S_t$ & expert-coded & \texttt{hsds\_features.csv} & Model E only \\
 \bottomrule
@@ -86,15 +89,15 @@ Two models were built and then retired. They are recorded here for traceability,
 
 \begin{table}[ht]
 \centering
-\caption{Scenario medians (end-2025), on the official end-2021 base. These reproduce Table~2 of the main paper; the supplement previously carried a superseded set on a retired second base.}
+\caption{Scenario medians (end-2025), on the official end-2021 base. These reproduce the scenario table of the main paper.}
 \label{tab:modelsE}
 \begin{tabular}{llrrr}
 \toprule
 Scenario & Main assumption & Loss (M) & \% & Pop.\ (M) \\
 \midrule
-Conservative & ONEI-anchored & 1.97 & 17.8 & 9.14 \\
-Central (crisis-adjusted) & migration prior above ONEI + bounded $D_{\mathrm{fac}}$ & 2.53 & 22.8 & 8.58 \\
-Upper stress & analog upper bound & 2.79 & 25.1 & 8.32 \\
+Conservative & ONEI-anchored & 1.59 & 14.6 & 9.30 \\
+Central (crisis-adjusted) & migration prior above ONEI + bounded $D_{\mathrm{fac}}$ & 2.02 & 18.6 & 8.86 \\
+Upper stress & analog upper bound & 2.25 & 20.7 & 8.64 \\
 \bottomrule
 \end{tabular}
 \end{table}
