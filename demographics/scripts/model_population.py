@@ -106,7 +106,7 @@ SCENARIOS = {
         "label": "Crisis-adjusted central",
         "U0": (700_000, 2.0, 2.4), "M": (0.72, 2.2, 2.4), "D": (0.09, 1.8, 3.2),
         "note": "Migration prior above ONEI; death under-registration capped at "
-                "9%, just above the 7.5% the register itself shed in 2022.",
+                "9%, just above the 7.5% by which the first 2022 total exceeded the final one.",
     },
     "upper": {
         "label": "Upper stress",

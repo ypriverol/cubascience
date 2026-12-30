@@ -51,7 +51,13 @@ HEADER = {
 
 def _fix_figure_paths(md: str) -> str:
     """Point image links at ../../figures/, where the PNGs actually live."""
-    return re.sub(r"\]\((?!\.\./|https?:)([^)]*?\.png)\)", r"](../../figures/\1)", md)
+    md = re.sub(r"\]\((?!\.\./|https?:)([^)]*?\.png)\)", r"](../../figures/\1)", md)
+    return re.sub(r'(<img src=")(?!\.\./|https?:)([^"]*?\.png")', r"\1../../figures/\2", md)
+
+
+def _fix_table_anchors(md: str) -> str:
+    """pandoc leaves a table label as literal {#tab:x} text; make it a link target."""
+    return re.sub(r"^(.*\S) \{#(tab:[\w-]+)\}$", r'<a id="\2"></a>\1', md, flags=re.M)
 
 
 def render(lang: str, tex: Path, out: Path) -> Path:
@@ -66,7 +72,7 @@ def render(lang: str, tex: Path, out: Path) -> Path:
          "--bibliography", str(REFS), "--citeproc", str(tex)],
         capture_output=True, text=True, check=True,
     ).stdout
-    out.write_text(HEADER[lang] + "\n" + _fix_figure_paths(md), encoding="utf-8")
+    out.write_text(HEADER[lang] + "\n" + _fix_table_anchors(_fix_figure_paths(md)), encoding="utf-8")
     return out
 
 

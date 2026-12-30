@@ -1,6 +1,6 @@
 """
-RETIRED. Kept only so earlier versions can be reproduced: it starts from the first
-published end-2021 population (11,113,215), which ONEI has since restated.
+RETIRED. Kept only so earlier versions can be reproduced: it starts from the
+end-2019 population (11,193,470) and covers 2020-2025.
 
 Model C (worst-case, analog-calibrated) + end-2026 NOWCAST + analog comparison.
 
@@ -73,7 +73,7 @@ def S(x,n,f=",.0f"):
     q=np.percentile(x,[2.5,5,50,95,97.5])
     print(f"{n}: median {q[2]:{f}} | 90% [{q[1]:{f}}, {q[3]:{f}}] | 95% [{q[0]:{f}}, {q[4]:{f}}]")
 
-print("=== MODEL C (worst-case, analog-calibrated) end-2021->end-2025 ===")
+print("=== MODEL C (worst-case, analog-calibrated) end-2019->end-2025 ===")
 print(f"adj deaths median {np.median(deaths):,.0f} (under-reg {np.median(deaths)/DEATHS_REG-1:+.1%})")
 S(decline,"Total decline"); S(pct,"Percent decline",".1f"); S(p2025,"Pop end-2025")
 S(mig,"Net emigration 2020-25"); S(100*mig/decline,"Migration share %",".1f")

@@ -180,12 +180,12 @@
     "producer_sha": "e865013890d41674bca7cd521ce105c0d135ac23241da7893b248748a66479fe"
   },
   "i6_leaders.png": {
-    "figure_sha": "01c547875ea28595ee0fb351d414936c66249369056c5a7bdb4aada815073a2d",
+    "figure_sha": "4c8a7b146d298e1ad605a1983af39b2ff714346a277d6aec994bd2410dff97c8",
     "producer": "charts_leaders.py",
     "producer_sha": "bb4552a1e645b0c5cfe3d4af95facee781749ab981c66b4736603b16d23234ed"
   },
   "i6_leaders_es.png": {
-    "figure_sha": "be0ae5bdce97502f227789364ce85faaa3964e0ca389873b85cbc00e68c0d64e",
+    "figure_sha": "faa1796b7f6ef5861a169f03a8c7576b2087e2ca3fd393e3d73a8d619b154674",
     "producer": "charts_leaders.py",
     "producer_sha": "bb4552a1e645b0c5cfe3d4af95facee781749ab981c66b4736603b16d23234ed"
   }

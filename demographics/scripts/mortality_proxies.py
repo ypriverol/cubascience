@@ -177,7 +177,16 @@ def monthly_model(first: int) -> dict:
 
 
 def denominator_checks(s: dict[str, pd.Series]) -> dict:
-    """Do independent registers agree with the RESTATED population?"""
+    """
+    Do independent registers agree with the RESTATED population?
+
+    Every ratio uses the population at the end of the year named: the electoral
+    cycle ends with the national vote early the next year, and a school year
+    spans the year's end. That is the mean of the two mid-year tables around it.
+    The first published series stops at mid-2022, so its end-2022 figures are the
+    first published year-end total times the mid-2022 share aged 16 and over, and
+    children aged 5-10 in mid-2022 taken as aged 6-11 a year later.
+    """
     old = pd.read_excel(sorted((DATA / "onei").glob("3.3*"))[0], header=None)
 
     def first_published(year: int) -> dict[str, float]:
@@ -190,24 +199,29 @@ def denominator_checks(s: dict[str, pd.Series]) -> dict:
     def adults(r):  # 16 and over
         return r["Total"] - sum(r[str(a)] for a in range(16))
 
-    def kids(r):
-        return sum(r[str(a)] for a in range(6, 12))
+    def kids(r, first=6):
+        return sum(r[str(a)] for a in range(first, first + 6))
 
     roll, sch = s["electoral_roll_national"], s["enrolled_age_6_11"]
     mean2 = lambda f, a, b: 0.5 * (f(a) + f(b))  # noqa: E731
     pop = _population_rows
+    ends = pd.read_csv(DATA / "onei" / "effective_population_2019_2025.csv").set_index("year")
+    old22 = first_published(2022)
+    old_adults = (ends.first_published_end_year_population[2022]
+                  * adults(old22) / old22["Total"])
     electoral = {
         "2012-13": round(roll[2012] / mean2(lambda y: adults(pop(y)), 2012, 2013), 3),
         "2017-18": round(roll[2017] / mean2(lambda y: adults(pop(y)), 2017, 2018), 3),
         "2022-23, restated population":
             round(roll[2022] / mean2(lambda y: adults(pop(y)), 2022, 2023), 3),
         "2022-23, first published population":
-            round(roll[2022] / adults(first_published(2022)), 3),
+            round(roll[2022] / old_adults, 3),
     }
     school = {
-        "2020-21, before the restatement": round(sch[2020] / kids(pop(2020)), 3),
-        "2021-22, first published population": round(sch[2021] / kids(first_published(2021)), 3),
-        "2022-23, first published population": round(sch[2022] / kids(first_published(2022)), 3),
+        "2021-22, first published population":
+            round(sch[2021] / (0.5 * (kids(first_published(2021)) + kids(old22))), 3),
+        "2022-23, first published population":
+            round(sch[2022] / (0.5 * (kids(old22) + kids(old22, 5))), 3),
     }
     for y in (2021, 2022, 2023, 2024):
         school[f"{y}-{y - 1999}, restated population"] = round(
@@ -252,13 +266,18 @@ def cohort_change() -> dict:
     # (year, weight in the window, share of the cohort already in the next group)
     W = [(2020, 0.5, 0.05), (2021, 1, 0.2), (2022, 1, 0.4), (2023, 1, 0.6),
          (2024, 1, 0.8), (2025, 0.5, 0.95)]
+    # Share of each year's deaths at ages 0-4 among children born after mid-2020.
+    # It is above their share of that age group because most of these deaths are
+    # infants. The cohort aged 0-4 in mid-2020 takes the rest.
+    born_after = {2020: 0.4, 2021: 0.6, 2022: 0.7, 2023: 0.8, 2024: 0.9, 2025: 1.0}
     rows = []
     for i, g in enumerate(G[:12]):
         n = G[i + 1]
-        dead = sum(w * (D[y][g] * (1 - f) + D[y][n] * f) for y, w, f in W)
+        stay = lambda y, f: 1 - (born_after[y] if g == "0-4" else f)  # noqa: B023, E731
+        dead = sum(w * (D[y][g] * stay(y, f) + D[y][n] * f) for y, w, f in W)
         rows.append({"age_2020": g, "age_2025": n, "people_2020": a[g],
                      "people_2025": b[n], "deaths": dead})
-    return {"rows": rows, "a": a, "b": b, "D": D, "W": W, "G": G}
+    return {"rows": rows, "a": a, "b": b, "D": D, "W": W, "G": G, "born_after": born_after}
 
 
 def emigrants_by_cohort() -> dict[str, float]:
@@ -275,11 +294,9 @@ def emigrants_by_cohort() -> dict[str, float]:
                    - sum(w * (D[y]["60-64"] * (1 - f) + old[y]) for y, w, f in W))
     vs = get_claims()["vital_series"]
     births = dict(zip(vs["years"], vs["births"]))
-    W0 = [(2020, 0.5, 0.4), (2021, 1, 0.6), (2022, 1, 0.7), (2023, 1, 0.8),
-          (2024, 1, 0.9), (2025, 0.5, 1.0)]
     left["born after mid-2020"] = (
         sum(w * births[y] for y, w, _ in W) - b["0-4"]
-        - sum(w * f * D[y]["0-4"] for y, w, f in W0))
+        - sum(w * c["born_after"][y] * D[y]["0-4"] for y, w, _ in W))
     return left
 
 

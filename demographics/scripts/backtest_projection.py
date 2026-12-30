@@ -4,7 +4,7 @@ Back-test of the one-year-ahead projection of the population aged 60 and over.
 
 Only one year (2026) of the mortality model is projected; every earlier year
 uses published population by age. This script runs the same rule from each
-observed year 2021-2024 to the next, with that year's registered deaths and
+observed year 2021-2024 to the next, with the starting year's registered deaths and
 ONEI's own net emigration, and compares the result with the published count.
 The spread of the errors is the projection term used for 2026.
 
@@ -33,8 +33,8 @@ def run() -> dict:
     mig = am.onei_net_migration()
     rows = []
     for y in range(2021, 2025):
-        d = [deaths_by_age5(t) for t in (y, y + 1)]
-        dead = {g: 0.5 * sum(x[a] for x in d for a in am._FIVE[g]) for g in am.ELDERLY}
+        d = deaths_by_age5(y)  # the starting year only, as in the 2026 projection
+        dead = {g: sum(d[a] for a in am._FIVE[g]) for g in am.ELDERLY}
         proj = am.one_year_ahead(am._five_year_elderly(y), dead,
                                  0.5 * (mig[y] + mig[y + 1]) * share)
         obs = mean_population_by_age(y + 1)

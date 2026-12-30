@@ -92,7 +92,7 @@ def test_one_year_projection_stays_inside_its_error_term():
     out = bt.run()
     assert [r["to"] for r in out["rows"]] == [2022, 2023, 2024, 2025]
     assert all(r["error"] > 0 for r in out["rows"])          # one-sided, and said so
-    assert out["max_abs_error_pct"] <= 100 * am.STEP_SD * 1.645
+    assert out["max_abs_error_pct"] < 100 * am.STEP_SD      # as the artifact and the reports say
 
 
 def test_combined_estimate_lies_between_its_two_counterfactuals():

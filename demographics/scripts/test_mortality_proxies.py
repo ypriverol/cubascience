@@ -53,6 +53,31 @@ def test_cohort_change_agrees_with_the_published_tables():
     assert 0.23 < 1 - b / a < 0.24 and dead / a < 0.005
 
 
+def test_deaths_at_ages_0_to_4_are_counted_once():
+    """The cohort aged 0-4 in mid-2020 and the children born later share these deaths."""
+    c = px.cohort_change()
+    for y, _, f in c["W"]:
+        later = c["born_after"][y]
+        assert f <= later <= 1  # infants weigh more in deaths than in population
+    row = next(r for r in c["rows"] if r["age_2020"] == "0-4")
+    own = sum(w * (1 - c["born_after"][y]) * c["D"][y]["0-4"] for y, w, _ in c["W"])
+    born = sum(w * c["born_after"][y] * c["D"][y]["0-4"] for y, w, _ in c["W"])
+    older = sum(w * f * c["D"][y]["5-9"] for y, w, f in c["W"])
+    assert abs(row["deaths"] - own - older) < 1e-6
+    assert abs(own + born - sum(w * c["D"][y]["0-4"] for y, w, _ in c["W"])) < 1e-6
+
+
+def test_both_population_versions_use_the_same_date():
+    """Without a restatement the two electoral ratios would be equal, so they must share a date."""
+    r = px.denominator_checks(px.load())
+    roll, school = r["electoral_roll_over_population_16_plus"], r["enrolled_over_population_6_11"]
+    assert roll["2022-23, restated population"] == 0.937
+    assert roll["2022-23, first published population"] == 0.88
+    for y, first in (("2021-22", 0.966), ("2022-23", 0.957)):
+        assert school[f"{y}, first published population"] == first
+        assert school[f"{y}, restated population"] > first
+
+
 if __name__ == "__main__":
     for fn in list(globals().values()):
         if callable(fn) and getattr(fn, "__name__", "").startswith("test_"):

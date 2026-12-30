@@ -10,7 +10,12 @@ quantities:
   - id: onei_deaths_2022_2025
     value: 502149
     class: observed
-    source: "ONEI AEC 2025, table 3.13"
+    source: "Sum of four yearly totals from two ONEI tables, see by_year"
+    by_year:
+      2022: {value: 120098, source: "ONEI table 3.15, deaths by age (in repo); AEC 2025 table 3.13 prints 120,108"}
+      2023: {value: 117739, source: "ONEI AEC 2025, table 3.13"}
+      2024: {value: 128098, source: "ONEI AEC 2025, table 3.13"}
+      2025: {value: 136214, source: "ONEI AEC 2025, table 3.13"}
   - id: onei_net_migration_R
     value: 1273816
     class: derived

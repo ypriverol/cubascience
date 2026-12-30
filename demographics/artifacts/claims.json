@@ -8,9 +8,9 @@
     "mc_draws_notebook_interactive": 100000,
     "deaths_2023_canonical": 117739,
     "deaths_2023_anuario_footnote": 117746,
-    "deaths_2023_note": "Canonical scripts use 117739 (Indicadores 2025). Anuario table 3.13 may show 117746 \u2014 do not mix in one sum.",
+    "deaths_2023_note": "Canonical scripts use 117739 (AEC 2025, table 3.13). An earlier yearbook gave 117746 \u2014 do not mix in one sum.",
     "natural_balance_2025_note": "136214 \u2212 68064 = \u221268150 (canonical, computed). ONEI Indicadores 2025 prints \u221268,149; treat as a rounding/source discrepancy in ONEI, not an internal error.",
-    "deaths_2022_note": "ONEI first reported 129,049 deaths for calendar year 2022, then published 120,098 in its official statistics with no methodological explanation \u2014 a downward revision of 8,951 (7.5%). Canonical scripts use the published 120,098; the pre-revision figure is carried in death_register_revisions as a sensitivity, not as an alternative headline.\n",
+    "deaths_2022_note": "ONEI first reported 129,049 deaths for calendar year 2022, then published 120,098 in its official statistics with no methodological explanation \u2014 a downward revision of 8,951: the first total was 7.5% above the published one, and the cut was 6.9% of the first total. Canonical scripts use the published 120,098; the pre-revision figure is carried in death_register_revisions as a sensitivity, not as an alternative headline.\n",
     "deaths_2022_note_correction": "CORRECTION 2026-08-03: earlier drafts attributed the trio 129,049 / 120,098 / 117,746 to 2023. That was wrong \u2014 129,049 and 120,098 are BOTH 2022 figures (pre- and post-revision), which is why 120,098 is our canonical 2022 value. 117,746 is the Anuario 2023 total. Source: Latinoam\u00e9rica 21 / El Universal, \"El extra\u00f1o caso de los 9 mil muertos desaparecidos en Cuba\".\n",
     "deaths_2022_2025_note": "Identity window sum 502149 (model_population). Model E death JSON sums 502159 \u2014 internal reconstruction path only.",
     "script": "scripts/model_population.py",
@@ -161,7 +161,7 @@
     },
     "headline": "Against the revised official end-2021 stock, the gap by end-2025 is 1.59-2.25 million (14.6-20.7%); the central scenario is 2.02 million (18.6%), leaving about 8.86 million living against 9.43 million officially -- of which 1.45 million is decline ONEI itself published and 0.57 million is this paper's correction. Roughly 90% of the gap is emigration.\n",
     "why_smaller_than_before": "Versions before 2026-12-30 started from the first published end-2021 stock and subtracted the whole U0 prior. ONEI has since removed 227,874 people from that stock, so part of U0 was being taken off twice and the base was out of date. The central gap went from 2.53 to 2.02 million and the correction beyond ONEI from 0.85 to 0.57 million. No prior was changed.\n",
-    "external_check": "Two registers agree with the restated official population and do not require the extra emigration of the central scenario: the electoral roll covers 93.7% of the restated population aged 16 and over in 2022-23 (93.1% in 2017-18) and school enrolment covers 98-100% of children aged 6-11. Both are official, so they are not proof, but they favour the lower half of the range.\n",
+    "external_check": "Two registers agree with the restated official population and do not require the extra emigration of the central scenario: the electoral roll covers 93.7% of the restated population aged 16 and over in 2022-23 (93.1% in 2017-18; 88.0% on the first published population at the same date) and school enrolment covers 98-100% of children aged 6-11. Both are official, so they are not proof, but they favour the lower half of the range.\n",
     "retired": {
       "model_B": "landed within 0.02 M of the central scenario \u2014 same story, different dials",
       "model_E": "dominated by attributable_mortality.py (observed age data vs a hand-weighted index)",
@@ -376,14 +376,15 @@
         "2012-13": 0.95,
         "2017-18": 0.931,
         "2022-23": 0.937,
-        "2022-23 on the first published population": 0.879
+        "2022-23 on the first published population": 0.88
       },
       "school_enrolment_over_6_11": {
-        "2020-21": 0.993,
         "2021-22": 0.984,
         "2022-23": 0.997,
         "2023-24": 0.994,
-        "2024-25": 0.991
+        "2024-25": 0.991,
+        "2021-22 on the first published population": 0.966,
+        "2022-23 on the first published population": 0.957
       },
       "missing_people_in_homes_2024": {
         "low": 150000,
@@ -392,8 +393,8 @@
       }
     },
     "emigrant_ages_implied_by_onei_tables": {
-      "under_15_pct": 10.8,
-      "age_15_59_pct": 78.8,
+      "under_15_pct": 10.9,
+      "age_15_59_pct": 78.7,
       "age_60_plus_pct": 10.4
     }
   },
@@ -524,14 +525,15 @@
     "u0_M_budget_note": "U0 now counts only the overstatement ONEI has not already removed. U0 and (M-1)R can still describe the same register lag; report the null scenario beside the central one."
   },
   "death_register_revisions": {
-    "note": "A 7.5% single-year removal is the empirical anchor for how much slack the register demonstrably has. It sits just below the Model D Dfac cap of 9%, which is why that cap is retained rather than raised.\n",
+    "note": "A first total 7.5% above the final one is the empirical anchor for how much slack the register demonstrably has. It sits just below the Model D Dfac cap of 9%, which is why that cap is retained rather than raised.\n",
     "revisions": [
       {
         "year": 2022,
         "first_reported": 129049,
         "published": 120098,
         "removed": 8951,
-        "removed_pct": 7.5,
+        "first_total_above_final_pct": 7.5,
+        "cut_as_pct_of_first_total": 6.9,
         "explanation_given": "none",
         "source": "Latinoamerica 21 / El Universal, 'El extrano caso de los 9 mil muertos desaparecidos en Cuba'",
         "effect_on_excess_2022": "14,803 (published) -> ~23,800 (pre-revision, i.e. published + 8,951)",
@@ -539,7 +541,7 @@
       },
       {
         "year": 2023,
-        "anuario": 117746,
+        "earlier_anuario": 117746,
         "indicadores_canonical": 117739,
         "removed": 7,
         "note": "Trivial 7-death discrepancy between official sources; not a revision."
@@ -601,7 +603,7 @@
     },
     "vital_series_provenance": {
       "status": "RESOLVED",
-      "note": "Births and deaths for 2020-2025 are in ONEI AEC 2025, table 3.13, and deaths by age in table 3.15. WHO and health-yearbook totals differ trivially because they are separate compilations.\n",
+      "note": "Births for 2020-2025 and deaths for 2023-2025 come from ONEI AEC 2025, table 3.13. Deaths up to 2022 are the totals of table 3.15 (deaths by age), 10 to 30 below table 3.13 of the 2025 yearbook. WHO and health-yearbook totals differ trivially because they are separate compilations.\n",
       "by_year": {
         "2019": {
           "deaths": 109080,

@@ -136,7 +136,7 @@
       },
       "closed_form_vs_mc_mean": 199,
       "label": "Crisis-adjusted central",
-      "note": "Migration prior above ONEI; death under-registration capped at 9%, just above the 7.5% the register itself shed in 2022."
+      "note": "Migration prior above ONEI; death under-registration capped at 9%, just above the 7.5% by which the first 2022 total exceeded the final one."
     },
     "upper": {
       "U0": 227365.5310799524,

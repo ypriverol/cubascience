@@ -99,7 +99,7 @@ Los dos motores no son independientes: la salida selectiva de adultos en edad la
 
 La ecuación de balance es la identidad contable demográfica estándar~\citep{preston2001}.
 Los agregados registrados por la ONEI para 2022--2025 son anclas fijas~\citep{onei_aec}: nacimientos $B^{\mathrm{reg}}=325\,217$, defunciones $D^{\mathrm{reg}}=502\,149$, y emigración neta consistente con la identidad $R=1\,273\,816$.
-Los nacimientos y las defunciones están en el cuadro 3.13 del anuario 2025 de la ONEI, y $R$ es igual a la suma de la migración externa neta anual de su cuadro 3.21. La información que Cuba envía a la Organización Mundial de la Salud reproduce los totales de defunciones de 2021--2023 con una diferencia máxima de 30~\citep{who_mortality_db}. Todas estas fuentes dependen del mismo registro estatal, de modo que no pueden revelar un error que compartan.
+Los nacimientos, y las defunciones de 2023--2025, están en el cuadro 3.13 del anuario 2025 de la ONEI. Las defunciones de 2022 son el total de su cuadro de defunciones por edades (3.15), 120\,098; el cuadro 3.13 del anuario 2025 da 120\,108. $R$ es igual a la suma de la migración externa neta anual de su cuadro 3.21. La información que Cuba envía a la Organización Mundial de la Salud reproduce los totales de defunciones de 2021--2023 con una diferencia máxima de 30~\citep{who_mortality_db}. Todas estas fuentes dependen del mismo registro estatal, de modo que no pueden revelar un error que compartan.
 La población oficial a fin de 2021 es $P^{\mathrm{off}}_{2021}=10\,885\,341$.
 Cada extracción Monte Carlo muestrea correcciones latentes y aplica
 \begin{align}
@@ -127,7 +127,7 @@ La \textbf{envolvente entre escenarios} es el enunciado primario~\citep{repo,mod
 
 Definimos tres escenarios.
 El \textbf{conservador} añade una corrección modesta. \emph{No} es una cota inferior consistente con la ONEI: su $M$ medio es 1.089, un 9\% más de emigración que la reportada. El caso de corrección cero es el escenario nulo.
-El \textbf{central} eleva el prior migratorio por encima de la ONEI y acota el subregistro de defunciones al 9\%, apenas por encima del 7.5\% que el propio registro perdió en 2022 sin explicación.
+El \textbf{central} eleva el prior migratorio por encima de la ONEI y acota el subregistro de defunciones al 9\%, apenas por encima del 7.5\% en que el primer total informado de 2022 superó al definitivo, un recorte que nunca se explicó.
 El \textbf{superior} define el techo de la envolvente.
 Se han retirado otros dos conjuntos de priores: una variante ajustada por crisis quedaba a 0.02~millones del escenario central ---el mismo escenario con otros diales--- y un acompañante de reconstrucción vital basado en un índice ponderado a mano ha sido superado por la descomposición del exceso de mortalidad, que estima la misma cantidad a partir de datos por edad observados y no de una puntuación adimensional.
 Son \textbf{escenarios} (narrativas a priori), no estimadores identificados de una población viva única.
@@ -163,7 +163,7 @@ La mortalidad es un estimando separado del recuento y responde a una pregunta di
 Una línea base de tasa bruta no puede responderla, porque carga a la crisis todo el desplazamiento etario, del 20.4\% de 60 años y más en 2019 al 26.7\% en 2025.
 Por eso usamos una estandarización indirecta por edad~\citep{preston2001}.
 
-Sea $m^{2019}_a$ la tasa de mortalidad por edad en 2019 sobre los grupos $a\in\{0\text{--}14,\,15\text{--}59,\,60\text{--}64,\,65\text{--}74,\,75\text{--}84,\,85+\}$. Las defunciones proceden del cuadro 3.15 de la ONEI, que para 2019 termina en un grupo abierto de 65 y más; repartimos ese grupo con las proporciones de la información que Cuba envía a la Organización Mundial de la Salud, que está en edades quinquenales~\citep{who_mortality_db}. La población es la del cuadro de la ONEI de población media por edades (3.3).
+Sea $m^{2019}_a$ la tasa de mortalidad por edad en 2019 sobre los grupos $a\in\{0\text{--}14,\,15\text{--}59,\,60\text{--}64,\,65\text{--}74,\,75\text{--}84,\,85+\}$. Las defunciones proceden del cuadro 3.15 de la ONEI, que termina en un grupo abierto de 70 y más. Le sumamos su grupo de 65--69 y repartimos el total de 65 y más con las proporciones de la información que Cuba envía a la Organización Mundial de la Salud, que da edades quinquenales también por encima de los 70~\citep{who_mortality_db}. La población es la del cuadro de la ONEI de población media por edades (3.3).
 Separar las edades mayores importa. La cohorte nacida en los años sesenta está entrando ahora a los 60--64, de modo que ese grupo pasó del 25.7\% de la población de 60 y más en 2019 al 31.4\% en 2025, y en 2019 la tasa de mortalidad era seis veces mayor a los 85 y más que a los 65--74. Un único grupo abierto leería un cambio de composición como un cambio de mortalidad.
 Las defunciones esperadas en el año $t$ bajo un sistema de salud inalterado de 2019 son $E_t=\sum_a m^{2019}_a P_{a,t}$, y el cambio en las defunciones anuales desde 2019 se descompone exactamente en
 \begin{align}
@@ -183,7 +183,7 @@ En la trayectoria del escenario central retiramos además los emigrantes adicion
 Esto hace que la descomposición sea menos sensible a la disputa sobre la población que una tasa bruta, porque el 82\% de las defunciones cubanas de 2019 ocurrieron a los 60 años o más, mientras que alrededor del 77\% de los emigrantes tienen entre 15 y 59 años.
 En 2025, $E_t$ difiere en 2\,600 defunciones (2.4\%) entre la trayectoria oficial y la del escenario central, frente a 5\,100 con una tasa bruta de 2019: la estandarización elimina alrededor de la mitad de la sensibilidad al denominador, no toda.
 Llevar la proporción del 8\% a 0 o a 16\% mueve el exceso de 2025 en unas 700 defunciones y el total de 2022--2025 en unas 2\,100.
-La proyección de 2026 avanza un año cada grupo quinquenal y retira las defunciones por edad y los emigrantes mayores. Aplicada del mismo modo desde cada uno de los años 2021 a 2024, sobrestima la población observada de 60 y más en un 0.5--1.0\%, siempre en la misma dirección. Le damos un error del 1\% y señalamos que un exceso de ancianos eleva $E_t$, de modo que es más probable que el exceso de 2026 esté subestimado que sobrestimado.
+La proyección de 2026 avanza un año cada grupo quinquenal y retira las defunciones por edad y los emigrantes mayores. Aplicada del mismo modo desde cada uno de los años 2021 a 2024, sobrestima la población observada de 60 y más en un 0.1--1.0\%, siempre en la misma dirección. Le damos un error del 1\% y señalamos que un exceso de ancianos eleva $E_t$, de modo que es más probable que el exceso de 2026 esté subestimado que sobrestimado.
 Propagamos cinco fuentes de incertidumbre sobre $N=2\times10^5$ extracciones: ruido del 2\% sobre la tabla de 2019; un error del 1.5\% sobre el conteo de 60 y más desde 2021, porque los cuadros son observados pero proceden del registro cuya fiabilidad está en cuestión; un error del 2\% sobre la población total; la distribución a priori de $D_{\mathrm{fac}}$ del escenario central para defunciones no registradas; y una mezcla 50/50 entre las trayectorias poblacionales oficial y del escenario central.
 Los parámetros sistemáticos se extraen una sola vez y se reutilizan en cada año, de modo que las ventanas acumuladas propagan error correlacionado y no independiente.
 La identidad anterior se cumple exactamente en cada extracción (residuo máximo $<10^{-10}$) porque la referencia $E_{\mathrm{ref}}$ usa las mismas tasas perturbadas que el año objetivo.
@@ -286,7 +286,7 @@ Afirmación & Cantidad & Valor & Estatus \\
 & Efecto del tamaño poblacional, 2025 & $-$18\,300 & valor de escenario \\
 & Mortalidad estandarizada vs 2019, 2025 & 1.242 & derivado \\
 & Parte etaria de la tasa bruta, 2019 / 2025 & 44.9\% / 53.4\% & derivado \\
-& Retiro del registro en 2022 & 8\,951 (7.5\%) & reportado \\
+& Retiro del registro en 2022 & 8\,951 (7.5\% del total definitivo) & reportado \\
 \midrule
 \multicolumn{4}{l}{\textit{Población proyectada}} \\
 & Brecha vs oficial 2021, entre escenarios & 1.59--2.25~M & rango de escenarios \\
@@ -320,9 +320,9 @@ En la serie corregida la identidad contable cierra dentro de 30 personas en todo
 La serie publicada primero mostraba una caída de 1\,033\,543 personas solo en 2023 frente a un decrecimiento natural de 27\,347, más del doble de cualquier salida anual documentada. Era un rezago contabilizado como flujo de un año, y la serie corregida lo reparte entre 2021 y 2023.
 La tasa bruta de mortalidad publicada para 2023, de 11.5 por mil, que no encajaba con la primera serie, encaja con la población media corregida dentro de 4\,000 personas.
 
-Otras tres series oficiales ponen a prueba la población corregida.
-El padrón electoral era el 95.0\% de la población de 16 años y más en 2012--2013 y el 93.1\% en 2017--2018; en 2022--2023 es el 93.7\% de la población corregida, pero el 87.9\% de la publicada primero.
-La matrícula de 6 a 11 años es el 98.4--99.7\% de la población corregida de esa edad en los cursos de 2021 a 2024, frente al 96.3\% y el 95.1\% de la población publicada primero en los dos primeros.
+Otras tres series oficiales ponen a prueba la población corregida. Las dos primeras se comparan con la población de fin de año.
+El padrón electoral era el 95.0\% de la población de 16 años y más en 2012--2013 y el 93.1\% en 2017--2018; en 2022--2023 es el 93.7\% de la población corregida, pero el 88.0\% de la publicada primero.
+La matrícula de 6 a 11 años es el 98.4--99.7\% de la población corregida de esa edad en los cursos de 2021 a 2024, frente al 96.6\% y el 95.7\% de la población publicada primero en los dos primeros.
 Las personas por cuenta residencial de electricidad bajaron de 2.77 en 2019 a 2.50 en 2024, lo que equivale a la población ausente de unas 150\,000--390\,000 viviendas. Es una señal de emigración, no un conteo de viviendas vacías.
 Las dos primeras comprobaciones favorecen la serie oficial corregida y las brechas menores de nuestro rango de escenarios: la emigración adicional del escenario central puede ser demasiado alta. No son una prueba, porque ambos registros son oficiales y pueden conservar a personas que ya se fueron.
 
@@ -336,7 +336,7 @@ Un diagnóstico sí sobrevive, con un límite de alcance que importa: las causas
 El trabajo por causas no puede extenderse más allá de 2023 porque la información de Cuba a la OMS se detiene ahí, razón por la cual ninguna causa entra en la estimación de exceso.
 
 Alrededor del \textbf{77\%} de los emigrantes tienen entre 15 y 59 años y la edad mediana de quien se va es de unos 30 años (Figura~\ref{fig:mig}); ambas son distribuciones a priori expertas sintetizadas de los informes de Albizu-Campos y no mediciones, igual que la proporción del 8\% de mayores.
-Los cuadros corregidos de la ONEI permiten una comprobación. La población por edad, los nacimientos y las defunciones por edad entre mediados de 2020 y mediados de 2025 implican que el 10.8\% de los emigrantes netos salió antes de los 15 años, el 78.8\% entre los 15 y los 59 y el 10.4\% con 60 o más, cerca del reparto 15/77/8 usado aquí.
+Los cuadros corregidos de la ONEI permiten una comprobación. La población por edad, los nacimientos y las defunciones por edad entre mediados de 2020 y mediados de 2025 implican que el 10.9\% de los emigrantes netos salió antes de los 15 años, el 78.7\% entre los 15 y los 59 y el 10.4\% con 60 o más, cerca del reparto 15/77/8 usado aquí.
 Entre quienes permanecen, la proporción oficial de 60 años y más es del 26.7\% a fin de 2025 (cuadro 3.12 de la ONEI; edad mediana $\sim$45). Sobre el stock menor del escenario central sería de alrededor del 28\%.
 La salida vacía el centro de la pirámide y se lleva a quienes habrían tenido hijos~\citep{coleman2006,lee2014}.
 El flujo es mayoritariamente femenino~\citep{albizu2025} y se concentra en edades laborales (Figura~\ref{fig:mig}).
@@ -617,7 +617,7 @@ Por eso este trabajo trata el recuento oficial como un techo y lo contrasta con 
 
 El único caso documentado de revisión a la baja del registro de defunciones es ilustrativo.
 Usamos la cifra publicada, pero el total previo a la revisión elevaría la mortalidad en exceso de 2022 de $\sim$14\,800 a $\sim$23\,800, y el total pospandémico 2022--2025 de $\sim$83\,300 a $\sim$92\,200.
-Este es el anclaje empírico de cuánta holgura tiene demostrablemente el registro: un 7.5\% en un solo año, apenas por debajo del tope del 9\% sobre $D_{\mathrm{fac}}$, razón por la cual ese tope se mantiene en lugar de elevarse.
+Este es el anclaje empírico de cuánta holgura tiene demostrablemente el registro: un primer total un 7.5\% mayor que el definitivo en un solo año, apenas por debajo del tope del 9\% sobre $D_{\mathrm{fac}}$, razón por la cual ese tope se mantiene en lugar de elevarse.
 La inferencia es más débil de lo que parece: una revisión \emph{a la baja} muestra que el registro puede perder defunciones tras su publicación, lo que acota su volatilidad de revisión y no el número de defunciones que omite. Usar esa magnitud para topar un multiplicador de \emph{sub}registro es una heurística, no una observación de subregistro. Corta en ambas direcciones: un registro que puede perder 8\,951 defunciones sin explicación no es plenamente confiable, pero uno que publicó un alza del 54\% en un solo año en 2021 (de 109\,080 a 167\,645) tampoco es uno que oculte a gran escala. Las series de pensiones coinciden con esa lectura para 2021--2022, donde dejan margen para que falte como mucho alrededor del 6\% de las defunciones. La cifra previa a la revisión es un reporte de prensa~\citep{press_register_2022}, no una cifra que tengamos en un cuadro de la ONEI, y se clasifica en consecuencia.
 
 

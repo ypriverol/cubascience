@@ -104,8 +104,8 @@ def main() -> None:
     for r in rows:
         d = r["dfac"]
         if d <= 1.09:
-            v = ("plausible — of the same order as the 7.5% cut made to the "
-                 "2022 total after it was first reported")
+            v = ("plausible — of the same order as in 2022, when the first "
+                 "reported total was 7.5% above the final one")
         elif d <= 1.20:
             v = ("possible — requires registry degradation beyond anything "
                  "documented, but 60+ mortality stays below the 2021 peak")
