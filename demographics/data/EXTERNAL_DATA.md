@@ -9,10 +9,13 @@ resolved from the WHO Mortality Database landing page, not guessed.
 **2021, 2022 and 2023**: 9,399 rows of deaths by cause x 5-year age group x sex.
 Extracted from `morticd10_part6`, filtered to `Country == 2150`.
 
-This matters more than it looks. **Cuba has submitted 2023 to WHO but ONEI's own
-published tables (3.15, 3.3) stop at 2022.** The WHO file is currently the most
-recent age-disaggregated Cuban mortality data in existence, and it is
-cause-specific, which ONEI 3.15 is not.
+`data/who/cuba_morticd10_2017_2020_allcause.csv` — all-cause rows of the same
+submission for 2017–2020. They split ONEI's open 65+ death group into 65–74,
+75–84 and 85+ for the 2019 schedule.
+
+ONEI's 2025 yearbook publishes deaths by age for 2024 and 2025 and a restated
+population by age for 2021–2025 (`data/onei/`). The WHO file remains the only
+source here for deaths by **cause** and age, and it stops at 2023.
 
 ## WHO Mortality Database
 
@@ -34,8 +37,8 @@ Landing page: <https://www.who.int/data/data-collection-tools/who-mortality-data
 `mort_pop` carries Cuban population only to **1996**. So the WHO file gives you
 numerators (deaths by cause and age) but *not* denominators for the crisis years.
 Use ONEI 3.3 for population, which this repo already parses via
-`mortality_data.mean_population_by_age()` — observed to 2022, cohort-projected
-after. This is the binding constraint on any cause-specific rate for Cuba.
+`mortality_data.mean_population_by_age()` — observed to 2025, on the restated
+series from 2021.
 
 ### Reading the file
 
@@ -64,8 +67,8 @@ Request, per country and year: `Cause_ICD10`, `Age_Group` (5-year), `Deaths`,
 
 ## Caution on comparisons
 
-Cuba's published cause-specific rates are **crude**. Roughly **41% of Cuba's
-crude death rate is age structure alone** (see
+Cuba's published cause-specific rates are **crude**. About **45% of Cuba's
+crude death rate in 2019, and 53% in 2025, is age structure alone** (see
 `artifacts/age_standardised_mortality.json`). Any comparison of a Cuban crude
 rate — or worse, a Cuban 75+ age-specific rate — against a regional
 age-standardised all-ages rate is meaningless and will overstate Cuba's position

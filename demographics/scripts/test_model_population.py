@@ -1,0 +1,66 @@
+# -*- coding: utf-8 -*-
+"""Tests for the restated end-2021 base and the no-double-count rule."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import model_population as mp
+from constants import DATA
+
+OFFICIAL = pd.read_csv(DATA / "onei" / "effective_population_2019_2025.csv").set_index("year")
+
+
+def test_base_is_the_restated_official_stock():
+    assert mp.P2021 == OFFICIAL.loc[2021, "end_year_population"]
+    assert mp.P2021_FIRST_PUBLISHED == OFFICIAL.loc[2021, "first_published_end_year_population"]
+    assert mp.RESTATED == mp.P2021_FIRST_PUBLISHED - mp.P2021 == 227_874
+
+
+def test_net_emigration_equals_the_official_migration_table():
+    """R is a residual of the identity; ONEI's table 3.21 must give the same number."""
+    assert mp.R == -OFFICIAL.loc[2022:2025, "net_external_migration"].sum()
+
+
+def test_null_scenario_returns_the_official_population():
+    out = mp.closed_form(mp.SCENARIOS["null"])
+    assert abs(out["pop_end_2025"] - OFFICIAL.loc[2025, "end_year_population"]) < 1
+
+
+def test_overstatement_is_not_subtracted_twice():
+    """Only the part of the prior above ONEI's own correction may be removed."""
+    rng = np.random.default_rng(1)
+    for name in ("conservative", "central", "upper"):
+        scale, a, b = mp.SCENARIOS[name]["U0"]
+        prior = scale * rng.beta(a, b, 1_000_000)
+        simulated = np.maximum(prior - mp.RESTATED, 0).mean()
+        used = mp.closed_form(mp.SCENARIOS[name])["U0"]
+        assert abs(used - simulated) < 500, (name, used, simulated)
+        assert used < prior.mean(), name
+
+
+def test_loss_since_end_2021_leaves_out_earlier_emigrants():
+    """gap = loss since end-2021 + people already abroad but still counted then."""
+    for name, s in mp.SCENARIOS.items():
+        out = mp.closed_form(s)
+        assert abs(out["loss_since_end_2021"] + out["U0"] - out["gap_vs_official_2021"]) < 1, name
+        start = mp.P2021 - out["U0"]
+        assert abs(out["loss_since_end_2021_pct"] - 100 * (1 - out["pop_end_2025"] / start)) < 1e-6, name
+
+
+def test_scenarios_are_ordered():
+    pops = [mp.closed_form(mp.SCENARIOS[s])["pop_end_2025"]
+            for s in ("null", "conservative", "central", "upper")]
+    assert pops == sorted(pops, reverse=True), pops
+
+
+if __name__ == "__main__":
+    for fn in list(globals().values()):
+        if callable(fn) and getattr(fn, "__name__", "").startswith("test_"):
+            fn()
+    print("ok")

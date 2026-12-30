@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 """
+SUPERSEDED by consistency_model.py. This audits the series as FIRST published
+(end-2021 11,113,215; end-2022 11,089,511). ONEI has since restated both years,
+to 10,885,341 and 10,428,733, which removes inconsistencies 1 and 2 below. Kept
+only as a record of what the first series looked like.
+
 AUDIT of ONEI's OWN published numbers for internal inconsistency.
 Method: apply the demographic balancing identity to ONEI's published series and
 see whether the implied net migration each year is (a) internally consistent and

@@ -1,4 +1,7 @@
 """
+RETIRED. Kept only so earlier versions can be reproduced: it starts from the first
+published end-2021 population (11,113,215), which ONEI has since restated.
+
 Model C (worst-case, analog-calibrated) + end-2026 NOWCAST + analog comparison.
 
 The analog research disciplines the pessimism with hard numbers. Peak *annual*

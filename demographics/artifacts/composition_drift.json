@@ -1,8 +1,8 @@
 {
   "within_65_rates_2022_per_1000": {
-    "age_65_74": 25.29,
-    "age_75_84": 62.27,
-    "age_85_plus": 162.72
+    "age_65_74": 25.66,
+    "age_75_84": 63.08,
+    "age_85_plus": 163.8
   },
   "rates_source": "Cuba WHO ICD-10 submission (data/who), deaths by 5-year band over ONEI 3.3 mid-year denominators",
   "composition_only_drift": {
@@ -18,7 +18,7 @@
         2006,
         2019
       ],
-      "drift_pct_per_yr": -0.144
+      "drift_pct_per_yr": -0.143
     },
     "post_break_2014_2019": {
       "years": [

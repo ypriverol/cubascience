@@ -1,0 +1,335 @@
+{
+  "rules": {
+    "max_ratio_spread_around_trend_pct": 5.0,
+    "min_correlation": 0.7,
+    "share_of_2021_wave_required": [
+      0.5,
+      2.0
+    ]
+  },
+  "screen": {
+    "survivor_pension_awards": {
+      "label": "New survivor pensions (widows, orphans, parents)",
+      "what_drives_it": "Each award follows the death of a worker or pensioner with dependants, and is handled by the social security institute and not by the death register.",
+      "pre_crisis_years": [
+        2011,
+        2019
+      ],
+      "ratio_to_deaths_mean": 0.2373,
+      "ratio_spread_around_trend_pct": 2.1,
+      "ratio_spread_no_trend_pct": 5.0,
+      "correlation_with_deaths": 0.86,
+      "change_vs_2017_2019_pct": {
+        "2020": -5.5,
+        "2021": 35.8,
+        "2022": 20.3,
+        "2023": -6.4,
+        "2024": -12.5
+      },
+      "registered_deaths_change_pct": {
+        "2020": 4.7,
+        "2021": 56.1,
+        "2022": 11.8,
+        "2023": 9.6,
+        "2024": 19.3
+      },
+      "share_of_2021_wave_seen": 0.64,
+      "passes_stability": true,
+      "passes_control": true,
+      "usable_as_death_signal": true
+    },
+    "pensions_ended": {
+      "label": "Pensions that ended",
+      "what_drives_it": "A pension usually ends when the pensioner dies.",
+      "pre_crisis_years": [
+        2012,
+        2019
+      ],
+      "ratio_to_deaths_mean": 0.7902,
+      "ratio_spread_around_trend_pct": 3.3,
+      "ratio_spread_no_trend_pct": 3.2,
+      "correlation_with_deaths": 0.91,
+      "change_vs_2017_2019_pct": {
+        "2020": -3.0,
+        "2021": 39.1,
+        "2022": 12.9,
+        "2023": 2.1,
+        "2024": 2.2
+      },
+      "registered_deaths_change_pct": {
+        "2020": 4.7,
+        "2021": 56.1,
+        "2022": 11.8,
+        "2023": 9.6,
+        "2024": 19.3
+      },
+      "share_of_2021_wave_seen": 0.7,
+      "passes_stability": true,
+      "passes_control": true,
+      "usable_as_death_signal": true
+    },
+    "marriages": {
+      "label": "Marriages",
+      "what_drives_it": "Follows closed registry offices in 2020-2021, the couples who married once they reopened, same-sex marriage from late 2022, and emigration.",
+      "pre_crisis_years": [
+        2006,
+        2019
+      ],
+      "ratio_to_deaths_mean": 0.6331,
+      "ratio_spread_around_trend_pct": 6.2,
+      "ratio_spread_no_trend_pct": 9.9,
+      "correlation_with_deaths": 0.15,
+      "change_vs_2017_2019_pct": {
+        "2020": -38.5,
+        "2021": -28.1,
+        "2022": 64.1,
+        "2023": 39.3,
+        "2024": 17.5,
+        "2025": -10.2
+      },
+      "registered_deaths_change_pct": {
+        "2020": 4.7,
+        "2021": 56.1,
+        "2022": 11.8,
+        "2023": 9.6,
+        "2024": 19.3,
+        "2025": 26.7
+      },
+      "share_of_2021_wave_seen": -0.5,
+      "passes_stability": false,
+      "passes_control": false,
+      "usable_as_death_signal": false
+    },
+    "residential_electricity_gwh": {
+      "label": "Residential electricity use",
+      "what_drives_it": "Follows blackouts, prices and appliances.",
+      "pre_crisis_years": [
+        2014,
+        2019
+      ],
+      "ratio_to_deaths_mean": 0.0849,
+      "ratio_spread_around_trend_pct": 2.6,
+      "ratio_spread_no_trend_pct": 2.4,
+      "correlation_with_deaths": 0.9,
+      "change_vs_2017_2019_pct": {
+        "2020": 4.1,
+        "2021": -6.0,
+        "2022": -11.0,
+        "2023": -0.2,
+        "2024": -3.7
+      },
+      "registered_deaths_change_pct": {
+        "2020": 4.7,
+        "2021": 56.1,
+        "2022": 11.8,
+        "2023": 9.6,
+        "2024": 19.3
+      },
+      "share_of_2021_wave_seen": -0.11,
+      "passes_stability": true,
+      "passes_control": false,
+      "usable_as_death_signal": false
+    },
+    "hospital_admissions": {
+      "label": "Hospital admissions",
+      "what_drives_it": "Follows admission policy and the supply of beds, staff and medicines. It rose in 2021 because COVID cases were admitted for isolation, and fell below 2019 while deaths rose.",
+      "pre_crisis_years": [
+        2015,
+        2019
+      ],
+      "ratio_to_deaths_mean": 13.2858,
+      "ratio_spread_around_trend_pct": 5.2,
+      "ratio_spread_no_trend_pct": 5.2,
+      "correlation_with_deaths": 0.78,
+      "change_vs_2017_2019_pct": {
+        "2020": -7.2,
+        "2021": 77.0,
+        "2022": -18.0,
+        "2023": -34.6,
+        "2024": -38.5,
+        "2025": -42.3
+      },
+      "registered_deaths_change_pct": {
+        "2020": 4.7,
+        "2021": 56.1,
+        "2022": 11.8,
+        "2023": 9.6,
+        "2024": 19.3,
+        "2025": 26.7
+      },
+      "share_of_2021_wave_seen": 1.37,
+      "passes_stability": false,
+      "passes_control": true,
+      "usable_as_death_signal": false
+    },
+    "care_home_residents": {
+      "label": "Residents of homes for the elderly",
+      "what_drives_it": "Follows the number of places available.",
+      "pre_crisis_years": [
+        2013,
+        2019
+      ],
+      "ratio_to_deaths_mean": 0.0888,
+      "ratio_spread_around_trend_pct": 5.3,
+      "ratio_spread_no_trend_pct": 4.8,
+      "correlation_with_deaths": 0.81,
+      "change_vs_2017_2019_pct": {
+        "2020": -4.8,
+        "2021": -14.7,
+        "2022": -11.5,
+        "2023": -14.9,
+        "2024": -21.7,
+        "2025": -27.7
+      },
+      "registered_deaths_change_pct": {
+        "2020": 4.7,
+        "2021": 56.1,
+        "2022": 11.8,
+        "2023": 9.6,
+        "2024": 19.3,
+        "2025": 26.7
+      },
+      "share_of_2021_wave_seen": -0.26,
+      "passes_stability": false,
+      "passes_control": false,
+      "usable_as_death_signal": false
+    }
+  },
+  "implied_unregistered_deaths": {
+    "survivor_pension_awards_2021_2022": {
+      "years": [
+        2021,
+        2022
+      ],
+      "ratio_trend_continued": true,
+      "implied_minus_registered_pct": 0.8,
+      "p05": -3.7,
+      "p95": 5.6
+    },
+    "survivor_pension_awards_2021_2022_flat_ratio": {
+      "years": [
+        2021,
+        2022
+      ],
+      "ratio_trend_continued": false,
+      "implied_minus_registered_pct": -9.8,
+      "p05": -16.2,
+      "p95": -2.9
+    },
+    "pensions_ended_2021_2022": {
+      "years": [
+        2021,
+        2022
+      ],
+      "ratio_trend_continued": false,
+      "implied_minus_registered_pct": -6.5,
+      "p05": -10.8,
+      "p95": -1.9
+    },
+    "survivor_pension_awards_2023_2024": {
+      "years": [
+        2023,
+        2024
+      ],
+      "ratio_trend_continued": true,
+      "implied_minus_registered_pct": -13.7,
+      "p05": -18.2,
+      "p95": -8.9
+    },
+    "pensions_ended_2023_2024": {
+      "years": [
+        2023,
+        2024
+      ],
+      "ratio_trend_continued": false,
+      "implied_minus_registered_pct": -11.3,
+      "p05": -15.4,
+      "p95": -6.9
+    },
+    "reading": "Above zero would point to deaths missing from the register. 2023-2024 is weaker evidence: a pension worth little and relatives abroad both reduce claims."
+  },
+  "monthly_count_models": [
+    {
+      "fit_from": 2013,
+      "excess_by_year": {
+        "2020": -39,
+        "2021": 52401,
+        "2022": 2089,
+        "2023": -3036,
+        "2024": 4558,
+        "2025": 9908
+      },
+      "excess_2021_2025": 65920,
+      "p05": 47622,
+      "p95": 84218
+    },
+    {
+      "fit_from": 2015,
+      "excess_by_year": {
+        "2020": 550,
+        "2021": 53213,
+        "2022": 3124,
+        "2023": -1777,
+        "2024": 6040,
+        "2025": 11614
+      },
+      "excess_2021_2025": 72214,
+      "p05": 44900,
+      "p95": 99528
+    }
+  ],
+  "denominator_checks": {
+    "electoral_roll_over_population_16_plus": {
+      "2012-13": 0.95,
+      "2017-18": 0.931,
+      "2022-23, restated population": 0.937,
+      "2022-23, first published population": 0.879
+    },
+    "enrolled_over_population_6_11": {
+      "2020-21, before the restatement": 0.993,
+      "2021-22, first published population": 0.963,
+      "2022-23, first published population": 0.951,
+      "2021-22, restated population": 0.984,
+      "2022-23, restated population": 0.997,
+      "2023-24, restated population": 0.994,
+      "2024-25, restated population": 0.991
+    },
+    "people_per_electricity_account": {
+      "2014": 2.97,
+      "2015": 2.9,
+      "2016": 2.86,
+      "2017": 2.86,
+      "2018": 2.79,
+      "2019": 2.77,
+      "2020": 2.75,
+      "2021": 2.73,
+      "2022": 2.6,
+      "2023": 2.48,
+      "2024": 2.5
+    },
+    "electricity_accounts_m": {
+      "2014": 3.78,
+      "2015": 3.88,
+      "2016": 3.93,
+      "2017": 3.92,
+      "2018": 4.01,
+      "2019": 4.04,
+      "2020": 4.06,
+      "2021": 4.05,
+      "2022": 4.09,
+      "2023": 4.13,
+      "2024": 3.96
+    },
+    "homes_equivalent_of_missing_people_2024": {
+      "at the 2019 household size": 390000,
+      "if households had kept shrinking as before": 150000
+    }
+  },
+  "emigrant_age_profile": {
+    "net_emigrants_implied": 1380318,
+    "pct_aged_60_plus_at_departure": 10.4,
+    "pct_aged_under_15_at_departure": 10.8,
+    "pct_aged_15_59_at_departure": 78.8
+  },
+  "not_found": "No official series of burials, cremations or coffins, and no count of empty homes, was found in the yearbooks consulted."
+}

@@ -1,4 +1,7 @@
 """
+RETIRED. Kept only so earlier versions can be reproduced: it starts from the first
+published end-2021 population (11,113,215), which ONEI has since restated.
+
 Model B (crisis-adjusted, pessimistic) + forward projection to 2030.
 
 Motivation (from research):

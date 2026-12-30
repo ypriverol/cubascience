@@ -10,8 +10,12 @@ The pipeline this belongs to has four layers:
                   is unarguable: the state's own figures contradict themselves.
   L3  EXTERNAL    destination registers and third-party series that bound the
                   official numbers from outside.
-  L4  CORRECTED   the scenario ensemble (Models A-D) and the attributable-
-                  mortality decomposition, which consume L2/L3 as priors.
+  L4  CORRECTED   the population scenarios and the excess-mortality estimate,
+                  which consume L2/L3 as priors.
+
+ONEI has published two versions of the 2021-2022 population. The tests run on the
+CURRENT one (effective population, AEC 2025); the first published version is kept
+only to show what the restatement changed.
 
 This script is L2 and L3. It emits one record per test with the observed value,
 the value implied by another official source, the residual, and a verdict.
@@ -36,13 +40,17 @@ from constants import ARTIFACTS, DATA, get_claims  # noqa: E402
 OUT = ARTIFACTS / "consistency_report.json"
 
 # ---------------------------------------------------------------- L1 REPORTED
-# ONEI published year-end population. 2019-2022 are the pre-revision series;
-# 2023-2025 are the "effective population" series published after July 2024.
-POP = {2019: 11_193_470, 2020: 11_181_595, 2021: 11_113_215, 2022: 11_089_511,
+# Year-end population. CURRENT series: AEC 2025 tables 3.1 and 3.4 (effective
+# population from 2021). FIRST published values for 2021-2022, since restated.
+POP = {2019: 11_193_470, 2020: 11_181_595, 2021: 10_885_341, 2022: 10_428_733,
        2023: 10_055_968, 2024: 9_748_007, 2025: 9_434_593}
-BIRTHS = {2021: 99_096, 2022: 95_403, 2023: 90_392, 2024: 71_374, 2025: 68_064}
-# ONEI's own declared net migration, where it published one.
-ONEI_MIG = {2021: +169, 2022: +991, 2023: None, 2024: -251_221, 2025: -245_264}
+POP_FIRST = {**POP, 2021: 11_113_215, 2022: 11_089_511}
+BIRTHS = {2021: 99_096, 2022: 95_403, 2023: 90_392, 2024: 71_358, 2025: 68_064}
+# ONEI's declared net external migration (AEC 2025 table 3.21), and the values it
+# first published for 2021-2022.
+ONEI_MIG = {2021: -227_675, 2022: -431_913, 2023: -345_418, 2024: -251_221,
+            2025: -245_264}
+ONEI_MIG_FIRST = {2021: +169, 2022: +991}
 
 # Every official death total we can find for a given year, with its provenance.
 # Same year, same state, different numbers.
@@ -52,8 +60,8 @@ DEATH_SOURCES = {
            "who_submission": 120_108},
     2023: {"onei_indicadores": 117_739, "anuario_salud": 117_746,
            "who_submission": 117_749},
-    2024: {"onei_indicadores": 128_098},
-    2025: {"onei_indicadores": 136_214},
+    2024: {"onei_yearbook": 128_098, "health_yearbook": 128_109},
+    2025: {"onei_yearbook": 136_214, "health_yearbook": 136_107},
 }
 
 # ---------------------------------------------------------------- L3 EXTERNAL
@@ -138,35 +146,37 @@ def t3_revision_seam() -> list[dict]:
     """
     Does a single year absorb a multi-year correction?
 
-    A genuine one-year population fall is bounded by that year's vital events
-    plus plausible migration. A fall far larger than that is a register
-    correction being booked as if it were a flow.
+    Run on both series. On the first published one, 2023 absorbed the whole
+    correction; on the current one the fall is spread over the years it happened.
     """
     out = []
-    for y in range(2021, 2026):
-        d = _canonical_deaths(y)
-        drop = POP[y - 1] - POP[y]
-        natural = d - BIRTHS[y]
-        implied_mig = drop - natural
-        # Largest single-year Cuban emigration any external source supports.
-        plausible_max = 400_000
-        rec = {
-            "test": "T3_revision_seam",
-            "year": y,
-            "population_drop": int(drop),
-            "natural_decrease": int(natural),
-            "implied_migration_component": int(implied_mig),
-            "external_plausible_annual_max": plausible_max,
-            "excess_over_plausible": int(max(0, implied_mig - plausible_max)),
-            "severity": "high" if implied_mig > plausible_max else "info",
-        }
-        rec["verdict"] = (
-            "single-year drop exceeds any documented annual emigration: this is a "
-            "backlog correction booked as one year's flow"
-            if implied_mig > plausible_max else
-            "single-year change is within plausible annual flow"
-        )
-        out.append(rec)
+    # Just above ONEI's own 2022 outflow of 431,913, which external arrival counts
+    # (at least 369,000 that year) support.
+    plausible_max = 450_000
+    for name, pop in (("current", POP), ("first_published", POP_FIRST)):
+        for y in range(2021, 2026):
+            if name == "first_published" and y > 2023:
+                continue
+            drop = pop[y - 1] - pop[y]
+            natural = _canonical_deaths(y) - BIRTHS[y]
+            mig = drop - natural
+            seam = mig > plausible_max
+            out.append({
+                "test": "T3_revision_seam",
+                "series": name,
+                "year": y,
+                "population_drop": int(drop),
+                "natural_decrease": int(natural),
+                "implied_migration_component": int(mig),
+                "external_plausible_annual_max": plausible_max,
+                "excess_over_plausible": int(max(0, mig - plausible_max)),
+                "severity": "info" if not seam else
+                "superseded" if name == "first_published" else "high",
+                "verdict": "the drop exceeds any documented annual emigration: a "
+                           "backlog booked as one year's flow. ONEI has since "
+                           "restated these years"
+                if seam else "single-year change is within plausible annual flow",
+            })
     return out
 
 
@@ -235,40 +245,39 @@ def t5_external_contradiction() -> list[dict]:
     return out
 
 
-def t6_stock_never_corrected() -> list[dict]:
-    """
-    ONEI revised the 2023 endpoint but never restated 2021-2022. If 2022's true
-    net migration was at least the external floor, the published 2022 stock was
-    already too high by that amount.
-    """
-    y = 2022
-    floor = MULTI_DEST_FLOOR[y]
-    should_be = POP[y - 1] + BIRTHS[y] - _canonical_deaths(y) - floor
-    return [{
-        "test": "T6_stock_path_never_restated",
-        "year": y,
-        "published_population": POP[y],
-        "population_implied_by_external_floor": int(round(should_be)),
-        "overstatement": int(round(POP[y] - should_be)),
-        "severity": "high",
-        "verdict": ("the revision corrected the 2023 level but left the 2021-2022 "
-                    "path intact, so the published stock for those years remains "
-                    "too high by at least this much"),
-    }]
+def t6_restatement() -> list[dict]:
+    """How much did ONEI take off its own 2021-2022 population?"""
+    out = []
+    for y in (2021, 2022):
+        cut_ = POP_FIRST[y] - POP[y]
+        out.append({
+            "test": "T6_restated_stock",
+            "year": y,
+            "first_published": POP_FIRST[y],
+            "current": POP[y],
+            "removed": int(cut_),
+            "removed_pct": round(100 * cut_ / POP_FIRST[y], 1),
+            "first_published_net_migration": ONEI_MIG_FIRST[y],
+            "current_net_migration": ONEI_MIG[y],
+            "severity": "superseded",
+            "verdict": "official population lowered after publication; any rate or "
+                       "loss computed on the first published figure is out of date",
+        })
+    return out
 
 
 def main() -> None:
     tests = (t1_accounting_identity() + t2_multisource_deaths()
              + t3_revision_seam() + t4_rate_vs_count()
-             + t5_external_contradiction() + t6_stock_never_corrected())
+             + t5_external_contradiction() + t6_restatement())
     high = [t for t in tests if t.get("severity") == "high"]
 
     report = {
         "layers": {
             "L1_reported": "ONEI published series (this file, top)",
-            "L2_internal": "T1-T4: official numbers against each other",
-            "L3_external": "T5-T6: destination registers as lower bounds",
-            "L4_corrected": "scripts/model_from_2021.py (population) and "
+            "L2_internal": "T1-T4 and T6: official numbers against each other",
+            "L3_external": "T5: destination registers as lower bounds",
+            "L4_corrected": "scripts/model_population.py (population) and "
                             "scripts/attributable_mortality.py (deaths)",
         },
         "n_tests": len(tests),
@@ -279,8 +288,10 @@ def main() -> None:
             "own numbers contradicting each other. T2's 2022 failure depends on a "
             "press-reported pre-revision total: excluding it, the two official 2022 "
             "totals differ by 0.008%, so T2 is NOT internal to ONEI's tables. "
-            "T5/T6 use external arrival "
+            "T5 uses external arrival "
             "counts, which bound emigration from below and never fix its level. "
+            "T3 and T6 also cover the first published 2021-2022 figures, which ONEI "
+            "has since restated. "
             "Nothing here identifies the true population: it identifies where the "
             "official series cannot be taken at face value, which is what the "
             "scenario priors in L4 are built to absorb."

@@ -34,7 +34,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from constants import ARTIFACTS, ROOT, get_claims  # noqa: E402
+import model_population as mp  # noqa: E402
+from constants import ARTIFACTS, ROOT  # noqa: E402
 
 MS = ROOT / "manuscript"
 EN = MS / "en" / "latex" / "main.tex"
@@ -69,35 +70,55 @@ CHART_SCRIPTS = sorted(p for p in (ROOT / "scripts").glob("*.py")
 
 # Values the project has retired. Any reappearance in a manuscript is drift.
 RETIRED = {
-    "8.59": "central end-2025 population (now 8.58)",
-    "2.52": "central gap (now 2.53)",
-    "8.30": "central end-2026 population (now 8.29)",
-    "1.94": "old envelope low (now 1.97)",
-    "2.80": "old envelope high (now 2.79)",
-    "17.4": "old envelope low pct (now 17.8)",
-    "25.2": "old envelope high pct (now 25.1)",
-    "22.7": "old central gap pct (now 22.8)",
-    "112006": "expected deaths 2025 (transposition of 112,086)",
-    "1.216": "SMR 2025 (now 1.215)",
-    "9.18": "old conservative end-2025 population (now 9.14)",
-    # The retired A/B/C scenario table, which survived in the supplement and the
-    # infographics for five rounds because only individual headline numbers were
-    # ever listed here.
-    # The retired percentages (16.4 / 20.4 / 20.5 / 22.6) are deliberately NOT listed:
-    # 20.4 is also the live 2019 elderly share, so a bare-numeral rule would fire
-    # on a correct sentence. They are reachable only through the scenario table,
-    # which the loss and population values below already cover.
-    "1.80": "retired scenario A loss (now 1.97)",
-    "2.19": "retired scenario B loss (now 2.53)",
-    "2.41": "retired scenario C loss (now 2.79)",
-    "9.16": "retired scenario A population (now 9.14)",
-    "8.57": "retired scenario B population (now 8.58)",
-    "8.26": "retired scenario C population (now 8.32)",
-    "8.56": "superseded central end-2025 population (now 8.58)",
-    "8.27": "superseded central end-2026 population (now 8.29)",
+    # Figures computed on the first published end-2021 stock (11,113,215), before
+    # ONEI restated it to 10,885,341.
+    "8.58": "central end-2025 population (now 8.86)",
+    "8.59": "central end-2025 population (now 8.86)",
+    "8.56": "central end-2025 population (now 8.86)",
+    "8.29": "central end-2026 population (now 8.57)",
+    "8.30": "central end-2026 population (now 8.57)",
+    "8.27": "central end-2026 population (now 8.57)",
+    "2.53": "central gap (now 2.02)",
+    "2.52": "central gap (now 2.02)",
+    "22.8": "central gap pct (now 18.6)",
+    "22.7": "central gap pct (now 18.6)",
+    "1.97": "envelope low (now 1.59)",
+    "1.94": "envelope low (now 1.59)",
+    "2.79": "envelope high (now 2.25)",
+    "2.80": "envelope high (now 2.25)",
+    # 17.8 is deliberately NOT listed: it is also the official 60+ share of 2010.
+    "17.4": "envelope low pct (now 14.6)",
+    "25.1": "envelope high pct (now 20.7)",
+    "25.2": "envelope high pct (now 20.7)",
+    "8.32": "upper end-2025 population (now 8.64)",
+    "8.02": "envelope end-2026 low (now 8.33)",
+    "8.84": "envelope end-2026 high (now 9.00)",
+    "9.18": "conservative end-2025 population (now 9.30)",
+    "1.80": "retired scenario A loss (now 1.59)",
+    "2.19": "retired scenario B loss (now 2.02)",
+    "2.41": "retired scenario C loss (now 2.25)",
+    "9.16": "retired scenario A population (now 9.30)",
+    "8.26": "retired scenario C population (now 8.64)",
     "8.96": "retired Model E headline",
-    "19426": "superseded 2025 size effect (now 19,468)",
-    "19400": "superseded 2025 size effect, rounded (now 19,500)",
+    "1501706": "net emigration on the first published base (now 1,273,816)",
+    "325233": "births 2022-2025 before the 2024 revision (now 325,217)",
+    "71374": "births 2024 before revision (now 71,358)",
+    # Excess mortality on projected ages, before ONEI published 2023-2025 ages.
+    "28500": "excess 2025 (now 32,200)",
+    "28.5k": "excess 2025 (now 32.2k)",
+    "74900": "excess 2022-2025 (now 83,300)",
+    "74.8k": "excess 2022-2025 (now 83.3k)",
+    "50100": "excess 2024-2025 (now 55,700)",
+    "50.1k": "excess 2024-2025 (now 55.7k)",
+    "61900": "excess 2021 (now 62,400)",
+    "22400": "ageing effect 2025 (now 17,600)",
+    "19500": "size effect 2025 (now 18,300)",
+    "19400": "size effect 2025 (now 18,300)",
+    "19426": "size effect 2025 (now 18,302)",
+    "112100": "expected deaths 2025 (now 108,400)",
+    "112006": "expected deaths 2025 (now 108,400)",
+    "1.215": "SMR 2025 (now 1.242)",
+    "1.216": "SMR 2025 (now 1.242)",
 }
 
 
@@ -125,6 +146,18 @@ TABLE_REFS = {"3.1", "3.3", "3.7", "3.8", "3.12", "3.13", "3.15", "3.16", "3.17"
               "3.22"}
 
 
+def _plain(text: str) -> str:
+    """
+    One spelling per number, so a retired value is found however it is written:
+    28{,}500, 28\\,500, 28,500 and 28.5 mil / 28,5 mil all count as the same.
+    """
+    t = text.replace("\\,", "").replace("{,}", "")
+    t = re.sub(r"(?<=\d)[\u2006\u2009\u202f\u00a0](?=\d{3}(?!\d))", "", t)  # thin spaces
+    t = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", t)          # 28,500
+    t = re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", t)       # 8,58 (Spanish decimal)
+    return re.sub(r"(?<=\d) mil\b(?!l)", "k", t)
+
+
 def _numerals(text: str) -> collections.Counter:
     t = text.replace("\\,", "").replace("{,}", "")
     # Strip a trailing period: Spanish sentence-final punctuation attaches to
@@ -141,6 +174,9 @@ def _fmt(v: float, kind: str) -> list[str]:
     if kind == "thousands_sep":
         n = int(round(v, -2))
         return [f"{n:,}".replace(",", "{,}"), f"{n:,}".replace(",", "\\,")]
+    if kind == "exact_sep":
+        n = f"{int(v):,}"
+        return [n.replace(",", "{,}"), n.replace(",", "\\,")]
     if kind == "pct":
         return [f"{v:.1f}"]
     return [str(int(round(v)))]
@@ -182,6 +218,15 @@ def build_registry() -> list[dict]:
         {"name": "excess 2022-25", "v": am["cumulative_excess"]["2022_2025_post_covid"]["median"],
          "kind": "thousands_sep"},
     ]
+    combined = am["combined_estimate"]["cumulative"]
+    for win, label in (("2021_2025", "combined 2021-25"),
+                       ("2022_2025_post_covid", "combined 2022-25")):
+        for q in ("p05", "median", "p95"):
+            reg.append({"name": f"{label} {q}", "v": combined[win][q],
+                        "kind": "thousands_sep"})
+    reg.append({"name": "net emigration R", "v": ps["R_onei_net_emigration_2022_2025"],
+                "kind": "exact_sep"})
+    reg.append({"name": "base", "v": mp.P2021, "kind": "exact_sep"})
     return reg
 
 
@@ -201,7 +246,8 @@ def main() -> int:
         m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", txt, re.S)
         abstracts[lang] = m.group(1) if m else ""
     ABSTRACT_CRITICAL = {"central pop end-2025", "central gap", "central gap pct",
-                         "excess 2025", "excess 2022-25"}
+                         "excess 2025", "excess 2022-25",
+                         "combined 2021-25 median"}
     for item in build_registry():
         forms = _fmt(item["v"], item["kind"])
         for lang, txt in (("EN", en), ("ES", es)):
@@ -225,6 +271,16 @@ def main() -> int:
             errors.append(f"parity: '{tok}' appears {ne.get(tok,0)}x in EN, "
                           f"{ns.get(tok,0)}x in ES")
 
+    # INFOGRAPHICS -- the gap to the official count includes people who had left
+    # before end-2021, so each one must also state the loss since end-2021.
+    env = json.loads((ARTIFACTS / "population_scenarios.json").read_text(encoding="utf-8"))["envelope"]
+    want = [f"{env[a]:.{d}f}–{env[b]:.{d}f}" for a, b, d in
+            (("gap_low_m", "gap_high_m", 2), ("loss_low_m", "loss_high_m", 2),
+             ("loss_pct_low", "loss_pct_high", 1))]
+    for page in sorted((ROOT / "infographic").rglob("*.html")):
+        txt = _plain(page.read_text(encoding="utf-8"))
+        errors += [f"{page.name}: range {w} not found (artifact value)" for w in want if w not in txt]
+
     # 3. RETIRED -- across the manuscripts AND every advertised companion product
     targets = [("EN", en), ("ES", es)]
     for c in COMPANIONS + CHART_SCRIPTS:
@@ -236,6 +292,7 @@ def main() -> int:
             targets.append((c.name, _tex(c)))
         except Exception as exc:
             errors.append(f"companion unreadable: {c} ({exc})")
+    targets = [(label, _plain(txt)) for label, txt in targets]
     for bad, why in RETIRED.items():
         for label, txt in targets:
             if re.search(rf"(?<![\d.]){re.escape(bad)}(?![\d])", txt):

@@ -1,27 +1,27 @@
 {
   "layers": {
     "L1_reported": "ONEI published series (this file, top)",
-    "L2_internal": "T1-T4: official numbers against each other",
-    "L3_external": "T5-T6: destination registers as lower bounds",
-    "L4_corrected": "scripts/model_from_2021.py (population) and scripts/attributable_mortality.py (deaths)"
+    "L2_internal": "T1-T4 and T6: official numbers against each other",
+    "L3_external": "T5: destination registers as lower bounds",
+    "L4_corrected": "scripts/model_population.py (population) and scripts/attributable_mortality.py (deaths)"
   },
-  "n_tests": 18,
-  "n_high_severity": 7,
+  "n_tests": 25,
+  "n_high_severity": 2,
   "tests": [
     {
       "test": "T1_accounting_identity",
       "year": 2021,
-      "implied_net_migration": 169,
-      "declared_net_migration": 169,
-      "residual": 0,
+      "implied_net_migration": -227705,
+      "declared_net_migration": -227675,
+      "residual": -30,
       "severity": "info",
       "verdict": "internally consistent"
     },
     {
       "test": "T1_accounting_identity",
       "year": 2022,
-      "implied_net_migration": 991,
-      "declared_net_migration": 991,
+      "implied_net_migration": -431913,
+      "declared_net_migration": -431913,
       "residual": 0,
       "severity": "info",
       "verdict": "internally consistent"
@@ -29,18 +29,18 @@
     {
       "test": "T1_accounting_identity",
       "year": 2023,
-      "implied_net_migration": -1006196,
-      "declared_net_migration": null,
-      "residual": null,
+      "implied_net_migration": -345418,
+      "declared_net_migration": -345418,
+      "residual": 0,
       "severity": "info",
-      "verdict": "no declared figure published for this year"
+      "verdict": "internally consistent"
     },
     {
       "test": "T1_accounting_identity",
       "year": 2024,
-      "implied_net_migration": -251237,
+      "implied_net_migration": -251221,
       "declared_net_migration": -251221,
-      "residual": -16,
+      "residual": 0,
       "severity": "info",
       "verdict": "internally consistent"
     },
@@ -103,59 +103,130 @@
       "verdict": "trivial disagreement between official sources"
     },
     {
+      "test": "T2_multisource_death_totals",
+      "year": 2024,
+      "sources": {
+        "onei_yearbook": 128098,
+        "health_yearbook": 128109
+      },
+      "spread": 11,
+      "spread_pct": 0.01,
+      "canonical_used": 128098,
+      "press_sourced_inputs": [],
+      "spread_excluding_press_pct": null,
+      "severity": "low",
+      "verdict": "trivial disagreement between official sources"
+    },
+    {
+      "test": "T2_multisource_death_totals",
+      "year": 2025,
+      "sources": {
+        "onei_yearbook": 136214,
+        "health_yearbook": 136107
+      },
+      "spread": 107,
+      "spread_pct": 0.08,
+      "canonical_used": 136214,
+      "press_sourced_inputs": [],
+      "spread_excluding_press_pct": null,
+      "severity": "low",
+      "verdict": "trivial disagreement between official sources"
+    },
+    {
       "test": "T3_revision_seam",
+      "series": "current",
       "year": 2021,
-      "population_drop": 68380,
+      "population_drop": 296254,
       "natural_decrease": 68549,
-      "implied_migration_component": -169,
-      "external_plausible_annual_max": 400000,
+      "implied_migration_component": 227705,
+      "external_plausible_annual_max": 450000,
       "excess_over_plausible": 0,
       "severity": "info",
       "verdict": "single-year change is within plausible annual flow"
     },
     {
       "test": "T3_revision_seam",
+      "series": "current",
       "year": 2022,
-      "population_drop": 23704,
+      "population_drop": 456608,
       "natural_decrease": 24695,
-      "implied_migration_component": -991,
-      "external_plausible_annual_max": 400000,
+      "implied_migration_component": 431913,
+      "external_plausible_annual_max": 450000,
       "excess_over_plausible": 0,
       "severity": "info",
       "verdict": "single-year change is within plausible annual flow"
     },
     {
       "test": "T3_revision_seam",
+      "series": "current",
       "year": 2023,
-      "population_drop": 1033543,
+      "population_drop": 372765,
       "natural_decrease": 27347,
-      "implied_migration_component": 1006196,
-      "external_plausible_annual_max": 400000,
-      "excess_over_plausible": 606196,
-      "severity": "high",
-      "verdict": "single-year drop exceeds any documented annual emigration: this is a backlog correction booked as one year's flow"
+      "implied_migration_component": 345418,
+      "external_plausible_annual_max": 450000,
+      "excess_over_plausible": 0,
+      "severity": "info",
+      "verdict": "single-year change is within plausible annual flow"
     },
     {
       "test": "T3_revision_seam",
+      "series": "current",
       "year": 2024,
       "population_drop": 307961,
-      "natural_decrease": 56724,
-      "implied_migration_component": 251237,
-      "external_plausible_annual_max": 400000,
+      "natural_decrease": 56740,
+      "implied_migration_component": 251221,
+      "external_plausible_annual_max": 450000,
       "excess_over_plausible": 0,
       "severity": "info",
       "verdict": "single-year change is within plausible annual flow"
     },
     {
       "test": "T3_revision_seam",
+      "series": "current",
       "year": 2025,
       "population_drop": 313414,
       "natural_decrease": 68150,
       "implied_migration_component": 245264,
-      "external_plausible_annual_max": 400000,
+      "external_plausible_annual_max": 450000,
       "excess_over_plausible": 0,
       "severity": "info",
       "verdict": "single-year change is within plausible annual flow"
+    },
+    {
+      "test": "T3_revision_seam",
+      "series": "first_published",
+      "year": 2021,
+      "population_drop": 68380,
+      "natural_decrease": 68549,
+      "implied_migration_component": -169,
+      "external_plausible_annual_max": 450000,
+      "excess_over_plausible": 0,
+      "severity": "info",
+      "verdict": "single-year change is within plausible annual flow"
+    },
+    {
+      "test": "T3_revision_seam",
+      "series": "first_published",
+      "year": 2022,
+      "population_drop": 23704,
+      "natural_decrease": 24695,
+      "implied_migration_component": -991,
+      "external_plausible_annual_max": 450000,
+      "excess_over_plausible": 0,
+      "severity": "info",
+      "verdict": "single-year change is within plausible annual flow"
+    },
+    {
+      "test": "T3_revision_seam",
+      "series": "first_published",
+      "year": 2023,
+      "population_drop": 1033543,
+      "natural_decrease": 27347,
+      "implied_migration_component": 1006196,
+      "external_plausible_annual_max": 450000,
+      "excess_over_plausible": 556196,
+      "severity": "superseded",
+      "verdict": "the drop exceeds any documented annual emigration: a backlog booked as one year's flow. ONEI has since restated these years"
     },
     {
       "test": "T4_rate_implies_denominator",
@@ -163,35 +234,47 @@
       "source": "Anuario Estadistico de Salud 2023",
       "published_cdr_per_1000": 11.5,
       "implied_mid_year_population": 10238783,
-      "published_mid_year_population": 10572740,
+      "published_mid_year_population": 10242350,
       "published_end_year_population": 10055968,
-      "residual_vs_published_mid": -333957,
-      "severity": "high",
-      "verdict": "the rate and the population series cannot both be right"
+      "residual_vs_published_mid": -3568,
+      "severity": "low",
+      "verdict": "rate and denominator broadly reconcile"
     },
     {
       "test": "T5_external_contradiction",
       "year": 2021,
-      "declared_net_outflow": 0,
+      "declared_net_outflow": 227675,
       "us_arrivals_only": 54818,
       "multi_destination_floor": null,
-      "shortfall_vs_us_only": 54818,
+      "shortfall_vs_us_only": 0,
       "source_class": "external_lower_bound",
       "shortfall_vs_multi_destination": null,
-      "severity": "high",
-      "verdict": "more Cubans were recorded arriving in the US alone than ONEI reports leaving for the entire world"
+      "severity": "info",
+      "verdict": "declared outflow exceeds every external lower bound"
     },
     {
       "test": "T5_external_contradiction",
       "year": 2022,
-      "declared_net_outflow": 0,
+      "declared_net_outflow": 431913,
       "us_arrivals_only": 313506,
       "multi_destination_floor": 369000,
-      "shortfall_vs_us_only": 313506,
+      "shortfall_vs_us_only": 0,
       "source_class": "external_lower_bound",
-      "shortfall_vs_multi_destination": 369000,
-      "severity": "high",
-      "verdict": "more Cubans were recorded arriving in the US alone than ONEI reports leaving for the entire world"
+      "shortfall_vs_multi_destination": 0,
+      "severity": "info",
+      "verdict": "declared outflow exceeds every external lower bound"
+    },
+    {
+      "test": "T5_external_contradiction",
+      "year": 2023,
+      "declared_net_outflow": 345418,
+      "us_arrivals_only": 153630,
+      "multi_destination_floor": 330000,
+      "shortfall_vs_us_only": 0,
+      "source_class": "external_lower_bound",
+      "shortfall_vs_multi_destination": 0,
+      "severity": "info",
+      "verdict": "declared outflow exceeds every external lower bound"
     },
     {
       "test": "T5_external_contradiction",
@@ -206,14 +289,29 @@
       "verdict": "declared outflow clears the US-only floor but falls below the multi-destination lower bound, so the declared total cannot cover the recorded arrivals"
     },
     {
-      "test": "T6_stock_path_never_restated",
+      "test": "T6_restated_stock",
+      "year": 2021,
+      "first_published": 11113215,
+      "current": 10885341,
+      "removed": 227874,
+      "removed_pct": 2.1,
+      "first_published_net_migration": 169,
+      "current_net_migration": -227675,
+      "severity": "superseded",
+      "verdict": "official population lowered after publication; any rate or loss computed on the first published figure is out of date"
+    },
+    {
+      "test": "T6_restated_stock",
       "year": 2022,
-      "published_population": 11089511,
-      "population_implied_by_external_floor": 10719520,
-      "overstatement": 369991,
-      "severity": "high",
-      "verdict": "the revision corrected the 2023 level but left the 2021-2022 path intact, so the published stock for those years remains too high by at least this much"
+      "first_published": 11089511,
+      "current": 10428733,
+      "removed": 660778,
+      "removed_pct": 6.0,
+      "first_published_net_migration": 991,
+      "current_net_migration": -431913,
+      "severity": "superseded",
+      "verdict": "official population lowered after publication; any rate or loss computed on the first published figure is out of date"
     }
   ],
-  "reading": "T1 and T4 use only official sources, so a failure there is the state's own numbers contradicting each other. T2's 2022 failure depends on a press-reported pre-revision total: excluding it, the two official 2022 totals differ by 0.008%, so T2 is NOT internal to ONEI's tables. T5/T6 use external arrival counts, which bound emigration from below and never fix its level. Nothing here identifies the true population: it identifies where the official series cannot be taken at face value, which is what the scenario priors in L4 are built to absorb."
+  "reading": "T1 and T4 use only official sources, so a failure there is the state's own numbers contradicting each other. T2's 2022 failure depends on a press-reported pre-revision total: excluding it, the two official 2022 totals differ by 0.008%, so T2 is NOT internal to ONEI's tables. T5 uses external arrival counts, which bound emigration from below and never fix its level. T3 and T6 also cover the first published 2021-2022 figures, which ONEI has since restated. Nothing here identifies the true population: it identifies where the official series cannot be taken at face value, which is what the scenario priors in L4 are built to absorb."
 }

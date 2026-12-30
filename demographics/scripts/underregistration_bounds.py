@@ -9,10 +9,9 @@ Two claims are routinely conflated and must be kept apart:
   (B) EXCESS / ATTRIBUTABLE MORTALITY -- deaths above what the 2019 health system
       and the current age structure would produce. Most of these ARE registered.
 
-The attributable-mortality model already answers (B): ~28,600 in 2025. This
-script bounds (A): it sweeps Dfac and reports, for each level, the quantities
-that would have to be simultaneously true -- and flags which levels collide with
-something observable.
+The excess-mortality model already answers (B). This script bounds (A): it sweeps
+Dfac and reports, for each level, the quantities that would have to be
+simultaneously true -- and flags which levels collide with something observable.
 
 The binding constraint is Cuba's own 2021: registered deaths jumped 54% in a
 single year (109,080 -> 167,645) and ONEI published it. A register that recorded
@@ -31,7 +30,7 @@ from pathlib import Path
 _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
-from attributable_mortality import _load_rates, _midyear, _model_d_path, OFFICIAL_END_M  # noqa: E402
+from attributable_mortality import _load_rates, _midyear, _model_d_path, OFFICIAL_END  # noqa: E402
 from constants import ARTIFACTS, get_claims  # noqa: E402
 from mortality_data import mean_population_by_age  # noqa: E402
 
@@ -54,11 +53,11 @@ BENCHMARKS = {
         "value": 22,
         "note": "Six-month excess after Hurricane Maria (Kishore et al. 2018).",
     },
-    "onei_internal_disagreement_2023_pct": {
-        "value": 9.6,
-        "note": "Three official 2023 death totals: 129,049 / 120,098 / 117,746. "
-                "The spread between official sources is itself ~9.6% -- an "
-                "empirical floor on how much reporting slack demonstrably exists.",
+    "revision_of_the_2022_total_pct": {
+        "value": 7.5,
+        "note": "The 2022 total was first reported as 129,049 and later published "
+                "as 120,098, with no explanation. It is the only documented cut to "
+                "a published Cuban death total.",
     },
 }
 
@@ -74,12 +73,12 @@ def main() -> None:
     share60 = base["share_deaths_60_plus_pct"] / 100.0
     rate60_2019 = share60 * base["total_deaths"] / p60_2019 * 1000.0
 
-    # 2025 stocks and elderly count (from the attributable-mortality projection)
+    # 2025 stocks and elderly count (from the excess-mortality model)
     am = json.loads((ARTIFACTS / "attributable_mortality.json").read_text(encoding="utf-8"))
     row = [r for r in am["by_year"] if r["year"] == YEAR][0]
     p60_2025 = float(row["population_60_plus_median"])
     expected = float(row["expected_deaths_2019_schedule"]["median"])
-    pop_off = _midyear(OFFICIAL_END_M, YEAR)
+    pop_off = _midyear(OFFICIAL_END, YEAR)
     pop_d = _midyear(_model_d_path(), YEAR)
 
     rows = []
@@ -105,8 +104,8 @@ def main() -> None:
     for r in rows:
         d = r["dfac"]
         if d <= 1.09:
-            v = ("plausible — inside the spread between Cuba's own official "
-                 "sources for a single year (~9.6%)")
+            v = ("plausible — of the same order as the 7.5% cut made to the "
+                 "2022 total after it was first reported")
         elif d <= 1.20:
             v = ("possible — requires registry degradation beyond anything "
                  "documented, but 60+ mortality stays below the 2021 peak")
@@ -140,9 +139,9 @@ def main() -> None:
         "reading": (
             "Under-registration (A) and excess mortality (B) are different "
             "quantities. Even at Dfac = 1.00 -- perfect registration -- the "
-            "attributable toll in 2025 is ~24,200, because the crisis kills "
-            "mostly through deaths that ARE recorded but should not have "
-            "happened. Raising Dfac adds to that, but the register's own "
+            f"excess in 2025 is about {int(round(d_reg - expected, -2)):,}, because "
+            "the crisis kills mostly through deaths that ARE recorded but should "
+            "not have happened. Raising Dfac adds to that, but the register's own "
             "behaviour in 2021 (a published 54% surge) argues it does not hide "
             "at scale."
         ),

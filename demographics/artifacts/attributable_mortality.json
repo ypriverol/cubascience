@@ -1,5 +1,5 @@
 {
-  "method": "indirect age standardisation on {0-14, 15-59, 60-64, 65+}; 2019 rates from ONEI 3.15 deaths over ONEI 3.3 mid-year population; age structure observed 2019-2022 and cohort-projected 2023-2026",
+  "method": "indirect age standardisation on six age groups to 85+; 2019 rates from ONEI 3.15 deaths (65+ split with Cuba's WHO submission) over ONEI 3.3 mid-year population; population by age observed 2019-2025, projected for 2026 only",
   "n_draws": 200000,
   "seed": 2028,
   "base_year": 2019,
@@ -12,161 +12,203 @@
       "age_0_14": 0.542,
       "age_15_59": 2.615,
       "age_60_64": 13.025,
+      "age_65_74": 24.099,
+      "age_75_84": 55.865,
+      "age_85_plus": 146.361,
       "age_65_plus": 47.697
     },
     "population_by_group": {
       "age_0_14": 1780929,
       "age_15_59": 7112974,
       "age_60_64": 592764,
+      "age_65_74": 983303,
+      "age_75_84": 541189,
+      "age_85_plus": 190391,
       "age_65_plus": 1714882
     }
   },
   "baseline_sensitivity": {
-    "alt_baseline": "mean age-specific rates 2017-2019 (ONEI 3.15 / ONEI 3.3)",
+    "alt_baseline": "pooled 2017-2019 age-specific rates",
     "rates_per_1000": {
       "age_0_14": 0.491,
       "age_15_59": 2.522,
-      "age_60_64": 12.828,
-      "age_65_plus": 48.224
+      "age_60_64": 12.827,
+      "age_65_74": 23.971,
+      "age_75_84": 56.386,
+      "age_85_plus": 151.048
     },
     "ratio_to_2019": {
-      "age_0_14": 0.907,
-      "age_15_59": 0.9645,
+      "age_0_14": 0.9064,
+      "age_15_59": 0.9644,
       "age_60_64": 0.9848,
-      "age_65_plus": 1.011
+      "age_65_74": 0.9947,
+      "age_75_84": 1.0093,
+      "age_85_plus": 1.032
     },
-    "note": "A ratio above 1 at ages 65+ means 2019 was a comparatively good year, so the 2019 anchor is NOT conservative there; the shift is well inside the 2% schedule noise either way."
+    "note": "The alternative baseline moves expected deaths by well under 1%."
   },
   "elderly_share_sensitivity": {
     "parameter": "claims.selectivity.emigrants_60_plus_pct",
     "class": "expert_prior",
     "excess_2025": {
-      "0pct": 23679,
-      "8pct_as_used": 28512,
-      "16pct": 33356
+      "0pct": 31436,
+      "8pct_as_used": 32174,
+      "16pct": 32930
     },
     "cumulative_2022_2025": {
-      "0pct": 62863,
-      "8pct_as_used": 74869,
-      "16pct": 86897
+      "0pct": 81157,
+      "8pct_as_used": 83256,
+      "16pct": 85388
     },
-    "swing_2025": 4838,
-    "swing_cumulative": 12017,
-    "note": "About a quarter of the 2025 prior sensitivity range and a fifth of the cumulative one, from a single expert prior. Raising the share RAISES the excess: a genuinely fixed elderly count (0%) gives the LOWEST value, not the highest."
+    "swing_2025": 747,
+    "swing_cumulative": 2116,
+    "note": "With observed ages this share only applies to the extra emigrants of the central scenario, so its effect is small."
   },
   "variance_attribution": {
-    "full_band_width_2025": 19595,
+    "full_band_width_2025": 12363,
     "by_term": {
-      "projection": {
-        "band_width": 14104,
-        "share_of_width_removed_pct": 28.0
+      "elderly_count": {
+        "band_width": 11557,
+        "share_of_width_removed_pct": 6.5
       },
       "dfac": {
-        "band_width": 17947,
-        "share_of_width_removed_pct": 8.4
+        "band_width": 9489,
+        "share_of_width_removed_pct": 23.2
       },
       "rate_noise": {
-        "band_width": 18202,
-        "share_of_width_removed_pct": 7.1
-      },
-      "drift": {
-        "band_width": 18130,
-        "share_of_width_removed_pct": 7.5
+        "band_width": 10100,
+        "share_of_width_removed_pct": 18.3
       },
       "pop_path": {
-        "band_width": 19062,
-        "share_of_width_removed_pct": 2.7
+        "band_width": 11625,
+        "share_of_width_removed_pct": 6.0
       },
       "pop_noise": {
-        "band_width": 19572,
-        "share_of_width_removed_pct": 0.1
+        "band_width": 12286,
+        "share_of_width_removed_pct": 0.6
       }
     },
-    "largest_term": "projection",
-    "note": "Freezing each term in turn. The largest single contributor is the cohort projection; no term dominates. Scope is terms INSIDE the simulation -- the 8% elderly share is fixed, not propagated, and is reported by elderly_share_sensitivity."
+    "largest_term": "dfac",
+    "note": "Terms INSIDE the simulation only. The counterfactual choice is in the combined estimate, not in this band."
   },
   "counterfactual_sensitivity": {
-    "cuba_trend_contiguous_upper95": {
-      "expected_2025": 121920,
-      "excess_2025": 18471
+    "cuba_trend_2013_2019": {
+      "annual_drift_pct": 0.954,
+      "excess_2025": 25681
     },
-    "cuba_trend_sparse_2006_2019": {
-      "expected_2025": 113672,
-      "excess_2025": 26718
+    "cuba_trend_2006_2019": {
+      "annual_drift_pct": 0.731,
+      "excess_2025": 27193
     },
-    "cuba_trend_contiguous_2013_2019": {
-      "expected_2025": 116713,
-      "excess_2025": 23677
+    "cuba_trend_2006_2019_with_break": {
+      "annual_drift_pct": 0.422,
+      "excess_2025": 29260
     },
     "flat_2019_schedule_AS_USED": {
-      "expected_2025": 112076,
-      "excess_2025": 28315
+      "annual_drift_pct": 0.0,
+      "excess_2025": 32033
     },
     "improvement_0.5pct_yr": {
-      "expected_2025": 108755,
-      "excess_2025": 31635
+      "annual_drift_pct": -0.5,
+      "excess_2025": 35243
     },
     "improvement_1.0pct_yr": {
-      "expected_2025": 105517,
-      "excess_2025": 34873
+      "annual_drift_pct": -1.0,
+      "excess_2025": 38374
     },
-    "improvement_1.5pct_yr_regional_norm": {
-      "expected_2025": 102360,
-      "excess_2025": 38031
-    },
-    "cumulative_2022_2025": {
-      "cuba_trend_contiguous_upper95": 45245,
-      "cuba_trend_sparse_2006_2019": 69493,
-      "cuba_trend_contiguous_2013_2019": 60513,
-      "flat_2019_schedule_AS_USED": 74227,
-      "improvement_0.5pct_yr": 84118,
-      "improvement_1.0pct_yr": 93822,
-      "improvement_1.5pct_yr_regional_norm": 103344,
-      "_span": [
-        45245,
-        103344
-      ]
-    },
-    "pre_crisis_trend_fitted": {
-      "2006_2019_sparse": {
-        "n_years": 10,
-        "annual_pct": 0.236,
-        "se_pct": 0.111,
-        "p_value": 0.0665,
-        "r_squared": 0.36,
-        "ci95_pct": [
-          -0.02,
-          0.492
-        ]
+    "cumulative": {
+      "cuba_trend_2013_2019": {
+        "2021_2025": 123892,
+        "2022_2025": 63712
       },
-      "2013_2019_contiguous": {
-        "n_years": 7,
-        "annual_pct": 0.678,
-        "se_pct": 0.286,
-        "p_value": 0.0639,
-        "r_squared": 0.529,
-        "ci95_pct": [
-          -0.057,
-          1.413
-        ]
+      "cuba_trend_2006_2019": {
+        "2021_2025": 128891,
+        "2022_2025": 68213
       },
-      "identifiable": false,
-      "verdict": "Neither slope differs from zero at conventional levels; the flat 2019 anchor is a convention, not a finding."
-    },
-    "dfac_symmetric_variant": {
-      "excess_2025": 24878,
-      "note": "Dfac applied to the 2019 anchor as well. Lower than the headline because only a CHANGE in completeness since 2019 then counts as excess. The headline treats Dfac as crisis-induced deterioration."
+      "cuba_trend_2006_2019_with_break": {
+        "2021_2025": 135753,
+        "2022_2025": 74388
+      },
+      "flat_2019_schedule_AS_USED": {
+        "2021_2025": 145006,
+        "2022_2025": 82707
+      },
+      "improvement_0.5pct_yr": {
+        "2021_2025": 155794,
+        "2022_2025": 92393
+      },
+      "improvement_1.0pct_yr": {
+        "2021_2025": 166395,
+        "2022_2025": 101897
+      }
     },
     "_range": {
-      "low": 18471,
-      "high": 38031,
-      "note": "This span is comparable to the entire Monte Carlo band and is NOT included in it. We do not claim a direction: Cuba's own fitted trends put the excess below the flat anchor, its peers' improvement above."
+      "low": 25681,
+      "high": 38374
+    },
+    "dfac_symmetric_variant": {
+      "excess_2025": 28711,
+      "note": "Dfac applied to 2019 as well: only a CHANGE in completeness since 2019 then counts as excess."
+    },
+    "pre_crisis_trend_fitted": {
+      "smr_2017_2019_schedule": {
+        "2006": 0.9174,
+        "2007": 0.9119,
+        "2008": 0.9345,
+        "2009": 0.9245,
+        "2010": 0.9537,
+        "2011": 0.8944,
+        "2012": 0.9135,
+        "2013": 0.941,
+        "2014": 0.9628,
+        "2015": 0.9769,
+        "2016": 0.9565,
+        "2017": 1.0134,
+        "2018": 0.9886,
+        "2019": 0.9984
+      },
+      "fits": {
+        "2006_2019": {
+          "n_years": 14,
+          "dof": 12,
+          "annual_pct": 0.731,
+          "se_pct": 0.151,
+          "p_value": 0.0004,
+          "ci95_pct": [
+            0.403,
+            1.06
+          ]
+        },
+        "2006_2019_with_2013_break": {
+          "n_years": 14,
+          "dof": 11,
+          "annual_pct": 0.422,
+          "se_pct": 0.299,
+          "p_value": 0.1856,
+          "ci95_pct": [
+            -0.236,
+            1.079
+          ]
+        },
+        "2013_2019": {
+          "n_years": 7,
+          "dof": 5,
+          "annual_pct": 0.954,
+          "se_pct": 0.323,
+          "p_value": 0.0318,
+          "ci95_pct": [
+            0.123,
+            1.786
+          ]
+        }
+      },
+      "verdict": "Age-adjusted mortality was rising before the crisis in every fit (+0.4 to +1.0% a year). The rise is significant without the 2013 break term and not significant with it, so its size is uncertain while its sign is not contradicted. The official life-expectancy series, which fell between 2011-2013 and 2018-2020, points the same way."
     }
   },
   "by_year": [
     {
       "year": 2020,
-      "age_structure_source": "ONEI 3.3 observed",
+      "age_structure_source": "observed",
       "registered_deaths": 112439,
       "total_deaths_incl_unregistered": {
         "p05": 113195,
@@ -174,26 +216,33 @@
         "p95": 119666
       },
       "expected_deaths_2019_schedule": {
-        "p05": 106841,
-        "median": 110625,
-        "p95": 114428
+        "p05": 107045,
+        "median": 110789,
+        "p95": 114549
       },
       "population_60_plus_median": 2357313,
+      "population_60_plus_official": 2357313,
       "excess_vs_2019_schedule": {
-        "p05": 601,
-        "median": 5385,
-        "p95": 10582
+        "p05": 458,
+        "median": 5221,
+        "p95": 10368
       },
-      "excess_per_100k_official_stock": 48.1,
+      "excess_combined": {
+        "p05": -22,
+        "median": 4836,
+        "p95": 10051
+      },
+      "excess_registered_only": 1634,
+      "excess_per_100k_official_stock": 46.7,
       "ageing_effect_vs_2019": {
-        "p05": -1051,
-        "median": 1731,
-        "p95": 4516
+        "p05": -911,
+        "median": 1872,
+        "p95": 4655
       },
       "population_size_effect_vs_2019": {
-        "p05": -3766,
-        "median": -175,
-        "p95": 3421
+        "p05": -3742,
+        "median": -151,
+        "p95": 3447
       },
       "unregistered_deaths": {
         "p05": 756,
@@ -201,11 +250,11 @@
         "p95": 7227
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 24.3
+      "share_of_death_rise_from_ageing_pct": 26.4
     },
     {
       "year": 2021,
-      "age_structure_source": "ONEI 3.3 observed",
+      "age_structure_source": "observed",
       "registered_deaths": 167645,
       "total_deaths_incl_unregistered": {
         "p05": 168772,
@@ -213,26 +262,33 @@
         "p95": 178421
       },
       "expected_deaths_2019_schedule": {
-        "p05": 107099,
-        "median": 111016,
-        "p95": 114987
+        "p05": 106234,
+        "median": 110487,
+        "p95": 114845
       },
-      "population_60_plus_median": 2392196,
+      "population_60_plus_median": 2380822,
+      "population_60_plus_official": 2383084,
       "excess_vs_2019_schedule": {
-        "p05": 56085,
-        "median": 61890,
-        "p95": 68576
+        "p05": 56347,
+        "median": 62439,
+        "p95": 69305
       },
-      "excess_per_100k_official_stock": 555.3,
+      "excess_combined": {
+        "p05": 55271,
+        "median": 61685,
+        "p95": 68696
+      },
+      "excess_registered_only": 56988,
+      "excess_per_100k_official_stock": 565.9,
       "ageing_effect_vs_2019": {
-        "p05": 347,
-        "median": 3278,
-        "p95": 6188
+        "p05": -115,
+        "median": 3358,
+        "p95": 6840
       },
       "population_size_effect_vs_2019": {
-        "p05": -5075,
-        "median": -1325,
-        "p95": 2462
+        "p05": -5500,
+        "median": -1931,
+        "p95": 1641
       },
       "unregistered_deaths": {
         "p05": 1127,
@@ -240,11 +296,11 @@
         "p95": 10776
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 5.0
+      "share_of_death_rise_from_ageing_pct": 5.1
     },
     {
       "year": 2022,
-      "age_structure_source": "ONEI 3.3 observed",
+      "age_structure_source": "observed",
       "registered_deaths": 120098,
       "total_deaths_incl_unregistered": {
         "p05": 120905,
@@ -252,26 +308,33 @@
         "p95": 127818
       },
       "expected_deaths_2019_schedule": {
-        "p05": 106834,
-        "median": 111071,
-        "p95": 115408
+        "p05": 104836,
+        "median": 109112,
+        "p95": 113489
       },
-      "population_60_plus_median": 2438100,
+      "population_60_plus_median": 2396258,
+      "population_60_plus_official": 2403746,
       "excess_vs_2019_schedule": {
-        "p05": 7485,
-        "median": 12831,
-        "p95": 18531
+        "p05": 9430,
+        "median": 14803,
+        "p95": 20505
       },
-      "excess_per_100k_official_stock": 115.6,
+      "excess_combined": {
+        "p05": 7603,
+        "median": 13716,
+        "p95": 19801
+      },
+      "excess_registered_only": 10481,
+      "excess_per_100k_official_stock": 138.9,
       "ageing_effect_vs_2019": {
-        "p05": 1524,
-        "median": 5998,
-        "p95": 10274
+        "p05": 2828,
+        "median": 6304,
+        "p95": 9765
       },
       "population_size_effect_vs_2019": {
-        "p05": -9496,
-        "median": -3994,
-        "p95": 1788
+        "p05": -9973,
+        "median": -6258,
+        "p95": -2497
       },
       "unregistered_deaths": {
         "p05": 807,
@@ -279,11 +342,11 @@
         "p95": 7720
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 31.9
+      "share_of_death_rise_from_ageing_pct": 29.9
     },
     {
       "year": 2023,
-      "age_structure_source": "cohort projection from 2022",
+      "age_structure_source": "observed",
       "registered_deaths": 117739,
       "total_deaths_incl_unregistered": {
         "p05": 118530,
@@ -291,26 +354,33 @@
         "p95": 125307
       },
       "expected_deaths_2019_schedule": {
-        "p05": 104477,
-        "median": 109625,
-        "p95": 114966
+        "p05": 104378,
+        "median": 108782,
+        "p95": 113296
       },
-      "population_60_plus_median": 2447328,
+      "population_60_plus_median": 2427193,
+      "population_60_plus_official": 2440048,
       "excess_vs_2019_schedule": {
-        "p05": 5676,
-        "median": 11872,
-        "p95": 18193
+        "p05": 7235,
+        "median": 12710,
+        "p95": 18448
       },
-      "excess_per_100k_official_stock": 112.3,
+      "excess_combined": {
+        "p05": 4563,
+        "median": 11288,
+        "p95": 17634
+      },
+      "excess_registered_only": 8112,
+      "excess_per_100k_official_stock": 124.1,
       "ageing_effect_vs_2019": {
-        "p05": 5211,
-        "median": 9970,
-        "p95": 14556
+        "p05": 7100,
+        "median": 10685,
+        "p95": 14228
       },
       "population_size_effect_vs_2019": {
-        "p05": -15092,
-        "median": -9423,
-        "p95": -3447
+        "p05": -15085,
+        "median": -10975,
+        "p95": -6750
       },
       "unregistered_deaths": {
         "p05": 791,
@@ -318,11 +388,11 @@
         "p95": 7568
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 45.6
+      "share_of_death_rise_from_ageing_pct": 45.7
     },
     {
       "year": 2024,
-      "age_structure_source": "cohort projection from 2022",
+      "age_structure_source": "observed",
       "registered_deaths": 128098,
       "total_deaths_incl_unregistered": {
         "p05": 128959,
@@ -330,26 +400,33 @@
         "p95": 136332
       },
       "expected_deaths_2019_schedule": {
-        "p05": 103895,
-        "median": 110547,
-        "p95": 117471
+        "p05": 104055,
+        "median": 108588,
+        "p95": 113258
       },
-      "population_60_plus_median": 2527261,
+      "population_60_plus_median": 2462469,
+      "population_60_plus_official": 2479490,
       "excess_vs_2019_schedule": {
-        "p05": 13901,
-        "median": 21652,
-        "p95": 29383
+        "p05": 17824,
+        "median": 23572,
+        "p95": 29645
       },
-      "excess_per_100k_official_stock": 218.6,
+      "excess_combined": {
+        "p05": 14245,
+        "median": 21837,
+        "p95": 28742
+      },
+      "excess_registered_only": 18399,
+      "excess_per_100k_official_stock": 238.1,
       "ageing_effect_vs_2019": {
-        "p05": 11183,
-        "median": 16829,
-        "p95": 22462
+        "p05": 10603,
+        "median": 14340,
+        "p95": 18004
       },
       "population_size_effect_vs_2019": {
-        "p05": -20391,
-        "median": -15353,
-        "p95": -10120
+        "p05": -19326,
+        "median": -14825,
+        "p95": -10154
       },
       "unregistered_deaths": {
         "p05": 861,
@@ -357,11 +434,11 @@
         "p95": 8234
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 43.7
+      "share_of_death_rise_from_ageing_pct": 37.8
     },
     {
       "year": 2025,
-      "age_structure_source": "cohort projection from 2022",
+      "age_structure_source": "observed",
       "registered_deaths": 136214,
       "total_deaths_incl_unregistered": {
         "p05": 137130,
@@ -369,26 +446,33 @@
         "p95": 144970
       },
       "expected_deaths_2019_schedule": {
-        "p05": 103302,
-        "median": 112076,
-        "p95": 121249
+        "p05": 103688,
+        "median": 108358,
+        "p95": 113177
       },
-      "population_60_plus_median": 2604090,
+      "population_60_plus_median": 2492673,
+      "population_60_plus_official": 2513158,
       "excess_vs_2019_schedule": {
-        "p05": 18622,
-        "median": 28512,
-        "p95": 38217
+        "p05": 26164,
+        "median": 32174,
+        "p95": 38527
       },
-      "excess_per_100k_official_stock": 297.3,
+      "excess_combined": {
+        "p05": 21616,
+        "median": 30123,
+        "p95": 37538
+      },
+      "excess_registered_only": 26526,
+      "excess_per_100k_official_stock": 335.5,
       "ageing_effect_vs_2019": {
-        "p05": 14396,
-        "median": 22447,
-        "p95": 30557
+        "p05": 13685,
+        "median": 17583,
+        "p95": 21375
       },
       "population_size_effect_vs_2019": {
-        "p05": -25433,
-        "median": -19468,
-        "p95": -13235
+        "p05": -23148,
+        "median": -18302,
+        "p95": -13243
       },
       "unregistered_deaths": {
         "p05": 916,
@@ -396,11 +480,11 @@
         "p95": 8756
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 44.0
+      "share_of_death_rise_from_ageing_pct": 35.3
     },
     {
       "year": 2026,
-      "age_structure_source": "cohort projection from 2022",
+      "age_structure_source": "projected one year from 2025",
       "registered_deaths": 141663,
       "total_deaths_incl_unregistered": {
         "p05": 142615,
@@ -408,26 +492,33 @@
         "p95": 150769
       },
       "expected_deaths_2019_schedule": {
-        "p05": 102836,
-        "median": 113931,
-        "p95": 125580
+        "p05": 104244,
+        "median": 109257,
+        "p95": 114427
       },
-      "population_60_plus_median": 2679612,
+      "population_60_plus_median": 2528409,
+      "population_60_plus_official": 2550713,
       "excess_vs_2019_schedule": {
-        "p05": 20008,
-        "median": 32296,
-        "p95": 44181
+        "p05": 30552,
+        "median": 36903,
+        "p95": 43630
       },
-      "excess_per_100k_official_stock": 348.2,
+      "excess_combined": {
+        "p05": 24898,
+        "median": 34528,
+        "p95": 42554
+      },
+      "excess_registered_only": 30961,
+      "excess_per_100k_official_stock": 397.3,
       "ageing_effect_vs_2019": {
-        "p05": 17383,
-        "median": 27794,
-        "p95": 38325
+        "p05": 17397,
+        "median": 21659,
+        "p95": 25829
       },
       "population_size_effect_vs_2019": {
-        "p05": -29308,
-        "median": -22928,
-        "p95": -16332
+        "p05": -26490,
+        "median": -21484,
+        "p95": -16254
       },
       "unregistered_deaths": {
         "p05": 952,
@@ -435,36 +526,110 @@
         "p95": 9106
       },
       "identity_residual_median": 0,
-      "share_of_death_rise_from_ageing_pct": 46.3
+      "share_of_death_rise_from_ageing_pct": 37.0
     }
   ],
   "cumulative_excess": {
     "2020_2025": {
-      "p05": 105368,
-      "median": 142123,
-      "p95": 180518
+      "p05": 118214,
+      "median": 150892,
+      "p95": 186145
     },
     "2021_2025": {
-      "p05": 104031,
-      "median": 136775,
-      "p95": 170628
+      "p05": 117255,
+      "median": 145710,
+      "p95": 176164
     },
     "2022_2025_post_covid": {
-      "p05": 46991,
-      "median": 74869,
-      "p95": 103056
+      "p05": 60748,
+      "median": 83256,
+      "p95": 107037
     },
     "2024_2025": {
-      "p05": 32568,
-      "median": 50164,
-      "p95": 67528
+      "p05": 43999,
+      "median": 55742,
+      "p95": 68173
     }
   },
+  "combined_estimate": {
+    "what": "excess deaths averaged over two counterfactuals: 2019 rates held flat (weight 50%) and Cuba's pre-crisis trend continued (weight 50%; three fits in equal parts, each with its own standard error)",
+    "cumulative": {
+      "2020_2025": {
+        "p05": 104692,
+        "median": 143320,
+        "p95": 181492
+      },
+      "2021_2025": {
+        "p05": 103986,
+        "median": 138560,
+        "p95": 171974
+      },
+      "2022_2025_post_covid": {
+        "p05": 48263,
+        "median": 76915,
+        "p95": 103605
+      },
+      "2024_2025": {
+        "p05": 35877,
+        "median": 51949,
+        "p95": 66270
+      }
+    },
+    "cumulative_if_flat": {
+      "2020_2025": {
+        "p05": 118350,
+        "median": 150886,
+        "p95": 186194
+      },
+      "2021_2025": {
+        "p05": 117368,
+        "median": 145715,
+        "p95": 176237
+      },
+      "2022_2025_post_covid": {
+        "p05": 60840,
+        "median": 83251,
+        "p95": 107087
+      },
+      "2024_2025": {
+        "p05": 44045,
+        "median": 55732,
+        "p95": 68205
+      }
+    },
+    "cumulative_if_trend": {
+      "2020_2025": {
+        "p05": 97751,
+        "median": 134663,
+        "p95": 172916
+      },
+      "2021_2025": {
+        "p05": 97560,
+        "median": 130261,
+        "p95": 163774
+      },
+      "2022_2025_post_covid": {
+        "p05": 42673,
+        "median": 69380,
+        "p95": 96317
+      },
+      "2024_2025": {
+        "p05": 32671,
+        "median": 47246,
+        "p95": 61921
+      }
+    }
+  },
+  "registered_only_cumulative": {
+    "2020_2025": 122140,
+    "2021_2025": 120506,
+    "2022_2025_post_covid": 63518,
+    "2024_2025": 44925
+  },
   "caveats": [
-    "Age structure is observed only through 2022 (ONEI 3.3); 2023-2026 is a cohort projection whose error grows with horizon and is carried as an explicit noise term.",
-    "The 2019 baseline embeds no counterfactual improvement in Cuban mortality after 2019.",
-    "Excess deaths against the 2019 schedule are an association with the crisis period, not a cause-of-death attribution; blackouts, arboviruses, drug shortages and delayed care are not separately identified.",
+    "Population by age is observed for 2019-2025, but it is ONEI's own table; an independent error term on the 60+ count is included.",
+    "Excess deaths are an association with the crisis period, not a cause-of-death attribution.",
     "Registered deaths for 2026 are a scenario continuation (+4% on 2025).",
-    "Dfac is shared with Model D, so this is not independent of the headcount."
+    "Dfac is shared with the central population scenario, so this is not independent of the headcount."
   ]
 }

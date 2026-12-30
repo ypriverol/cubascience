@@ -1,32 +1,45 @@
 # Provenance taxonomy for headline quantities (observed / derived / assumed / expert-coded).
 meta:
-  version: "2026-08-04"
+  version: "2026-12-30"
 
 quantities:
   - id: onei_births_2022_2025
-    value: 325233
+    value: 325217
     class: observed
-    source: "ONEI Anuario / Indicadores 2025"
+    source: "ONEI AEC 2025, table 3.13"
   - id: onei_deaths_2022_2025
     value: 502149
     class: observed
-    source: "ONEI identity window; see meta.deaths_2022_2025_note in claims.yaml"
+    source: "ONEI AEC 2025, table 3.13"
   - id: onei_net_migration_R
-    value: 1501706
+    value: 1273816
     class: derived
-    source: "Identity-consistent R from official B, D, ΔP (model_from_2021.py)"
+    source: "Identity-consistent R from official B, D, ΔP (model_population.py); equals the sum of AEC 2025 table 3.21"
+  - id: official_pop_end_2021
+    value: 10885341
+    first_published: 11113215
+    class: observed
+    source: "ONEI AEC 2025, table 3.4"
   - id: scenario_envelope_loss
-    range_m: [1.97, 2.79]
+    range_m: [1.59, 2.25]
     class: assumed
     source: "Closed-form scenario values at prior means (null/conservative/central/upper)"
   - id: central_pop_end_2025
-    value_m: 8.58
+    value_m: 8.86
     class: assumed
     source: "central-scenario prior margins; illustrative central scenario"
   - id: destination_floor
     value: 1050000
     class: derived
     source: "destinations_settled.csv ledger"
+  - id: excess_deaths_2021_2025_combined
+    value: 138560
+    range_90: [103986, 171974]
+    class: derived
+    source: "scripts/attributable_mortality.py; average of flat 2019 rates and a continued pre-crisis trend"
+  - id: death_register_checks
+    class: observed
+    source: "scripts/mortality_proxies.py; data/proxies/ (ONEI and MINSAP yearbooks)"
   # SUPERSEDED by attributable_mortality (age-standardised). Retained for traceability.
   - id: mortality_schedule_residual
     point: 77000

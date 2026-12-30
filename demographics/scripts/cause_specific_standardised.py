@@ -4,7 +4,7 @@ Cause-specific age-standardised mortality for Cuba, 2021-2023.
 
 Numerators: Cuba's own ICD-10 submission to WHO (data/who/cuba_morticd10_*.csv),
 deaths by 4-digit cause x 5-year age group x sex, Frmat 0.
-Denominators: ONEI 3.3 mid-year population by age (observed 2021-2022).
+Denominators: ONEI mid-year effective population by age (AEC 2023, table 3.3).
 
 Why this exists
 ---------------
@@ -15,10 +15,6 @@ Cuba has the oldest population in Latin America, so a large part of any such gap
 is demography. This script computes both, so the comparison can be made on the
 same footing, and reports the inflation factor (crude / standardised) that a
 crude comparison silently smuggles in.
-
-2023 is excluded from standardisation: ONEI 3.3 stops at 2022, so there is no
-observed denominator, and a projected one would put modelling error inside a
-number whose whole purpose is to be directly measured.
 
 Outputs ``artifacts/cause_specific_standardised.json``.
 """
@@ -34,7 +30,7 @@ _SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPTS))
 
 from constants import ARTIFACTS, DATA  # noqa: E402
-from mortality_data import _xls  # noqa: E402
+from mortality_data import _population_rows  # noqa: E402
 
 OUT = ARTIFACTS / "cause_specific_standardised.json"
 WHO_CSV = DATA / "who" / "cuba_morticd10_2021_2023.csv"
@@ -82,19 +78,8 @@ def _in_range(code: str, letter: str, lo: int, hi: int) -> bool:
 
 
 def _population_18(year: int) -> dict[str, float]:
-    """ONEI 3.3 mid-year population on the 18 standard groups."""
-    df = pd.read_excel(_xls("3.3*"), header=None)
-    col = next(j for j in range(df.shape[1])
-               if isinstance(df.iloc[0, j], str)
-               and df.iloc[0, j].startswith("3.3") and f"año {year}" in df.iloc[0, j])
-    vals: dict[str, float] = {}
-    for i in range(8, df.shape[0]):
-        lab = df.iloc[i, col]
-        if isinstance(lab, str):
-            try:
-                vals[lab.strip()] = float(df.iloc[i, col + 1])
-            except (TypeError, ValueError):
-                pass
+    """Mid-year population on the 18 standard groups."""
+    vals = _population_rows(year)
     out = {
         "0-4": sum(vals[str(a)] for a in range(0, 5)),
         "5-9": sum(vals[str(a)] for a in range(5, 10)),
@@ -154,20 +139,15 @@ def main() -> None:
     # Sexes 1 and 2 only; 9 (unspecified) would double-count if present.
     who = who[who.Sex.isin([1, 2])]
 
-    years = [2021, 2022]  # ONEI 3.3 denominators stop at 2022
+    years = [2021, 2022, 2023]
     rows = [analyse(y, who) for y in years]
 
     out = {
         "standard": "WHO World Standard Population 2000-2025 (Ahmad et al. 2001)",
         "method": "direct standardisation, 18 five-year groups to 85+",
         "numerator": "Cuba ICD-10 submission to WHO (Frmat 0), data/who/",
-        "denominator": "ONEI 3.3 mid-year population by age (observed)",
+        "denominator": "ONEI mid-year effective population by age (observed)",
         "years": rows,
-        "excluded": {
-            "2023": "Cuba submitted 2023 deaths to WHO, but ONEI 3.3 population "
-                    "stops at 2022, so there is no observed denominator. "
-                    "Standardising it would require a projected population.",
-        },
         "how_to_read": (
             "crude_over_standardised is the factor by which a CRUDE comparison "
             "overstates Cuba's position against an age-standardised comparator. "

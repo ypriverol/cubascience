@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Build the yearly HSDS feature matrix (value_norm in [0, 1])."""
+"""
+RETIRED. Kept only so earlier versions can be reproduced: it starts from the first
+published end-2021 population (11,113,215), which ONEI has since restated.
+
+Build the yearly HSDS feature matrix (value_norm in [0, 1])."""
 from __future__ import annotations
 
 from pathlib import Path

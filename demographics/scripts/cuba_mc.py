@@ -1,4 +1,7 @@
 """
+RETIRED. Kept only so earlier versions can be reproduced: it starts from the first
+published end-2021 population (11,113,215), which ONEI has since restated.
+
 Monte Carlo interval estimation of Cuba's population decline, end-2021 -> end-2025 (legacy script; prefer model_from_2021.py).
 
 Accounting identity per component (2020..2025):
